@@ -315,6 +315,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    15 min) para o proxy não cortar (504 aparecia como "sistema reiniciando"); medidas fora da Magazord pelo próprio
    Gemini, sem `google_search` (`geminiGrounded(..., { search, timeoutMs, maxTries, deadline })`); texto para
    transportadora acompanha os volumes da tela (`CarrierTextPanel` só fixa o texto quando editado).
+76. **1.0.182** (30/11/2026, da v3.0.90 da Usaparts): leitura do print com Claude (`claudeVision` em `mercado/ia.ts`,
+   `claude-opus-5-5`, esforço baixo, fallback do servidor; chave `assist_secret_claude`) ou Gemini (campo `ia` no
+   formulário, lembrado no navegador); item com `codigo` (coluna Código = SKU) e `referencia` (número antes do nome);
+   `catalogFor` acha na Magazord pelo SKU/código (sem zero à esquerda) ou pela referência no nome.
 
 ## Como está no ar
 
