@@ -20,7 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { api, errorMessage } from '@/lib/api'
+import { api, ApiError, errorMessage } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
 import { dateTime, dayBr, money, pctOf } from '@/lib/format'
 import { fmtNum, formatCep, maskCep, parseBr, type Quote, QUOTE_STATUS, type QuoteResult, RESULT_STATUS, useActiveUnit } from '@/lib/fretes'
@@ -64,24 +64,37 @@ interface SkuProduct {
 const numText = (v: number | null) => (v === null ? '' : String(v).replace('.', ','))
 const emptyVolume = (): VolumeRow => ({ quantity: '1', weight: '', length: '', width: '', height: '' })
 
-type PartAi = { referencia: string; descricao: string; quantidade: number; comprimento: number | null; largura: number | null; altura: number | null; peso: number | null; fonte: string | null; estimado: boolean; origem?: 'MAGAZORD' | 'INTERNET' | 'ESTIMADO'; sku?: string | null }
+type PartAi = { referencia: string; descricao: string; quantidade: number; comprimento: number | null; largura: number | null; altura: number | null; peso: number | null; fonte: string | null; estimado: boolean; origem?: 'MAGAZORD' | 'IA' | 'ESTIMADO'; sku?: string | null }
 
 /**
  * Print do orçamento: a IA (Gemini) lê código, descrição e quantidade; o peso e as medidas vêm do cadastro da Magazord
- * pelo SKU e, só para o que não estiver lá, da pesquisa do Google pela referência. Os itens viram volumes editáveis; "Sugerir caixa" escolhe a embalagem.
+ * pelo SKU e, só para o que não estiver lá, do próprio Gemini pela referência (sem a pesquisa do Google). Os itens viram volumes editáveis; "Sugerir caixa" escolhe a embalagem.
  */
+type PartsResult = { header: QuoteHeaderAi | null; items: PartAi[]; sources: string[]; warning?: string | null; fromCatalog?: number }
 type QuoteHeaderAi = { numero: string | null; vendedor: string | null; cliente: string | null; documento: string | null; cidade: string | null; uf: string | null; cep: string | null; valorTotal: number | null }
 
 function QuoteImageButton({ onUse }: { onUse: (rows: VolumeRow[], header: QuoteHeaderAi | null) => void }) {
   const [open, setOpen] = useState(false)
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
+  const [step, setStep] = useState<string | null>(null)
   const read = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       const fd = new FormData()
       fd.append('imagem', file!)
-      return api.post<{ header: QuoteHeaderAi | null; items: PartAi[]; sources: string[]; warning?: string | null; fromCatalog?: number }>('/fretes/cotacao/pecas-ia', fd)
+      // A leitura roda no servidor em segundo plano; a tela consulta o andamento a cada 2 segundos (até 5 minutos).
+      const job = await api.post<{ id: string; step: string }>('/fretes/cotacao/pecas-ia', fd)
+      setStep(job.step)
+      for (let i = 0; i < 150; i++) {
+        await new Promise((r) => setTimeout(r, 2000))
+        const s = await api.get<{ done: boolean; step?: string; seconds?: number; error?: string; result?: PartsResult }>(`/fretes/cotacao/pecas-ia/${job.id}`)
+        if (s.error) throw new ApiError(422, s.error)
+        if (s.done && s.result) return s.result
+        if (s.step) setStep(`${s.step} (${s.seconds ?? 0} s)`)
+      }
+      throw new ApiError(408, 'A leitura demorou demais. Tente de novo em alguns minutos.')
     },
+    onSettled: () => setStep(null),
     onError: (e) => toast.error(errorMessage(e)),
   })
   const pick = (f: File | null | undefined) => {
@@ -104,7 +117,7 @@ function QuoteImageButton({ onUse }: { onUse: (rows: VolumeRow[], header: QuoteH
   const items = read.data?.items ?? []
   return (
     <>
-      <Button type="button" size="sm" variant="outline" onClick={() => setOpen(true)} title="Envie ou cole o print do orçamento: a IA lê as peças, o CRM busca peso e medidas na Magazord pelo SKU e, se não achar, na internet pela referência">
+      <Button type="button" size="sm" variant="outline" onClick={() => setOpen(true)} title="Envie ou cole o print do orçamento: a IA lê as peças, o CRM busca peso e medidas na Magazord pelo SKU e, se não achar, o Gemini informa pela referência">
         <SparklesIcon aria-hidden /> Ler orçamento (print)
       </Button>
       {open && (
@@ -112,12 +125,12 @@ function QuoteImageButton({ onUse }: { onUse: (rows: VolumeRow[], header: QuoteH
           <DialogContent className="sm:max-w-3xl" onPaste={(e) => pick([...e.clipboardData.files].find((f) => f.type.startsWith('image/')))}>
             <DialogHeader>
               <DialogTitle>Ler orçamento pelo print</DialogTitle>
-              <DialogDescription>Cole o print (Ctrl+V) ou escolha a imagem. A IA lê código, descrição e quantidade; o peso e as medidas vêm do cadastro da Magazord pelo SKU e, se a peça não estiver lá (ou estiver sem medida), da pesquisa na internet pela referência. Confira antes de usar: o que não achar vem como ESTIMADO.</DialogDescription>
+              <DialogDescription>Cole o print (Ctrl+V) ou escolha a imagem. A IA lê código, descrição e quantidade; o peso e as medidas vêm do cadastro da Magazord pelo SKU e, se a peça não estiver lá (ou estiver sem medida), do Gemini pela referência. Confira antes de usar: o que não achar vem como ESTIMADO.</DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
               <Input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => pick(e.target.files?.[0])} />
               {preview && <img src={preview} alt="Print do orçamento" className="max-h-48 rounded border object-contain" />}
-              {read.isPending && <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2Icon className="size-4 animate-spin" aria-hidden /> Lendo o orçamento, buscando na Magazord e pesquisando o que faltar… pode levar até 2 minutos.</p>}
+              {read.isPending && <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2Icon className="size-4 animate-spin" aria-hidden /> {step ?? 'Enviando o print…'}</p>}
               {items.length > 0 && (
                 <div className="overflow-x-auto">
                   <Table>
@@ -147,7 +160,7 @@ function QuoteImageButton({ onUse }: { onUse: (rows: VolumeRow[], header: QuoteH
                             ) : i.estimado ? (
                               <Badge variant="outline" className="border-amber-500/50 text-amber-700 dark:text-amber-300">ESTIMADO</Badge>
                             ) : (
-                              <span title="Pesquisa na internet pela referência">Internet: {i.fonte}</span>
+                              <span title="Medida informada pelo Gemini pela referência">Gemini{i.fonte ? `: ${i.fonte}` : ""}</span>
                             )}
                           </TableCell>
                         </TableRow>
@@ -178,7 +191,7 @@ function QuoteImageButton({ onUse }: { onUse: (rows: VolumeRow[], header: QuoteH
                         length: i.comprimento === null ? '' : String(i.comprimento).replace('.', ','),
                         width: i.largura === null ? '' : String(i.largura).replace('.', ','),
                         height: i.altura === null ? '' : String(i.altura).replace('.', ','),
-                        product: { sku: i.sku || i.referencia, name: i.descricao, warning: i.origem === 'MAGAZORD' ? null : i.estimado ? 'ESTIMADO pela IA: medir antes de despachar' : i.fonte ? `Medida da internet: ${i.fonte}` : null },
+                        product: { sku: i.sku || i.referencia, name: i.descricao, warning: i.origem === 'MAGAZORD' ? null : i.estimado ? 'ESTIMADO pela IA: medir antes de despachar' : i.fonte ? `Medida do Gemini: ${i.fonte}` : null },
                       })),
                       read.data?.header ?? null,
                     )
@@ -203,11 +216,15 @@ function QuoteImageButton({ onUse }: { onUse: (rows: VolumeRow[], header: QuoteH
 
 /** Texto para pedir cotação às transportadoras sem tabela (copiar e mandar no WhatsApp), com os dados da cotação na tela. */
 function CarrierTextPanel({ build }: { build: () => string }) {
-  const [text, setText] = useState<string | null>(null)
-  if (text === null)
+  // O texto acompanha os volumes da tela (ex.: depois de usar a caixa sugerida vale a medida total da caixa). Só fica
+  // fixo quando a pessoa edita o texto; "Atualizar" volta a seguir a tela.
+  const [open, setOpen] = useState(false)
+  const [edited, setEdited] = useState<string | null>(null)
+  const text = edited ?? build()
+  if (!open)
     return (
       <div className="flex justify-end">
-        <Button type="button" size="sm" variant="ghost" onClick={() => setText(build())} title="Monta o texto com remetente, destinatário, valor da NF, volumes, medidas, peso e CEP para mandar às transportadoras sem tabela">
+        <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(true)} title="Monta o texto com remetente, destinatário, valor da NF, volumes, medidas, peso e CEP para mandar às transportadoras sem tabela">
           <MessageSquareTextIcon aria-hidden /> Texto para transportadora (WhatsApp)
         </Button>
       </div>
@@ -217,7 +234,7 @@ function CarrierTextPanel({ build }: { build: () => string }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-medium">Texto para pedir cotação (confira e copie)</p>
         <div className="flex gap-2">
-          <Button type="button" size="sm" variant="ghost" onClick={() => setText(build())} title="Refaz com os dados atuais (ex.: depois de usar a caixa sugerida)">
+          <Button type="button" size="sm" variant="ghost" onClick={() => setEdited(null)} title="Desfaz a edição e volta a seguir os dados da tela">
             <RefreshCwIcon aria-hidden /> Atualizar
           </Button>
           <Button type="button" size="sm" variant="outline" onClick={() => void navigator.clipboard.writeText(text).then(() => toast.success('Texto copiado.'))}>
@@ -228,12 +245,15 @@ function CarrierTextPanel({ build }: { build: () => string }) {
               WhatsApp
             </a>
           </Button>
-          <Button type="button" size="icon" variant="ghost" aria-label="Fechar o texto" onClick={() => setText(null)}>
+          <Button type="button" size="icon" variant="ghost" aria-label="Fechar o texto" onClick={() => {
+              setOpen(false)
+              setEdited(null)
+            }}>
             <XIcon aria-hidden />
           </Button>
         </div>
       </div>
-      <Textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} className="font-mono text-xs" />
+      <Textarea rows={8} value={text} onChange={(e) => setEdited(e.target.value)} className="font-mono text-xs" />
     </div>
   )
 }

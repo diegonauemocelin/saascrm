@@ -310,6 +310,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    (`mercado/gemini-modelos.ts`: lista do Google com cache de 1 h, apelidos `-latest`; o `gemini-2.5-flash` foi
    aposentado para chaves novas) e erro por modelo; leitura do orçamento em 3 passos (`PARTS_READ_PROMPT` sem pesquisa →
    `store_products` pelo SKU normalizado (`skuKey`) → `partsSearchPrompt` só do que faltar; `mergePartSources`).
+75. **1.0.181** (30/11/2026, das v3.0.88 e v3.0.89 da Usaparts): leitura do print em segundo plano
+   (`POST fretes/cotacao/pecas-ia` devolve `{id}`, `GET fretes/cotacao/pecas-ia/:id` dá o andamento; jobs em memória,
+   15 min) para o proxy não cortar (504 aparecia como "sistema reiniciando"); medidas fora da Magazord pelo próprio
+   Gemini, sem `google_search` (`geminiGrounded(..., { search, timeoutMs, maxTries, deadline })`); texto para
+   transportadora acompanha os volumes da tela (`CarrierTextPanel` só fixa o texto quando editado).
 
 ## Como está no ar
 
