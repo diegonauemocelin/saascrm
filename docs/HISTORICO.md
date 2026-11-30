@@ -336,6 +336,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `pdp_filters` da página de produto do vendedor (`/up/MLBU...`); sem o anúncio no link, mensagem explicando. E da v3.0.96: anúncios
    dos concorrentes acompanhados (`ml_competitor_items.followed`, migração `20261130210000_concorrente_acompanhar`;
    `GET/POST marketplaces/concorrentes/anuncios`, `PUT .../anuncios/:id/acompanhar`): links colados, relidos todo dia.
+82. **1.0.188** (30/11/2026, da v3.0.97 da Usaparts): concorrentes do e-commerce (`src/ecommerce-concorrentes`,
+   tabelas `ecom_competitors` e `ecom_competitor_items`, migração `20261130230000_concorrentes_ecommerce`; módulo
+   `concorrentes_ecommerce` no sistema `ecommerce` dos planos). Lê só o que o site publica: Store API do WooCommerce ou
+   sitemap + preço marcado nas páginas (JSON-LD/microdados), respeitando o robots.txt; Cloudflare = BLOQUEADO, sem
+   contornar. Compara com `store_products` pelos códigos (`ownCodes`/`rivalCodes`).
 
 ## Como está no ar
 

@@ -14,7 +14,7 @@ export const SYSTEMS = [
   { key: 'captura', label: 'MultiLeads · Captura de leads (formulários, pop-ups e botões)', modules: ['captura'] },
   { key: 'email_marketing', label: 'MultiCampanhas · E-mail marketing, landing pages, automações e Web Push', modules: ['email_marketing', 'automacoes', 'web_push'] },
   { key: 'postagens', label: 'MultiSocial · Postagens no Instagram e no Facebook', modules: ['postagens'] },
-  { key: 'ecommerce', label: 'MultiLoja · Integração com e-commerce (catálogo, carrinhos abandonados, SEO e fidelidade)', modules: ['carrinhos', 'catalogo', 'seo_ecommerce', 'fidelidade'], onRequest: true },
+  { key: 'ecommerce', label: 'MultiLoja · Integração com e-commerce (catálogo, carrinhos abandonados, SEO, concorrentes e fidelidade)', modules: ['carrinhos', 'catalogo', 'seo_ecommerce', 'concorrentes_ecommerce', 'fidelidade'], onRequest: true },
   { key: 'erp', label: 'MultiERP · Integração com ERP (consulta de produtos, estoque e preço; Tcar, Trier, Bling, Tiny, Omie, Linx e CIGAM)', modules: ['consulta_produtos', 'erp_trier', 'erp_bling', 'erp_tiny', 'erp_omie', 'erp_linx_farma', 'erp_linx_moda', 'erp_cigam'], onRequest: true },
   { key: 'relatorios', label: 'MultiInsights · Relatórios, Google Ads e Power BI', modules: ['relatorios', 'google_ads', 'bi'] },
   { key: 'marketing_inteligente', label: 'MultiRadar · Marketing Inteligente', modules: ['mi_executivo', 'mi_midia', 'mi_social', 'mi_seo', 'mi_comercial', 'mi_ia', 'mi_mercado', 'mi_orcamento', 'mi_relatorios', 'mi_config'] },

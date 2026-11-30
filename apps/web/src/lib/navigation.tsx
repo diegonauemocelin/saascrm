@@ -67,7 +67,7 @@ import {
   ReceiptIcon,
   BellIcon,
   PieChartIcon,
-  TicketPercentIcon, SparklesIcon, PlugZapIcon, StethoscopeIcon } from 'lucide-react'
+  TicketPercentIcon, SparklesIcon, PlugZapIcon, StethoscopeIcon, ScaleIcon } from 'lucide-react'
 import type { Action } from './types'
 
 export interface NavItem {
@@ -159,6 +159,7 @@ export const NAVIGATION: NavGroup[] = [
       { title: 'Integração Nuvemshop', to: '/loja/nuvemshop', icon: StoreIcon, module: 'loja_nuvemshop' },
       { title: 'Integração Loja Integrada', to: '/loja/loja_integrada', icon: StoreIcon, module: 'loja_loja_integrada' },
       { title: 'SEO dos produtos', to: '/seo-ecommerce', icon: SearchCheckIcon, module: 'seo_ecommerce' },
+      { title: 'Concorrentes', to: '/concorrentes-ecommerce', icon: ScaleIcon, module: 'concorrentes_ecommerce' },
     ],
   },
   {
