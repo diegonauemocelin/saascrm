@@ -326,6 +326,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `20261130150000_transportadora_so_cidades_atendidas`; `PUT fretes/transportadoras/:id/regioes/so-atendidas`): com
    lista de cidades (regiões) importada, destino fora dela sai como SEM_COBERTURA (`CotacaoService.notServed`); leitura
    do orçamento pelo Claude no modelo mais barato (`claude-haiku-5-5`, sem fallback do servidor).
+79. **1.0.185** (30/11/2026, da v3.0.93 da Usaparts): `TabelasService.newVersion` com transação de até 240 s (copiar
+   ~20 mil regras levou 28 s na VPS da Usaparts e estourava os 5 s padrão) e `FOR UPDATE` na tabela contra dois cliques;
+   `parseBaseList` aceita as colunas UNIDADE (base) e "Nº dias" (prazo).
 
 ## Como está no ar
 
