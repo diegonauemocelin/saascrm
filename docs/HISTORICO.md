@@ -329,6 +329,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 79. **1.0.185** (30/11/2026, da v3.0.93 da Usaparts): `TabelasService.newVersion` com transação de até 240 s (copiar
    ~20 mil regras levou 28 s na VPS da Usaparts e estourava os 5 s padrão) e `FOR UPDATE` na tabela contra dois cliques;
    `parseBaseList` aceita as colunas UNIDADE (base) e "Nº dias" (prazo).
+80. **1.0.186** (30/11/2026, da v3.0.94 da Usaparts): cotação de frete de compra ou venda (`FreightQuote.operation`,
+   `Role.freightQuoteMode` VENDA/COMPRA/AMBOS; migração `20261130190000_cotacao_compra_venda`): `compute` filtra as tabelas
+   por `kind` (COMPRA_VENDA + o tipo da cotação); o perfil fixa o tipo (403 se pedir outro); `/me` devolve `freightQuoteMode`.
 
 ## Como está no ar
 

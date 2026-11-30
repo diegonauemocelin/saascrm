@@ -53,7 +53,12 @@ export class AccountService {
       seller,
       permissions: user.permissions,
       // Telas do menu escondidas pelo perfil (o Administrador vê todas).
-      hiddenScreens: user.role.isSystem ? [] : ((await this.prisma.role.findUnique({ where: { id: user.role.id }, select: { hiddenScreens: true } }))?.hiddenScreens ?? []),
+      ...(await (async () => {
+        if (user.role.isSystem) return { hiddenScreens: [] as string[], freightQuoteMode: 'AMBOS' }
+        const r = await this.prisma.role.findUnique({ where: { id: user.role.id }, select: { hiddenScreens: true, freightQuoteMode: true } })
+        // Telas do menu escondidas pelo perfil (o Administrador vê todas) e a cotação de frete que ele faz.
+        return { hiddenScreens: r?.hiddenScreens ?? [], freightQuoteMode: r?.freightQuoteMode ?? 'AMBOS' }
+      })()),
       // Só os módulos dos sistemas do plano (o editor de perfis mostra só esses).
       modules: MODULES.filter((m) => allowedModules(tenant).has(m.key)),
       // Sistemas sob consulta que a empresa não tem: o menu mostra com a marca "Sob consulta".
