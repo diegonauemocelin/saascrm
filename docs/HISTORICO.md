@@ -319,6 +319,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `claude-opus-5-5`, esforço baixo, fallback do servidor; chave `assist_secret_claude`) ou Gemini (campo `ia` no
    formulário, lembrado no navegador); item com `codigo` (coluna Código = SKU) e `referencia` (número antes do nome);
    `catalogFor` acha na Magazord pelo SKU/código (sem zero à esquerda) ou pela referência no nome.
+77. **1.0.183** (30/11/2026, da v3.0.91 da Usaparts): `QuotedItems` no cartão da cotação (cliente, documento do ERP,
+   volumes com `label` = produto ou caixa, itens do `erpData`); `VolumeDto.label` (até 120, só exibição); Gemini tenta até
+   6 modelos na leitura do print e, com todos sem cota, mostra aviso curto.
 
 ## Como está no ar
 
