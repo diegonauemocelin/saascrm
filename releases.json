@@ -2,6 +2,23 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "1.0.187",
+      "date": "2026-11-30",
+      "title": "Anúncios dos concorrentes para acompanhar",
+      "changes": [
+        {
+          "type": "novo",
+          "area": "Marketplaces",
+          "text": "Mercado Livre › Concorrentes: nova seção \"Anúncios dos concorrentes\". Cole os links dos anúncios (vários de uma vez, um por linha): o sistema lê cada um, inclui a loja se ainda não estiver e relê o preço todo dia. A lista tem busca por código de referência, nome ou MLB, filtro por loja e a chave Acompanhar em cada anúncio. O Mercado Livre não libera a lista de anúncios de outra loja; por isso os links."
+        },
+        {
+          "type": "correcao",
+          "area": "Marketplaces",
+          "text": "Mercado Livre › Concorrentes › Ligar um anúncio: o link da página do produto do Mercado Livre (/up/MLBU..., como o que se abre na busca) passa a ser aceito, pegando o número do anúncio que vem no link. Quando o link não traz o anúncio, a mensagem explica como copiar o link certo."
+        }
+      ]
+    },
+    {
       "version": "1.0.186",
       "date": "2026-11-30",
       "title": "Cotação de frete de compra ou de venda",

@@ -332,6 +332,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 80. **1.0.186** (30/11/2026, da v3.0.94 da Usaparts): cotação de frete de compra ou venda (`FreightQuote.operation`,
    `Role.freightQuoteMode` VENDA/COMPRA/AMBOS; migração `20261130190000_cotacao_compra_venda`): `compute` filtra as tabelas
    por `kind` (COMPRA_VENDA + o tipo da cotação); o perfil fixa o tipo (403 se pedir outro); `/me` devolve `freightQuoteMode`.
+81. **1.0.187** (30/11/2026, das v3.0.95 e v3.0.96 da Usaparts): `itemIdOf` (concorrentes) decodifica o link e lê `item_id` do
+   `pdp_filters` da página de produto do vendedor (`/up/MLBU...`); sem o anúncio no link, mensagem explicando. E da v3.0.96: anúncios
+   dos concorrentes acompanhados (`ml_competitor_items.followed`, migração `20261130210000_concorrente_acompanhar`;
+   `GET/POST marketplaces/concorrentes/anuncios`, `PUT .../anuncios/:id/acompanhar`): links colados, relidos todo dia.
 
 ## Como está no ar
 
