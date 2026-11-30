@@ -306,6 +306,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 73. **1.0.179** (27/11/2026, da v3.0.86 da Usaparts): resumo do vendedor com 2º envio (`DIGEST_SLOTS` em
    `relatorio-semanal.service.ts`, chaves `seller_weekly_2`/`seller_weekly_2_log`, `?envio=2`; começa mensal com menos
    informações) e dia do envio escolhido (`sendDay`: dia da semana no semanal, 1 a 28 no mensal; `reportCycle(..., sendDay)`).
+74. **1.0.180** (30/11/2026, da v3.0.87 da Usaparts): Gemini com os modelos liberados para a chave
+   (`mercado/gemini-modelos.ts`: lista do Google com cache de 1 h, apelidos `-latest`; o `gemini-2.5-flash` foi
+   aposentado para chaves novas) e erro por modelo; leitura do orçamento em 3 passos (`PARTS_READ_PROMPT` sem pesquisa →
+   `store_products` pelo SKU normalizado (`skuKey`) → `partsSearchPrompt` só do que faltar; `mergePartSources`).
 
 ## Como está no ar
 
