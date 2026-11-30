@@ -322,6 +322,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 77. **1.0.183** (30/11/2026, da v3.0.91 da Usaparts): `QuotedItems` no cartão da cotação (cliente, documento do ERP,
    volumes com `label` = produto ou caixa, itens do `erpData`); `VolumeDto.label` (até 120, só exibição); Gemini tenta até
    6 modelos na leitura do print e, com todos sem cota, mostra aviso curto.
+78. **1.0.184** (30/11/2026, da v3.0.92 da Usaparts): `FreightCarrier.onlyListedCities` (migração
+   `20261130150000_transportadora_so_cidades_atendidas`; `PUT fretes/transportadoras/:id/regioes/so-atendidas`): com
+   lista de cidades (regiões) importada, destino fora dela sai como SEM_COBERTURA (`CotacaoService.notServed`); leitura
+   do orçamento pelo Claude no modelo mais barato (`claude-haiku-5-5`, sem fallback do servidor).
 
 ## Como está no ar
 
