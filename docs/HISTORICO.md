@@ -353,6 +353,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `cteWhere`). Cancelamento de CT-e que chega antes do CT-e fica em `freight_cte_cancels` (migração
    `20261201150000_cte_cancelamento_pendente`) e é aplicado na importação. Concorrentes do e-commerce: `bestOwnMatch`
    (kit com kit, avulso com avulso), `sameKind` (mesmo tipo de produto), Trocar/Desfazer o vínculo manual (SKU ou código).
+85. **1.0.191** (01/12/2026, da v3.0.100 da Usaparts): cotação impressa em `/fretes/cotacoes/:id/imprimir`
+   (`pages/fretes/cotacao-impressa.tsx`, A4 com logo do branding da empresa e a filial com razão social, CNPJ e
+   endereço; `GET /fretes/cotacoes/:id` devolve `unit`); opção "para o cliente". Cartões do CT-e: `sums.over`,
+   `sums.under` e `sums.chargedWithRef` (a soma misturada das diferenças escondia o cobrado a mais).
 
 ## Como está no ar
 
