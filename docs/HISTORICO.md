@@ -363,6 +363,12 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `briefing`, `assigneeId`/`assigneeName`, `history` e `remindedAt` (migração `20261201180000_postagem_briefing`).
    Avisos ao responsável (`src/postagens/avisos.ts`): atribuída, alterada por outra pessoa e lembrete diário do prazo
    do material (2 dias antes), com link pelo endereço da empresa (`tenants.url`). `GET /postagens/responsaveis`.
+87. **2.0.1** (01/12/2026, da v3.1.1 da Usaparts): e-mail marketing › Planejar com IA (`src/email/plano-ia.ts` e
+   `plano-ia.service.ts`: resultados das campanhas, produtos vistos em `site_pageviews` × `store_products.path`, itens
+   de carrinhos abandonados, estoque; só contagens vão para a IA; cria campanhas em rascunho com título, texto, produtos
+   e botão). Postagens: `POST /postagens/ia/refazer` (refaz uma sugestão com instrução), `social_posts.preApproved`
+   (migração `20261201200000_postagem_texto_aprovado`: texto aprovado no plano ou sem mídia; com a mídia, agenda direto),
+   modo ao criar pelo plano (já aprovar, mandar para aprovação, rascunho) e "Aprovar e agendar" num clique.
 
 ## Como está no ar
 
