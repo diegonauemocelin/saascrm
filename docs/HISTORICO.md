@@ -357,6 +357,12 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    (`pages/fretes/cotacao-impressa.tsx`, A4 com logo do branding da empresa e a filial com razão social, CNPJ e
    endereço; `GET /fretes/cotacoes/:id` devolve `unit`); opção "para o cliente". Cartões do CT-e: `sums.over`,
    `sums.under` e `sums.chargedWithRef` (a soma misturada das diferenças escondia o cobrado a mais).
+86. **2.0.0** (01/12/2026, da v3.1.0 da Usaparts; numeração 2.0.N pedida pelo Diego): Postagens com plano do mês
+   completo (`PLAN_MATERIALS` com CARROSSEL, `script` dos Reels, `slides` do carrossel, `briefingText`, imageIdea
+   detalhada; `recentPostsText` manda os últimos posts e os já agendados para a IA não repetir). `social_posts` ganha
+   `briefing`, `assigneeId`/`assigneeName`, `history` e `remindedAt` (migração `20261201180000_postagem_briefing`).
+   Avisos ao responsável (`src/postagens/avisos.ts`): atribuída, alterada por outra pessoa e lembrete diário do prazo
+   do material (2 dias antes), com link pelo endereço da empresa (`tenants.url`). `GET /postagens/responsaveis`.
 
 ## Como está no ar
 
