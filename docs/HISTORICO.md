@@ -348,6 +348,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    CBS/IBS cobrada; margem troca PIS/COFINS por CBS+IBS+IS nas notas de 2027. DACTE com o bloco IBS/CBS/IS. Site: aviso
    e pergunta frequente sobre a reforma. Concorrentes do e-commerce: só com estoque, código de peça forte, Tentar de novo.
    Histórico de cotações: busca por CPF/CNPJ e orçamento. Bibliotecas: react-router 8.5.3, node-forge 1.4.4.
+84. **1.0.190** (01/12/2026, da v3.0.99 da Usaparts): CT-e exporta planilha com os filtros da tela
+   (`GET /fretes/ctes/exportar`, `src/fretes/cte-planilha.ts`, chave de acesso e situação na SEFAZ; filtros em
+   `cteWhere`). Cancelamento de CT-e que chega antes do CT-e fica em `freight_cte_cancels` (migração
+   `20261201150000_cte_cancelamento_pendente`) e é aplicado na importação. Concorrentes do e-commerce: `bestOwnMatch`
+   (kit com kit, avulso com avulso), `sameKind` (mesmo tipo de produto), Trocar/Desfazer o vínculo manual (SKU ou código).
 
 ## Como está no ar
 
