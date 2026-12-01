@@ -20,6 +20,9 @@ está pendente.
 
 ## Versões e publicação
 
+Numeração: depois da 1.0.191, a próxima é a **2.0.0** (pedido do Diego em 01/12/2026); as seguintes somam 1 no último
+número (2.0.1, 2.0.2...).
+
 1. Nova entrada no topo de `releases.json` (JSON formatado, 2 espaços; edite com Python `json.dumps(indent=2,
    ensure_ascii=False)`), versão igual em `package.json`, `apps/api/package.json`, `apps/web/package.json` e no
    `package-lock.json` (raiz, `""`, `apps/api` e `apps/web`; confira com `grep -n '"name": "@crm/' -A1 package-lock.json`).
