@@ -2,6 +2,43 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "1.0.189",
+      "date": "2026-12-01",
+      "title": "Reforma tributária, concorrentes e histórico de cotações",
+      "changes": [
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "Reforma tributária (LC 214/2025): o sistema lê os campos novos de IBS, CBS e Imposto Seletivo das NF-e e dos CT-es, e o DACTE mostra o bloco Total do IBS / CBS / IS. A partir de 01/01/2027 tudo muda sozinho: a cotação de frete soma CBS e IBS por fora (sobre o frete sem ICMS, pelas alíquotas oficiais da data), a conciliação compara a CBS/IBS cobrada no CT-e, e a margem de Preços passa a usar CBS, IBS e IS no lugar do PIS/COFINS. Antes dessa data nenhum cálculo muda. A alíquota da CBS de 2027 ainda depende de resolução do Senado: até sair, a cotação calcula só o IBS e avisa."
+        },
+        {
+          "type": "melhoria",
+          "area": "Fretes",
+          "text": "Tabelas de frete › Componentes: opção \"Os valores desta tabela já incluem a CBS e o IBS\", para tabelas com os tributos novos dentro."
+        },
+        {
+          "type": "melhoria",
+          "area": "Fretes",
+          "text": "Histórico de cotações: busca pelo CPF/CNPJ do cliente (com ou sem pontos) e pelo número do orçamento ou pré-nota; o cliente e o documento aparecem na lista e na cotação aberta."
+        },
+        {
+          "type": "melhoria",
+          "area": "E-commerce",
+          "text": "Concorrentes do e-commerce: chave \"Só com estoque (dele e meu)\" ligada de início, comparação só pelo código da peça (modelo de máquina não junta peças diferentes), nome do site no lugar do título da página de bloqueio e botão Tentar de novo."
+        },
+        {
+          "type": "novo",
+          "area": "Site",
+          "text": "Site: aviso e pergunta frequente informando que o sistema está adequado à reforma tributária."
+        },
+        {
+          "type": "seguranca",
+          "area": "Plataforma",
+          "text": "Atualização de bibliotecas com alertas de segurança novos (React Router, node-forge e cross-spawn), sem mudança de uso."
+        }
+      ]
+    },
+    {
       "version": "1.0.188",
       "date": "2026-11-30",
       "title": "Concorrentes do e-commerce",

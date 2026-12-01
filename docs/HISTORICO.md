@@ -341,6 +341,13 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `concorrentes_ecommerce` no sistema `ecommerce` dos planos). Lê só o que o site publica: Store API do WooCommerce ou
    sitemap + preço marcado nas páginas (JSON-LD/microdados), respeitando o robots.txt; Cloudflare = BLOQUEADO, sem
    contornar. Compara com `store_products` pelos códigos (`ownCodes`/`rivalCodes`).
+83. **1.0.189** (01/12/2026, da v3.0.98 da Usaparts): reforma tributária (`src/fiscal/reforma.ts`: `REFORMA_INICIO`
+   01/01/2027, `ALIQUOTAS_REFERENCIA` por período com a CBS de 2027 pendente de resolução do Senado, leitura de IBSCBS,
+   IBSCBSTot, IS e vTotDFe/vNFTot). CT-e ganha `freight_ctes.reform` (migração `20261201120000_cte_reforma_tributaria`);
+   motor soma CBS/IBS por fora a partir de 2027 (`reformMode` AUTO/INCLUSO na versão da tabela); conciliação compara a
+   CBS/IBS cobrada; margem troca PIS/COFINS por CBS+IBS+IS nas notas de 2027. DACTE com o bloco IBS/CBS/IS. Site: aviso
+   e pergunta frequente sobre a reforma. Concorrentes do e-commerce: só com estoque, código de peça forte, Tentar de novo.
+   Histórico de cotações: busca por CPF/CNPJ e orçamento. Bibliotecas: react-router 8.5.3, node-forge 1.4.4.
 
 ## Como está no ar
 
