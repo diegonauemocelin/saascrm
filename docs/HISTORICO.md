@@ -369,6 +369,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    e botão). Postagens: `POST /postagens/ia/refazer` (refaz uma sugestão com instrução), `social_posts.preApproved`
    (migração `20261201200000_postagem_texto_aprovado`: texto aprovado no plano ou sem mídia; com a mídia, agenda direto),
    modo ao criar pelo plano (já aprovar, mandar para aprovação, rascunho) e "Aprovar e agendar" num clique.
+88. **2.0.2** (02/12/2026, da v3.1.2 da Usaparts): leitura do orçamento pelo print (`src/fretes/pecas-ia.ts`) lê
+   `cnpjEmitente` (a tela escolhe a filial com esse CNPJ) e `observacao` (vai para as observações; o nº de pedido nela
+   vira a referência). Nova etapa `packingPrompt`/`parsePacking`: sugestão de embalagem com as caixas cadastradas ou
+   palete, peso com faixa e peso cubado × real ("Usar a embalagem sugerida"). `BoxSuggestion` roda sozinha após o print.
 
 ## Como está no ar
 
