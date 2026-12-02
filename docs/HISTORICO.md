@@ -373,6 +373,13 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `cnpjEmitente` (a tela escolhe a filial com esse CNPJ) e `observacao` (vai para as observações; o nº de pedido nela
    vira a referência). Nova etapa `packingPrompt`/`parsePacking`: sugestão de embalagem com as caixas cadastradas ou
    palete, peso com faixa e peso cubado × real ("Usar a embalagem sugerida"). `BoxSuggestion` roda sozinha após o print.
+89. **2.0.3** (02/12/2026, da v3.1.3 da Usaparts): nova versão de tabela copia as regras em segundo plano e em partes
+   de 5 mil (`TabelasService.copyRules`, `freight_table_versions.copyFromId`, migração
+   `20261202190000_versao_copiando_regras`; retoma no boot; versão bloqueada até terminar, descartar é permitido).
+   Chat: `autoMergeByPhoto`/`sweepHidden` juntam a conversa só @lid com a do telefone de mesma foto (única), e
+   `GET /chat/conversas/:id/juntar-sugestao`. Fretes: variável `is_redispatch` (cidade na lista "Redespacho:" da
+   observação da regra) e aviso quando a tabela não cobra. Horários: `AT TIME ZONE 'UTC' AT TIME ZONE
+   'America/Sao_Paulo'` nas consultas por hora/dia e "hoje" do monitoramento em Brasília.
 
 ## Como está no ar
 

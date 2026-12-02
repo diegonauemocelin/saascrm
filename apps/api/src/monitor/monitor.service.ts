@@ -24,6 +24,9 @@ export const REQUESTS = new RequestCounter()
  * versão) e de cada número de WhatsApp; e as atividades do dia. Número que cai ou para de receber avisa os
  * administradores no celular.
  */
+/** Meia-noite de hoje no horário de Brasília (o servidor roda em UTC). */
+const startOfTodayBr = (now = Date.now()) => new Date(`${new Date(now - 3 * 3_600_000).toISOString().slice(0, 10)}T00:00:00-03:00`)
+
 @Injectable()
 export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger('Monitoramento')
@@ -106,7 +109,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
     })
     const hours = (await this.chat.rules(tenantId)).businessHours
     const now = Date.now()
-    const today = new Date(new Date().setHours(0, 0, 0, 0))
+    const today = startOfTodayBr()
     return Promise.all(
       list.map(async (n) => {
         const [last, inToday, outToday] = await Promise.all([
@@ -168,7 +171,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
     // veem os números de WhatsApp e as atividades delas.
     const server = (await this.prisma.tenant.findUnique({ where: { id: T }, select: { isPlatform: true } }))?.isPlatform === true
     const since = new Date(Date.now() - hours * 3_600_000)
-    const today = new Date(new Date().setHours(0, 0, 0, 0))
+    const today = startOfTodayBr()
     const total = totalmem()
     const used = total - freemem()
     const [samples, dbMs, dbSize, version, waList, numbers, backup, logins, failed, leads, msgsByHour, activeUsers, errors] = await Promise.all([
@@ -187,7 +190,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
       this.prisma
         .$queryRawUnsafe<
           { h: number; fromMe: boolean; n: bigint }[]
-        >(`SELECT EXTRACT(HOUR FROM ("sentAt" AT TIME ZONE 'America/Sao_Paulo'))::int AS h, "fromMe", COUNT(*) AS n FROM whatsapp_messages WHERE "tenantId" = $1::uuid AND "sentAt" >= $2 GROUP BY 1, 2`, T, today)
+        >(`SELECT EXTRACT(HOUR FROM ("sentAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Sao_Paulo'))::int AS h, "fromMe", COUNT(*) AS n FROM whatsapp_messages WHERE "tenantId" = $1::uuid AND "sentAt" >= $2 GROUP BY 1, 2`, T, today)
         .catch(() => [] as { h: number; fromMe: boolean; n: bigint }[]),
       this.prisma.refreshToken
         .findMany({ where: { createdAt: { gte: new Date(Date.now() - 86_400_000) }, revokedAt: null, user: { tenantId: T } }, distinct: ['userId'], select: { userId: true } })
