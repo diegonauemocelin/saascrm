@@ -380,6 +380,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `GET /chat/conversas/:id/juntar-sugestao`. Fretes: variável `is_redispatch` (cidade na lista "Redespacho:" da
    observação da regra) e aviso quando a tabela não cobra. Horários: `AT TIME ZONE 'UTC' AT TIME ZONE
    'America/Sao_Paulo'` nas consultas por hora/dia e "hoje" do monitoramento em Brasília.
+90. **2.0.4** (02/12/2026, da v3.1.4 da Usaparts): CT-e › Baixar XMLs (`GET /fretes/ctes/xmls?parte=N`, 100 por
+   página, a tela grava na pasta com `showDirectoryPicker`; sem ele, `GET /fretes/ctes/xmls.zip`, até 3 mil). Bolinhas
+   de venda/compra e de quem paga (`companyRoles`). Aviso de CT-e cancelado depois de recebido: `freight_ctes.cancelledAt`,
+   `cancelAckAt`, `cancelAckBy` (migração `20261202210000_cte_cancelamento_aviso`), filtro `cancelados=pendentes`,
+   alerta `cte_cancelado` e `POST /fretes/ctes/:id/cancelamento-conferido`. Filtros da lista em `cteFiltersOf`.
 
 ## Como está no ar
 
