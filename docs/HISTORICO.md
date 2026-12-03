@@ -385,6 +385,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    de venda/compra e de quem paga (`companyRoles`). Aviso de CT-e cancelado depois de recebido: `freight_ctes.cancelledAt`,
    `cancelAckAt`, `cancelAckBy` (migração `20261202210000_cte_cancelamento_aviso`), filtro `cancelados=pendentes`,
    alerta `cte_cancelado` e `POST /fretes/ctes/:id/cancelamento-conferido`. Filtros da lista em `cteFiltersOf`.
+91. **2.0.5** (03/12/2026, da v3.1.5 da Usaparts): várias transportadoras do SSW (`IntegrationsConfig.sswMore`, até 9
+   além da principal; `sswList`; o PUT de integrações recebe `ssw.index` e `ssw.remove`; a cotação consulta todas as
+   ligadas e `onlineIntegrationFor` reconhece cada uma pelo nome). Componentes e parâmetros editáveis durante a cópia
+   das regras (`editableVersion(..., true)` no `updateVersion`).
 
 ## Como está no ar
 

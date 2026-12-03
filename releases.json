@@ -2,6 +2,23 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.5",
+      "date": "2026-12-03",
+      "title": "Várias transportadoras do SSW e componentes editáveis durante a cópia",
+      "changes": [
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "Filiais e integrações: várias transportadoras do sistema SSW na cotação online, cada uma com domínio, login e senha próprios."
+        },
+        {
+          "type": "melhoria",
+          "area": "Fretes",
+          "text": "Tabelas: componentes e parâmetros da versão podem ser alterados enquanto as regras ainda estão sendo copiadas; importar e publicar continuam esperando a cópia terminar."
+        }
+      ]
+    },
+    {
       "version": "2.0.4",
       "date": "2026-12-02",
       "title": "XMLs dos CT-es numa pasta, venda × compra e aviso de cancelados",
