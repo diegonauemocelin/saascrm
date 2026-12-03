@@ -95,6 +95,16 @@ export class MailService {
     await this.sendWith(config, message)
   }
 
+  /**
+   * Notificação do CRM para a equipe (senha, avisos, resumos, alertas do servidor): pelo remetente das notificações,
+   * se a empresa configurou um; senão como os outros e-mails do sistema (inclusive o da plataforma).
+   */
+  async sendNotice(tenantId: string, message: MailMessage) {
+    const own = await this.settings.smtp(tenantId, 'avisos')
+    if (own.host && own.fromEmail) return this.sendWith(own, message)
+    await this.send(tenantId, message)
+  }
+
   async sendWith(config: SmtpSettings, message: MailMessage, password?: string) {
     const transport = await this.transport(config, password)
     try {

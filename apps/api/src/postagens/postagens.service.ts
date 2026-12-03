@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { BadRequestException, ForbiddenException, Injectable, Logger, NotFoundException, type OnApplicationBootstrap, type OnModuleDestroy } from '@nestjs/common'
 import { AuditService } from '../audit/audit.service'
 import { decrypt, encrypt, safeEqual } from '../common/crypto'
@@ -20,7 +20,7 @@ import { brDay, changeSummary, lastChanges, type NoticeKind, noticeText, pushHis
 import { TikTokClient, tiktokAuthorizeUrl, TT_APP_KEY, TT_CALLBACK_PATH, TT_OAUTH_KEY, TT_PLATFORM_CALLBACK_PATH, TT_TOKENS_KEY, type TtApp, type TtToken } from './tiktok'
 import { videoMeta, YouTubeClient, youtubeAuthorizeUrl, YT_APP_KEY, YT_CALLBACK_PATH, YT_OAUTH_KEY, YT_PLATFORM_CALLBACK_PATH, YT_TOKENS_KEY, type YtApp, type YtToken } from './youtube'
 import { FacebookLogin, FB_APP_KEY, FB_CALLBACK_PATH, FB_OAUTH_KEY, FB_PLATFORM_CALLBACK_PATH, FB_TOKENS_KEY, type FbApp, type FbPageToken, facebookAuthorizeUrl } from './facebook-login'
-import { IG_CALLBACK_PATH, IG_PLATFORM_CALLBACK_PATH, tenantOfState, IG_GRAPH, IG_TOKENS_KEY, type IgApp, type IgToken, InstagramLogin, authorizeUrl, needsRenewal, POSTAGENS_ACCOUNTS_KEY } from './instagram-login'
+import { IG_CALLBACK_PATH, IG_PLATFORM_CALLBACK_PATH, tenantOfState, IG_GRAPH, parseSignedRequest, IG_TOKENS_KEY, type IgApp, type IgToken, InstagramLogin, authorizeUrl, needsRenewal, POSTAGENS_ACCOUNTS_KEY } from './instagram-login'
 import { type AccountMetrics, MetaPublisher, type PostMetrics } from './meta'
 import {
   type Account,
@@ -156,6 +156,44 @@ export class PostagensService implements OnApplicationBootstrap, OnModuleDestroy
 
   // ---------- Contas conectadas pelo login do Instagram ----------
 
+  /**
+   * A Meta avisa que a pessoa removeu o app (desautorizar) ou pediu a exclusão dos dados: confere a assinatura com a
+   * chave secreta do app e apaga o acesso e a conta da lista. No endereço do painel da plataforma vale o app da
+   * plataforma (o que as empresas sem app próprio usam): procura a conta em todas essas empresas. No endereço de uma
+   * empresa, só o app próprio dela. Devolve o que a Meta pede na exclusão (endereço e código de confirmação).
+   */
+  async igRevoked(hostTenantId: string, signedRequest: string, kind: 'desautorizar' | 'exclusao') {
+    const pid = await this.platformTenantId()
+    const app = await this.igApp(hostTenantId)
+    if (!app.secretEnc) throw new BadRequestException('App do Instagram não configurado.')
+    const data = parseSignedRequest(signedRequest, decrypt(app.secretEnc))
+    if (!data?.user_id) throw new BadRequestException('Pedido sem assinatura válida.')
+    const uid = data.user_id
+    let targets = [hostTenantId]
+    if (hostTenantId === pid) {
+      const all = await this.prisma.tenant.findMany({ select: { id: true } })
+      targets = []
+      for (const t of all) {
+        const own = await this.igApp(t.id)
+        if (t.id === pid || !own.appId || !own.secretEnc) targets.push(t.id)
+      }
+    }
+    const code = createHash('sha256').update(`${hostTenantId}|${uid}|${kind}`).digest('hex').slice(0, 16)
+    for (const tenantId of targets) {
+      const tokens = await this.igTokens(tenantId)
+      const ids = Object.entries(tokens)
+        .filter(([id, t]) => id === uid || t.scopedIds?.includes(uid))
+        .map(([id]) => id)
+      if (!ids.length) continue
+      for (const id of ids) delete tokens[id]
+      await this.settings.set(tenantId, IG_TOKENS_KEY, tokens)
+      const accounts = await this.accounts(tenantId)
+      await this.settings.set(tenantId, ACCOUNTS_KEY, { accounts: accounts.filter((a) => !(a.network === 'instagram' && ids.includes(a.externalId))) })
+      await this.audit.log({ tenantId, action: kind === 'exclusao' ? 'postagens.instagram_exclusao' : 'postagens.instagram_desautorizado', entity: 'settings', entityId: IG_TOKENS_KEY, data: { contas: ids.length, codigo: code } })
+    }
+    return { url: `${await this.tenants.url(hostTenantId)}/privacidade#exclusao`, confirmation_code: code }
+  }
+
   /** Endereço de retorno do login do Instagram com o app próprio da empresa (no endereço dela). */
   async igRedirectUri(tenantId: string) {
     return `${await this.tenants.url(tenantId)}${IG_CALLBACK_PATH}`
@@ -241,7 +279,7 @@ export class PostagensService implements OnApplicationBootstrap, OnModuleDestroy
     if (r.accountType === 'PERSONAL') throw new BadRequestException(`A conta @${r.username} é pessoal. No Instagram, mude para conta profissional (Empresa ou Criador de conteúdo) e conecte de novo.`)
     const tokens = await this.igTokens(user.tenantId)
     const now = new Date().toISOString()
-    tokens[r.userId] = { tokenEnc: encrypt(r.token), username: r.username, expiresAt: r.expiresAt, issuedAt: now, connectedBy: user.name, lastError: null }
+    tokens[r.userId] = { tokenEnc: encrypt(r.token), username: r.username, expiresAt: r.expiresAt, issuedAt: now, connectedBy: user.name, lastError: null, scopedIds: r.scopedIds }
     await this.settings.set(user.tenantId, IG_TOKENS_KEY, tokens)
     const accounts = await this.accounts(user.tenantId)
     const name = r.username ? `@${r.username}` : `Instagram ${r.userId}`
@@ -1317,7 +1355,7 @@ export class PostagensService implements OnApplicationBootstrap, OnModuleDestroy
     const blocks = texts.map((t) => t.lines.join('\n'))
     const link = `${await this.tenants.url(first.tenantId)}/postagens${posts.length === 1 ? `?postagem=${first.id}` : ''}`
     const intro = posts.length > 1 ? `${by} criou ${posts.length} postagens para você produzir:` : ''
-    await this.mail.send(first.tenantId, {
+    await this.mail.sendNotice(first.tenantId, {
       to: u.email,
       subject: `${subject} - ${branding.appName}`,
       text: `Olá, ${u.name}.\n\n${intro ? `${intro}\n\n` : ''}${blocks.join('\n\n')}\n\n${link}`,

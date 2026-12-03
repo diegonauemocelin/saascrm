@@ -5,9 +5,10 @@ import { SkipThrottle, Throttle } from '@nestjs/throttler'
 import { Type } from 'class-transformer'
 import { ArrayMaxSize, IsArray, IsIn, IsInt, IsISO8601, IsOptional, IsString, IsUUID, Matches, Max, MaxLength, Min, ValidateIf, ValidateNested } from 'class-validator'
 import type { Response } from 'express'
-import { CurrentUser, Public, ReqContext, type RequestCtx } from '../common/decorators'
+import { CurrentUser, Public, ReqContext, ReqHost, type RequestCtx } from '../common/decorators'
 import type { AuthUser } from '../common/types'
 import { FORMATS, NETWORKS, PLAN_MATERIALS, VIDEO_MAX_BYTES } from './postagens'
+import { TenantService } from '../prisma/prisma.module'
 import { PostagensService } from './postagens.service'
 
 class ListDto {
@@ -426,10 +427,35 @@ export class PostagensController {
   }
 }
 
+class SignedRequestDto {
+  @IsString() @MaxLength(5000) signed_request!: string
+}
+
 /** Mídias das postagens para a Meta baixar na hora de publicar (endereço com o código da postagem). */
 @Controller('public/postagens')
 export class PublicPostagensController {
-  constructor(private readonly svc: PostagensService) {}
+  constructor(
+    private readonly svc: PostagensService,
+    private readonly tenants: TenantService,
+  ) {}
+
+  /** Chamado pela Meta quando a pessoa remove o app no Instagram (URL de retorno de desautorização). */
+  @Public()
+  @Post('instagram/desautorizar')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  async igDeauthorize(@ReqHost() host: string, @Body() dto: SignedRequestDto) {
+    return this.svc.igRevoked(await this.tenants.requireFromHost(host), dto.signed_request, 'desautorizar')
+  }
+
+  /** Chamado pela Meta quando a pessoa pede a exclusão dos dados (URL de solicitação de exclusão de dados). */
+  @Public()
+  @Post('instagram/exclusao')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  async igDataDeletion(@ReqHost() host: string, @Body() dto: SignedRequestDto) {
+    return this.svc.igRevoked(await this.tenants.requireFromHost(host), dto.signed_request, 'exclusao')
+  }
 
   /** Retorno do login do Instagram no painel da plataforma: endereço da empresa que começou a conexão. */
   @Public()

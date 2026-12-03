@@ -80,4 +80,6 @@ registrar "deploy" "$VERSAO"
 docker image prune -f --filter "label=com.docker.compose.project=saascrm" >/dev/null 2>&1 || true
 # Imagens das versões antigas do CRM: ficam só a atual e a anterior (o rollback volta para ela sem baixar de novo).
 bash "$RAIZ/deploy/limpar-imagens.sh" "$VERSAO" "${ATUAL_TAG:-}" || true
+# Vigia da Evolution (reinicia o WhatsApp quando para de responder): liga uma vez; quem desligar à mão não é religado.
+if whatsapp_ativo && [ ! -f /etc/cron.d/saascrm-whatsapp-vigia ] && [ ! -f "$ESTADO/whatsapp-vigia.desligado" ]; then bash "$RAIZ/deploy/whatsapp.sh" vigia ligar || true; fi
 ok "Versão $VERSAO no ar."

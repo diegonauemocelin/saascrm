@@ -389,6 +389,17 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    além da principal; `sswList`; o PUT de integrações recebe `ssw.index` e `ssw.remove`; a cotação consulta todas as
    ligadas e `onlineIntegrationFor` reconhece cada uma pelo nome). Componentes e parâmetros editáveis durante a cópia
    das regras (`editableVersion(..., true)` no `updateVersion`).
+92. **2.0.6** (03/12/2026, das v3.1.6 e v3.1.7 da Usaparts, sem os nomes novos dos sistemas da Usaparts): Painel de
+   fretes para decisão (`fretes/decisao.ts`, `GET /fretes/painel/decisao`); app de Cotação no computador
+   (`/cotacao-app`, manifesto `GET /api/app/manifest-cotacao.webmanifest` pela empresa do endereço) e aba Cotar no app do
+   celular; PDFs dos CT-es (`lib/dacte-pdf.ts`, deps `jspdf` e `fflate` no web); frete por canal (`fretes/canais.ts`);
+   diagnóstico com correção aplicável; campanha de despacho por terceiro; cidades atendidas em cartões
+   (`parseCardsHtml`); avisos do servidor só na plataforma (`monitor_avisos` da empresa dona, `assertPlatform`) e vigia
+   da Evolution (`deploy/whatsapp.sh vigia`, cron `/etc/cron.d/saascrm-whatsapp-vigia`, ligado pelo deploy);
+   `MailService.sendNotice` (remetente `smtp_avisos` da empresa; sem ele, como `send`, com o da plataforma); página
+   `/privacidade` e `POST /api/public/postagens/instagram/{desautorizar,exclusao}` (empresa pelo endereço; no painel da
+   plataforma confere com o app da plataforma e procura a conta nas empresas que usam esse app); Google Shopping com nova
+   tentativa; junção de conversa "Contato" sem erro de mensagem repetida.
 
 ## Como está no ar
 

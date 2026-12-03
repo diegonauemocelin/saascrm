@@ -121,7 +121,7 @@ export class SugestoesService {
     const label = STATUS_LABEL[s.status as SuggestionStatus] ?? s.status
     const link = `${await this.tenants.url(s.tenantId)}/sugestoes`
     const body = `Sua sugestão “${s.title}” está agora como: ${label}.${s.reply ? ` Resposta: ${s.reply}` : ''}`
-    await this.mail.send(s.tenantId, {
+    await this.mail.sendNotice(s.tenantId, {
       to: author.email,
       subject: `Sua sugestão foi atualizada - ${branding.appName}`,
       text: `Olá, ${author.name}.\n\n${body}\n\n${link}`,

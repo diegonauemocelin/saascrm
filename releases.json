@@ -2,6 +2,78 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.6",
+      "date": "2026-12-03",
+      "title": "Painel de fretes para decisão, app de Cotação e avisos do servidor",
+      "changes": [
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "Painel de fretes para decisão: frete de vendas e de compras sobre o valor da mercadoria, ICMS dos CT-es, economia realizada e dinheiro em jogo, estados de venda e de compra, transportadoras e meses."
+        },
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "Cotação de frete no app do celular (aba Cotar) e app de Cotação para o computador (/cotacao-app, instalado pelo Chrome ou Edge), só com a cotação e o histórico."
+        },
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "CT-e: Baixar PDFs (DACTE) de tudo o que está no filtro, salvos numa pasta escolhida (ou num .zip), como os XMLs."
+        },
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "Relatórios: frete por canal de venda (site, Mercado Livre, outros marketplaces, vendedores), sobre o valor das notas, por mês, filial e transportadora."
+        },
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "Diagnóstico das tabelas: a conciliação sugere a correção pronta (ICMS, nome no CT-e, reajuste, desligar, taxa nova ou acréscimo) e aplica com um clique num rascunho."
+        },
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "Campanha de despacho por terceiro: custo da empresa para levar a mercadoria até a transportadora, somado ao frete também nas cotações online."
+        },
+        {
+          "type": "melhoria",
+          "area": "Fretes",
+          "text": "Cotação: Imprimir sem abrir outra janela, interno ou para o cliente, com o papel nas cores da marca, também no tema escuro."
+        },
+        {
+          "type": "melhoria",
+          "area": "Fretes",
+          "text": "Transportadoras: cidades atendidas lidas do site também em cartões (base, tarifa e cidades de todos os estados); cidade da lista sem preço na tabela vigente aparece explicada."
+        },
+        {
+          "type": "novo",
+          "area": "Monitoramento",
+          "text": "Avisos do servidor (painel da plataforma): aviso no celular e por e-mail quando a memória ou o disco passam do limite, o WhatsApp cai ou o backup atrasa; o WhatsApp é reiniciado sozinho quando para de responder."
+        },
+        {
+          "type": "novo",
+          "area": "Configurações",
+          "text": "Remetente próprio para as notificações do CRM (senha, avisos e resumos), separado do servidor de e-mail das campanhas."
+        },
+        {
+          "type": "novo",
+          "area": "Marketing",
+          "text": "Página pública de política de privacidade e exclusão de dados (/privacidade) e os endereços que a Meta chama quando a conta remove o app do Instagram ou pede a exclusão dos dados."
+        },
+        {
+          "type": "correcao",
+          "area": "Marketing",
+          "text": "Frete no Google Shopping: nova tentativa quando o Google demora, últimos produtos pela data do cálculo, enviados sem contar os com erro e os motivos dos erros na tela."
+        },
+        {
+          "type": "correcao",
+          "area": "Chat",
+          "text": "Juntar a conversa sem telefone (\"Contato\") com a do telefone não dá mais erro quando a mesma mensagem chegou nas duas; as etiquetas também passam."
+        }
+      ]
+    },
+    {
       "version": "2.0.5",
       "date": "2026-12-03",
       "title": "Várias transportadoras do SSW e componentes editáveis durante a cópia",

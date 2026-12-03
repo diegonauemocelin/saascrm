@@ -134,7 +134,7 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
     const details = `${when} · ${deviceOf(ctx.userAgent).label} · IP ${maskIp(ctx.ip)}`
     const advice = 'Se foi você, não precisa fazer nada. Se não foi, troque a senha agora e, em Meu perfil → Aparelhos conectados, desconecte os aparelhos que não reconhece.'
     const link = `${await this.tenants.url(user.tenantId)}/meu-perfil`
-    await this.mail.send(user.tenantId, {
+    await this.mail.sendNotice(user.tenantId, {
       to: user.email,
       subject: `${text.subject} - ${branding.appName}`,
       text: `Olá, ${user.name}.\n\n${text.body}\n\n${details}\n\n${advice}\n\n${link}`,
