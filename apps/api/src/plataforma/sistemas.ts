@@ -9,7 +9,7 @@ import { MODULE_KEYS, type PermissionSet } from '../common/permissions'
 export const BASE_MODULES = ['dashboard', 'leads', 'cadastros', 'usuarios', 'perfis', 'configuracoes', 'sugestoes', 'auditoria'] as const
 
 export const SYSTEMS = [
-  { key: 'atendimento', label: 'MultiVendas · Atendimento (Pré-Vendas, Pós-Vendas, busca de leads e controle de brindes)', modules: ['pre_vendas', 'pos_vendas', 'brindes', 'prospeccao'] },
+  { key: 'atendimento', label: 'MultiVendas · Atendimento (Pré-Vendas, Pós-Vendas, garantia e devoluções, busca de leads e controle de brindes)', modules: ['pre_vendas', 'pos_vendas', 'garantia', 'brindes', 'prospeccao'] },
   { key: 'whatsapp', label: 'MultiChat · WhatsApp (chat, números e monitoramento)', modules: ['chat', 'monitoramento', 'whatsapp'] },
   { key: 'captura', label: 'MultiLeads · Captura de leads (formulários, pop-ups e botões)', modules: ['captura'] },
   { key: 'email_marketing', label: 'MultiCampanhas · E-mail marketing, landing pages, automações e Web Push', modules: ['email_marketing', 'automacoes', 'web_push'] },

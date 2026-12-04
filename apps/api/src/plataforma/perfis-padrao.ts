@@ -26,7 +26,7 @@ export async function applyPlatformBranding(prisma: PrismaClient, tenantId: stri
 }
 
 const MODULES = [
-  'dashboard', 'leads', 'carrinhos', 'pre_vendas', 'pos_vendas', 'cadastros', 'chat', 'captura', 'email_marketing',
+  'dashboard', 'leads', 'carrinhos', 'pre_vendas', 'pos_vendas', 'garantia', 'cadastros', 'chat', 'captura', 'email_marketing',
   'whatsapp', 'automacoes', 'catalogo', 'relatorios', 'google_ads', 'usuarios', 'perfis', 'configuracoes', 'auditoria',
 ] as const
 type Mod = (typeof MODULES)[number]
@@ -55,7 +55,7 @@ export const DEFAULT_ROLES: { name: string; description: string; require2fa: boo
     name: 'Pós-Vendas',
     description: 'Atendimento de pós-vendas e chat.',
     require2fa: false,
-    perms: { dashboard: VIEW, leads: WORK, pos_vendas: WORK, chat: WORK, relatorios: VIEW },
+    perms: { dashboard: VIEW, leads: WORK, pos_vendas: WORK, garantia: WORK, chat: WORK, relatorios: VIEW },
   },
   {
     name: 'Vendedor',

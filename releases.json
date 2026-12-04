@@ -2,6 +2,53 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.7",
+      "date": "2026-12-04",
+      "title": "Frota do cliente e recompra, Garantia e devoluções e conferência de frete com acréscimo do vendedor",
+      "changes": [
+        {
+          "type": "novo",
+          "area": "Atendimento",
+          "text": "Frota do cliente: máquinas e equipamentos do cliente (marca, modelo, série, ano e horímetro) pela conversa e pela ficha do lead, com lembretes de recompra avisados pelo WhatsApp, à mão ou automático, com intervalo aleatório entre as mensagens."
+        },
+        {
+          "type": "novo",
+          "area": "Atendimento",
+          "text": "Pós-Vendas › Recompra (frota): lembretes vencidos e próximos, mensagem com prévia e envio; filtro por marca e modelo na base de leads e nos segmentos de e-mail."
+        },
+        {
+          "type": "novo",
+          "area": "Atendimento",
+          "text": "Garantia e devoluções: chamado aberto pela conversa (pedido, NF, peça, fotos e defeito), etapas com aviso ao cliente pelo WhatsApp, frete de volta pela cotação e relatório de defeitos por marca, peça e fornecedor. Faz parte do sistema de Atendimento dos planos."
+        },
+        {
+          "type": "novo",
+          "area": "Fretes",
+          "text": "Conferência de frete: filtro \"Nota abaixo do CT-e + acréscimo\" (padrão 20%); acima disso, o que passou aparece como poupança do vendedor."
+        },
+        {
+          "type": "melhoria",
+          "area": "Fretes",
+          "text": "Cotação de frete: botão Nova cotação, que limpa tudo e recomeça sem recarregar a página."
+        },
+        {
+          "type": "melhoria",
+          "area": "Marketing",
+          "text": "Mapa de vendas com o endereço de entrega do pedido da loja virtual (marketplace e loja sem cliente cadastrado)."
+        },
+        {
+          "type": "correcao",
+          "area": "Fretes",
+          "text": "Importação de tabela de frete: a cidade com preço próprio vale mais que a mesma cidade na lista da região."
+        },
+        {
+          "type": "correcao",
+          "area": "Fretes",
+          "text": "App de Cotação (e de Chat) instala no computador mesmo com outro app do CRM já instalado."
+        }
+      ]
+    },
+    {
       "version": "2.0.6",
       "date": "2026-12-03",
       "title": "Painel de fretes para decisão, app de Cotação e avisos do servidor",

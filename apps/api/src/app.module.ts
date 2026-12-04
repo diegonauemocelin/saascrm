@@ -36,6 +36,8 @@ import { LojasModule } from './lojas/lojas.module'
 import { FretesModule } from './fretes/fretes.module'
 import { BrindesModule } from './brindes/brindes.module'
 import { FidelidadeModule } from './fidelidade/fidelidade.module'
+import { FrotaModule } from './frota/frota.module'
+import { GarantiaModule } from './garantia/garantia.module'
 import { BiModule } from './bi/bi.module'
 import { AnalisesModule } from './analises/analises.module'
 import { WebPushModule } from './webpush/webpush.module'
@@ -113,6 +115,8 @@ import { UsersService } from './users/users.service'
     FretesModule,
     BrindesModule,
     FidelidadeModule,
+    FrotaModule,
+    GarantiaModule,
     WebPushModule,
     MerchantModule,
     BiModule,

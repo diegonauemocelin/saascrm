@@ -400,6 +400,13 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `/privacidade` e `POST /api/public/postagens/instagram/{desautorizar,exclusao}` (empresa pelo endereço; no painel da
    plataforma confere com o app da plataforma e procura a conta nas empresas que usam esse app); Google Shopping com nova
    tentativa; junção de conversa "Contato" sem erro de mensagem repetida.
+93. **2.0.7** (04/12/2026, da v3.1.8 da Usaparts): frota do cliente (`frota/`, tabelas `customer_machines` e
+   `machine_reminders`, rotas `/frota`, envio automático com intervalo aleatório; sem lista fixa de marcas,
+   `COMMON_BRANDS` vazio); Garantia e devoluções (`garantia/`, tabelas `warranty_claims` e `warranty_events`, módulo
+   `garantia` no sistema `atendimento` e no perfil padrão Pós-Vendas, migração dá o módulo a quem vê Pós-Vendas);
+   conferência de frete com `acrescimo` (nota CIF abaixo do CT-e + %; acima vira aviso de poupança do vendedor);
+   botão Nova cotação (formulário com `key` da navegação); mapa de vendas com endereço de entrega da Magazord;
+   importação de tabela com a cidade própria vencendo a região; manifesto do app escolhido em `theme-init.js`.
 
 ## Como está no ar
 
