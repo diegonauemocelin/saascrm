@@ -407,6 +407,13 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    conferência de frete com `acrescimo` (nota CIF abaixo do CT-e + %; acima vira aviso de poupança do vendedor);
    botão Nova cotação (formulário com `key` da navegação); mapa de vendas com endereço de entrega da Magazord;
    importação de tabela com a cidade própria vencendo a região; manifesto do app escolhido em `theme-init.js`.
+94. **2.0.8** (04/12/2026, da v3.1.9 da Usaparts): campanha de frete `ACORDO_CTE` (acordo com a transportadora: CT-e
+   = % do valor total da NF ou valor fixo, `agreementBase`, e onde valida, `validateIn`: conciliação e/ou conferência;
+   não entra na cotação, `regras-nota.ts`); conciliação do CT-e pelo acordo (`recSource` `REGRA_NF`) e reconciliação
+   dos últimos 180 dias ao salvar as campanhas (`CteService.reconcileAgreements`, injetado no `FretesController`);
+   conferência com o esperado do acordo (CASE no SQL) e filtro de várias transportadoras (ids por vírgula); importar
+   NF-e de uma pasta do computador (`lib/pasta-nfe.ts`, File System Access, só os arquivos novos em lotes .zip).
+   Sem migração.
 
 ## Como está no ar
 
