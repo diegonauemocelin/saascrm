@@ -414,6 +414,14 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    conferência com o esperado do acordo (CASE no SQL) e filtro de várias transportadoras (ids por vírgula); importar
    NF-e de uma pasta do computador (`lib/pasta-nfe.ts`, File System Access, só os arquivos novos em lotes .zip).
    Sem migração.
+95. **2.0.9** (04/12/2026, da v3.1.10 da Usaparts): automação "Recuperar venda perdida" (`lostSalePreset` em
+   `automacoes/fluxo.ts`, `POST automacoes/modelo/venda-perdida`, nasce desligada com o nome da empresa no texto);
+   `automations.exitOnReply` (migração `20261204180000_automacao_sai_ao_responder`: sai do fluxo quando o lead manda
+   mensagem no WhatsApp, conferido a cada minuto em `exitOnReplies`), condição `respondeu_whatsapp`, variáveis
+   {vendedor}/{motivo} e números do WhatsApp no relatório do fluxo; "Simular na Magazord" na cotação
+   (`POST fretes/magazord-frete`, permissão `fretes_cotacao` create); importação lê a isenção de cubagem
+   (`cubageExemptM3`); diagnóstico `PESO_MENOR` (pesos em `recDetail.weights`) e total das taxas fora da tabela;
+   conferência com resumo por vendedor (`sellers` no `freightAudit`).
 
 ## Como está no ar
 
