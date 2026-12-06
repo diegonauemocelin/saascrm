@@ -422,6 +422,12 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    (`POST fretes/magazord-frete`, permissão `fretes_cotacao` create); importação lê a isenção de cubagem
    (`cubageExemptM3`); diagnóstico `PESO_MENOR` (pesos em `recDetail.weights`) e total das taxas fora da tabela;
    conferência com resumo por vendedor (`sellers` no `freightAudit`).
+96. **2.0.10** (06/12/2026, das v3.1.11 e v3.1.12 da Usaparts): cotação de compra com a filial como destino e o CEP
+   do fornecedor como origem obrigatória (`prepare` devolve `originUf` pelo CEP do fornecedor, `purchase` e
+   `recipientDoc` = CNPJ da filial para TDA/TDE; nas APIs online o fornecedor é o remetente; só CNPJ; `operation`
+   no `inputSnapshot` para o "refazer cálculo"); tela esconde o documento do ERP e o repasse ao cliente na compra.
+   Importação de NF-e com progresso em memória (`running` no `NfeService`), `GET fretes/nfe/importacoes/:id/situacao`
+   (RODANDO / CONCLUIDA / INTERROMPIDA, filtrado pela empresa) e `NfeImportWatcher` nos dois layouts (aviso em qualquer tela).
 
 ## Como está no ar
 

@@ -2,6 +2,29 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.10",
+      "date": "2026-12-06",
+      "title": "Cotação de frete de compra com origem no fornecedor e aviso de fim da importação de NF-e",
+      "changes": [
+        {
+          "type": "correcao",
+          "text": "Cotação de frete de compra: ao escolher Compra, a filial vira o destino (CEP, cidade e UF preenchidos) e a origem é o CEP do fornecedor, obrigatório. O ICMS usa o estado do fornecedor e as transportadoras com cotação online recebem o fornecedor como remetente."
+        },
+        {
+          "type": "melhoria",
+          "text": "Cotação de compra: o bloco do destinatário vira Fornecedor, só com CNPJ (sem pessoa física); o documento do ERP some, e o resultado não mostra o repasse do vendedor nem o total a cobrar do cliente."
+        },
+        {
+          "type": "melhoria",
+          "text": "Importar XML de NF-e: a janela mostra o progresso (notas lidas de quantas) e, quando a importação termina, aparece um aviso com o resumo em qualquer tela do sistema, mesmo com a janela fechada."
+        },
+        {
+          "type": "correcao",
+          "text": "Importação de NF-e interrompida no meio (por exemplo, numa atualização do sistema) agora avisa para importar de novo, em vez de ficar \"importando\" sem fim; as notas que já entraram são puladas."
+        }
+      ]
+    },
+    {
       "version": "2.0.9",
       "date": "2026-12-04",
       "title": "Recuperar venda perdida pelo WhatsApp, Simular na Magazord e diagnóstico das tabelas de frete",
