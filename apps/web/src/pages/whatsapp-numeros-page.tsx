@@ -267,6 +267,7 @@ export function Numbers() {
           </p>
           <AgendaLink />
           <TranscricaoCard editable={can('whatsapp', 'edit')} />
+          <ObservacaoVendedorCard editable={can('whatsapp', 'edit')} />
           <FiliaisCard editable={can('whatsapp', 'edit')} />
         </div>
       )}
@@ -1011,6 +1012,41 @@ function TranscricaoCard({ editable }: { editable: boolean }) {
         </div>
         <Switch checked={!!q.data?.enabled} disabled={!editable || !q.data || save.isPending} onCheckedChange={(v) => save.mutate(v)} aria-label="Transcrever os áudios sozinho" />
       </CardHeader>
+    </Card>
+  )
+}
+
+/** Observação em destaque (negrito) que vai junto quando a pré-venda repassa um contato ao vendedor. */
+function ObservacaoVendedorCard({ editable }: { editable: boolean }) {
+  const qc = useQueryClient()
+  const q = useQuery({ queryKey: ['chat-observacao-vendedor'], queryFn: () => api.get<{ text: string }>('/chat/observacao-vendedor') })
+  const [text, setText] = useState<string | null>(null)
+  const value = text ?? q.data?.text ?? ''
+  const save = useMutation({
+    mutationFn: () => api.put<{ text: string }>('/chat/observacao-vendedor', { texto: value }),
+    onSuccess: (data) => {
+      qc.setQueryData(['chat-observacao-vendedor'], data)
+      setText(null)
+      toast.success('Observação salva.')
+    },
+    onError: (e) => toast.error(errorMessage(e)),
+  })
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">Observação ao repassar contato ao vendedor</CardTitle>
+        <CardDescription>
+          Quando a pré-venda envia o contato do cliente a um vendedor (ou compartilha um contato numa conversa com colega), esta frase vai junto, em negrito. Ex.: Montar cotação e encaminhar no grupo. Em branco, nada é acrescentado.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center gap-2">
+        <Input className="max-w-md" value={value} maxLength={200} onChange={(e) => setText(e.target.value)} placeholder="Ex.: Montar cotação e encaminhar no grupo" disabled={!editable || !q.data} aria-label="Observação ao repassar contato ao vendedor" />
+        {editable && (
+          <Button size="sm" onClick={() => save.mutate()} disabled={save.isPending || text === null}>
+            Salvar
+          </Button>
+        )}
+      </CardContent>
     </Card>
   )
 }

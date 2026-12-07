@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ChatService } from '../src/whatsapp/chat.service'
+import { ChatService, sellerNoteText } from '../src/whatsapp/chat.service'
 
 // "Enviar cliente ao vendedor": o cartão do cliente (nome e telefone) vai ao WhatsApp do vendedor, pelo mesmo número.
 const user = { id: 'ana', tenantId: 't1', name: 'Ana', permissions: {}, role: { isSystem: true } }
@@ -27,6 +27,7 @@ function make(o: { sellerPhone?: string | null; existing?: boolean; contact?: bo
     start: async (_u: unknown, d: Record<string, unknown>) => (starts.push(d), { id: 'c2' }),
     sendContext: async () => ({ client, number: { instanceName: 'i' }, target: '5549999991111', conv: { jid: 'x' } }),
     recordSent: async () => ({}),
+    sellerNote: async () => '*Montar cotação*',
   })
   return { svc, sent, updates, contacts, starts }
 }
@@ -36,7 +37,7 @@ describe('Enviar o contato do cliente ao vendedor', () => {
     const { svc, sent, starts, contacts, updates } = make()
     expect(await svc.sendClientToSeller(user as never, 'c1', 's1')).toEqual({ seller: 'Cleiton André', conversationId: 'c2' })
     expect(starts[0]).toEqual({ numberId: 'x', phone: '+5549999991111' })
-    expect(sent[0]).toEqual({ type: 'texto', text: 'Contato do cliente Antonio Maruchi (código 10234), enviado pela pré-venda:' })
+    expect(sent[0]).toEqual({ type: 'texto', text: 'Contato do cliente Antonio Maruchi (código 10234), enviado pela pré-venda.\n\n*Montar cotação*' })
     expect(sent[1]!.type).toBe('contato')
     expect(sent[1]!.text).toContain('Antonio Maruchi')
     // vendedor entra como colega: a resposta dele não vira lead nem pré-venda
@@ -55,5 +56,12 @@ describe('Enviar o contato do cliente ao vendedor', () => {
     const { svc, sent } = make({ sellerPhone: null })
     await expect(svc.sendClientToSeller(user as never, 'c1', 's1')).rejects.toThrow(/não tem telefone/)
     expect(sent).toEqual([])
+  })
+
+  it('observação ao vendedor: negrito, sem asteriscos repetidos; vazia não manda nada', () => {
+    expect(sellerNoteText(' Montar cotação e encaminhar no grupo ')).toBe('*Montar cotação e encaminhar no grupo*')
+    expect(sellerNoteText('*já em negrito*')).toBe('*já em negrito*')
+    expect(sellerNoteText('  ')).toBe('')
+    expect(sellerNoteText(undefined)).toBe('')
   })
 })

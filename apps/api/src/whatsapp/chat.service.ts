@@ -50,6 +50,14 @@ function mentionJids(m: { mentions: Prisma.JsonValue; text?: string | null }) {
   return [...new Set([...(m.text ?? '').matchAll(/@(\d{8,20})\b/g)].map((x) => x[1]!))].slice(0, 20).map((id) => ({ id, jids: [`${id}@s.whatsapp.net`, `${id}@lid`], name: null as string | null }))
 }
 
+/** Observação que vai junto quando a pré-venda repassa um contato ao vendedor (configurável por empresa; vazia = nenhuma). */
+export const SELLER_NOTE_KEY = 'chat_observacao_vendedor'
+/** Texto da observação em destaque: *negrito* do WhatsApp, sem repetir asteriscos. */
+export const sellerNoteText = (raw: string | null | undefined) => {
+  const t = (raw ?? '').replace(/\*/g, '').replace(/\s+/g, ' ').trim().slice(0, 200)
+  return t ? `*${t}*` : ''
+}
+
 @Injectable()
 export class ChatService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger('WhatsAppChat')
@@ -1095,6 +1103,7 @@ export class ChatService implements OnApplicationBootstrap, OnModuleDestroy {
       const ids = r.assignedSellerId ? [r.assignedSellerId] : (numberSellers?.get(r.numberId) ?? [])
       return ids.map((id) => sellerName.get(id)).filter(Boolean).join(', ') || null
     }
+    const canQuality = can(user.permissions, user.role.isSystem, 'monitoramento', 'view')
     return {
       total,
       page,
@@ -1121,6 +1130,8 @@ export class ChatService implements OnApplicationBootstrap, OnModuleDestroy {
         lastFromMe: r.lastFromMe,
         noReplyNeeded: r.noReplyNeeded,
         lastInboundAt: r.lastInboundAt,
+        // Qualidade do atendimento: só quem monitora vê a cor.
+        ...(canQuality && r.qualityLevel ? { quality: { level: r.qualityLevel, reason: r.qualityReason, at: r.qualityAt } } : {}),
         category: r.category,
         status: r.status,
         reminderAt: reminders.get(r.id) ?? null,
@@ -1943,11 +1954,33 @@ export class ChatService implements OnApplicationBootstrap, OnModuleDestroy {
     return { sent: results.filter((r) => r.ok).length, messages: list.length, skipped, results }
   }
 
+  /** Observação ao repassar contato ao vendedor, já em negrito (vazia = nenhuma). */
+  async sellerNote(tenantId: string) {
+    return sellerNoteText((await this.settings.get<{ text?: string }>(tenantId, SELLER_NOTE_KEY, {})).text)
+  }
+
+  async sellerNoteConfig(tenantId: string) {
+    return { text: (await this.settings.get<{ text?: string }>(tenantId, SELLER_NOTE_KEY, {})).text ?? '' }
+  }
+
+  async setSellerNote(user: AuthUser, text: string) {
+    this.assertWhatsappAdmin(user)
+    const t = text.replace(/\*/g, '').replace(/\s+/g, ' ').trim().slice(0, 200)
+    await this.settings.set(user.tenantId, SELLER_NOTE_KEY, { text: t })
+    return { text: t }
+  }
+
   /** Compartilha um contato (cartão) na conversa. */
   async sendContact(user: AuthUser, id: string, d: { name: string; phone: string }) {
     const card = contactCard(d.name, d.phone)
     if ('error' in card) throw new BadRequestException(card.error)
     const c = await this.sendContext(user, id)
+    // Contato repassado a um colega (vendedor): vai junto a observação em destaque para ele montar a cotação.
+    const note = c.conv.category === 'COLEGA' ? await this.sellerNote(user.tenantId) : ''
+    if (note) {
+      const t = await c.client.sendText(c.number.instanceName, c.target, note).catch((e: unknown) => this.fail(e))
+      await this.recordSent(user, c, t, { type: 'texto', text: note })
+    }
     const r = await c.client.sendContact(c.number.instanceName, c.target, card).catch((e: unknown) => this.fail(e))
     return this.recordSent(user, c, r, { type: 'contato', text: card.text })
   }
@@ -1977,7 +2010,8 @@ export class ChatService implements OnApplicationBootstrap, OnModuleDestroy {
     if (!before) await this.prisma.whatsappConversation.update({ where: { id: target.id }, data: { category: 'COLEGA', name: seller.name } })
     const lead = conv.leadId ? await this.prisma.lead.findUnique({ where: { id: conv.leadId }, select: { customerCode: true } }) : null
     const c = await this.sendContext(user, target.id)
-    const intro = `Contato do cliente ${name}${lead?.customerCode ? ` (código ${lead.customerCode})` : ''}, enviado pela pré-venda:`
+    const note = await this.sellerNote(user.tenantId)
+    const intro = `Contato do cliente ${name}${lead?.customerCode ? ` (código ${lead.customerCode})` : ''}, enviado pela pré-venda.${note ? `\n\n${note}` : ''}`
     const t = await c.client.sendText(c.number.instanceName, c.target, intro).catch((e: unknown) => this.fail(e))
     await this.recordSent(user, c, t, { type: 'texto', text: intro })
     const r = await c.client.sendContact(c.number.instanceName, c.target, card).catch((e: unknown) => this.fail(e))

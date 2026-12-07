@@ -428,6 +428,14 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    no `inputSnapshot` para o "refazer cálculo"); tela esconde o documento do ERP e o repasse ao cliente na compra.
    Importação de NF-e com progresso em memória (`running` no `NfeService`), `GET fretes/nfe/importacoes/:id/situacao`
    (RODANDO / CONCLUIDA / INTERROMPIDA, filtrado pela empresa) e `NfeImportWatcher` nos dois layouts (aviso em qualquer tela).
+97. **2.0.11** (07/12/2026, da v3.1.13 da Usaparts): filtro de várias transportadoras (inclusive emitentes de CT-e sem
+   cadastro, `cnpj-XXXX`) em todas as telas de fretes e divergências do CT-e em várias; tarifário ME1 do Mercado Livre
+   (`fretes/ml-tarifario`; aviso do Mercado Livre em `/api/webhooks/ml-tarifario/:token`, empresa pelo endereço com
+   `requireFromHost`; `apiUploadForm` no `MercadoLivreService`, pois o `apiUpload` daqui já existia); atendimento ligado
+   à NF-e (`invoiceKey`, itens da nota, produtos comprados); prazo aprendido dos CT-e; tempo de resposta e avisos do
+   Assistente ML; Revenda sem frota; recompra pelo número do vendedor; Qualidade do atendimento (regras + Claude Haiku,
+   áudios transcritos pelo Gemini; prompt genérico). A observação ao repassar contato ao vendedor é configurável por
+   empresa (`chat_observacao_vendedor`, Números de WhatsApp; vazia = nada), em vez do texto fixo da Usaparts.
 
 ## Como está no ar
 

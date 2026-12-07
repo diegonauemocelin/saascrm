@@ -334,6 +334,10 @@ class TranscricaoDto {
   @IsBoolean() ativa!: boolean
 }
 
+class ObservacaoVendedorDto {
+  @IsString() @MaxLength(200) texto!: string
+}
+
 class FiliaisDto {
   @IsArray() @ArrayMaxSize(20) regras!: unknown[]
 }
@@ -365,6 +369,17 @@ export class ChatController {
   setTranscribe(@CurrentUser() user: AuthUser, @Body() dto: TranscricaoDto) {
     this.chat.assertWhatsappAdmin(user)
     return this.ia.setTranscribe(user.tenantId, dto.ativa)
+  }
+
+  /** Observação que vai em destaque quando a pré-venda repassa um contato ao vendedor. */
+  @Get('observacao-vendedor')
+  sellerNote(@CurrentUser() user: AuthUser) {
+    return this.chat.sellerNoteConfig(user.tenantId)
+  }
+
+  @Put('observacao-vendedor')
+  setSellerNote(@CurrentUser() user: AuthUser, @Body() dto: ObservacaoVendedorDto) {
+    return this.chat.setSellerNote(user, dto.texto)
   }
 
   /** Filial sugerida pelo DDD do contato (só sinaliza no chat). */
