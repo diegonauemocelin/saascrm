@@ -436,6 +436,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    Assistente ML; Revenda sem frota; recompra pelo número do vendedor; Qualidade do atendimento (regras + Claude Haiku,
    áudios transcritos pelo Gemini; prompt genérico). A observação ao repassar contato ao vendedor é configurável por
    empresa (`chat_observacao_vendedor`, Números de WhatsApp; vazia = nada), em vez do texto fixo da Usaparts.
+98. **2.0.12** (07/12/2026, da v3.1.14 da Usaparts): captura de CT-e na SEFAZ também pelos CNPJs das filiais com a
+   mesma raiz do certificado A1 (uma linha em `freight_sefaz_configs` por CNPJ, NSU e pausa próprios; certificado,
+   ambiente e período vêm da matriz); campo `catchUp` (primeira leitura ou "ler de novo": até 90 dias, sem o corte de
+   dias); respiro entre consultas (2 s) e entre CNPJs (15 s), e para a rodada se a SEFAZ responder 656; Buscar agora em
+   segundo plano. A migração daqui só cria a coluna: diferente da Usaparts, não zera o NSU da matriz das empresas.
 
 ## Como está no ar
 
