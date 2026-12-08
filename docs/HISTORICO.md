@@ -441,6 +441,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    ambiente e período vêm da matriz); campo `catchUp` (primeira leitura ou "ler de novo": até 90 dias, sem o corte de
    dias); respiro entre consultas (2 s) e entre CNPJs (15 s), e para a rodada se a SEFAZ responder 656; Buscar agora em
    segundo plano. A migração daqui só cria a coluna: diferente da Usaparts, não zera o NSU da matriz das empresas.
+99. **2.0.13** (08/12/2026, da v3.1.16 da Usaparts; a v3.1.15, texto fixo do lembrete ao repassar contato, não veio: aqui
+   o texto é configurável por empresa): Diagnóstico das tabelas › "Acréscimo provisório sugerido" (`fretes/acrescimo.ts`,
+   `GET/POST /fretes/ctes/diagnostico/acrescimos`): por transportadora, cobrado ÷ tabela nos CT-es e o % sugerido para
+   uma campanha ACRESCIMO (também por UF); campanha com `autoAdjust` recalculada todo dia (6h, CT-es de 30 dias, teto
+   50%, por empresa) e desligada quando a transportadora cobra perto da tabela.
 
 ## Como está no ar
 
