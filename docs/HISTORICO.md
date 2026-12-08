@@ -455,6 +455,18 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    depois da validação da Azul (JSON da minuta de teste para api.toolkit@voeazul.com.br). Os CT-es da Azul seguem
    conferidos pela tabela (a Azul não entra na aprovação automática das transportadoras de API). Braspress com login
    da API por filial (`braspress.units`; sem login da filial, o geral). `main.ts`: corpo de até 2 MB em `/api/fretes/azul`.
+101. **2.0.15** (08/12/2026, da v3.1.18 da Usaparts): resultado das vendas na Visão geral de Marketplaces
+   (`GET /marketplace-planejamento/resultado?periodo=mes|mes_anterior|30d|7d`): vendido, valor limpo e % exata de todos os
+   canais (Mercado Livre pelos pedidos dele, com o frete real de cada envio lido de `/shipments/{id}/costs` e guardado em
+   `marketplace_shipment_costs`; os outros pela Magazord, com a tarifa do marketplace ou a informada à mão em
+   `PlanConfig.manualFees`), produto sem custo fora da conta, contra a meta de margem (`PlanConfig.targetMarginPct`;
+   no SaaS começa vazia, cada empresa define). Vigia de preço em Preços e promoções (`marketplace_price_watches`,
+   `precos/vigia.ts`): a cada 6 horas confere o lucro no preço do ML, sugere o preço do mínimo (modo `margem_venda`) e
+   avisa por push; envio com um clique; só empresas com Preços no plano e acesso liberado; sem meta nem mínimo, fica
+   "Falta dado". Carrinho abandonado vira "Campanha enviada" (`contactStatus` CAMPANHA) quando a automação manda o e-mail
+   ou o WhatsApp, e Recuperado se o cliente comprar. WhatsApp das automações com intervalo aleatório por número
+   (`automacoes.whatsapp_intervalo`, padrão 2 a 10 min). Etiqueta da Azul: volumes só com os campos da API e lojas pela
+   cidade e pelo estado quando não há loja perto do CEP.
 
 ## Como está no ar
 
