@@ -69,7 +69,7 @@ export class SefazService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   /**
-   * Filiais com a mesma raiz de CNPJ do certificado (Logística e Fretes › Filiais, ativas): uma linha de consulta por
+   * Filiais com a mesma raiz de CNPJ do certificado (Fretes › Filiais, ativas): uma linha de consulta por
    * CNPJ, com NSU próprio. Usam o certificado, o ambiente e o período da matriz.
    */
   private async branches(main: FreightSefazConfig) {

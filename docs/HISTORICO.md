@@ -446,6 +446,15 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `GET/POST /fretes/ctes/diagnostico/acrescimos`): por transportadora, cobrado ÷ tabela nos CT-es e o % sugerido para
    uma campanha ACRESCIMO (também por UF); campanha com `autoAdjust` recalculada todo dia (6h, CT-es de 30 dias, teto
    50%, por empresa) e desligada quando a transportadora cobra perto da tabela.
+100. **2.0.14** (08/12/2026, da v3.1.17 da Usaparts): Azul Cargo pela API Integração Fácil (ediapi.onlineapp.com.br/toolkit;
+   homologação em hmg.onlineapp.com.br/EDIv2_API_INTEGRACAO_Toolkit): cotação online (um preço e prazo por serviço;
+   token de 8 h guardado por empresa e ambiente) e etiqueta de envio (`fretes/azul-etiqueta*.ts`, `POST
+   /fretes/azul/preparar|emitir`, `GET /fretes/azul/minutas`): com o XML da NF-e emite a minuta (AWB) com a forma de
+   pagamento configurada (PX conta corrente por padrão), guarda em `freight_azul_awbs` (etiquetas, pedido sem o token e
+   resposta) e imprime 10 x 15 por volume (Code 128 do AWB, layout a confirmar com a Azul). A emissão em produção só
+   depois da validação da Azul (JSON da minuta de teste para api.toolkit@voeazul.com.br). Os CT-es da Azul seguem
+   conferidos pela tabela (a Azul não entra na aprovação automática das transportadoras de API). Braspress com login
+   da API por filial (`braspress.units`; sem login da filial, o geral). `main.ts`: corpo de até 2 MB em `/api/fretes/azul`.
 
 ## Como está no ar
 
