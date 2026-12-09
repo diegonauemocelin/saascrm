@@ -505,6 +505,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    (migração `20261214120000_motivo_lead_desqualificado`) e filtro de motivo com vários ids. Azul: serviços marcados que
    não vêm na consulta geral (ex.: ECOMM_CORP) são pedidos à parte pelo `SiglaServico`; etiqueta com volumes sem peso
    divide o peso total da cotação ou da nota (`fillVolumeWeights`).
+108. **2.0.22** (09/12/2026, da v3.1.24 da Usaparts): Poupança de frete em três cores: verde (sobra), amarelo (abaixo
+   de cotação + acréscimo) e vermelho (nota abaixo do próprio CT-e). `walletBalances` soma `abaixoCte`/`notasAbaixoCte`
+   por vendedor e o total sai em `totals.abaixoCte` (quadro e coluna "Abaixo do CT-e").
 
 ## Como está no ar
 
