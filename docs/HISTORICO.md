@@ -480,6 +480,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    aviso (OnlineQuote `warning`) usa o valor e mostra o aviso sem HTML. A cotação mostra só as opções que atendem; erro,
    sem cobertura, sem tabela ou vencida vão para o grupo recolhido. Selo "Tabela conferida" por empresa (setting
    `fretes.tabelas_conferidas`, `GET/PUT /fretes/tabelas-conferidas`, `components/fretes/tabela-conferida.tsx`).
+104. **2.0.18** (09/12/2026, da v3.1.20 da Usaparts): o selo "Tabela conferida" passa a ser marcado na tabela de frete
+   (lista e detalhe de Tabelas de frete, `TableCheckControl`), não mais na cotação. `PUT /fretes/tabelas-conferidas` recebe
+   `tableId` e guarda (setting `fretes.tabelas_conferidas`, por empresa) a versão publicada e a vigência do momento; o selo
+   some se outra versão for publicada, a vigência mudar ou a tabela vencer. Chaves antigas da cotação online são
+   descartadas. Na cotação o selo só aparece e leva à tabela.
 
 ## Como está no ar
 
