@@ -475,6 +475,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `/api/public/site`. O formulário "Agendar demonstração" abre o WhatsApp comercial (ou o e-mail) com os dados; não grava
    lead. Os vídeos por segmento saíram do site (pasta `apps/site/video` apagada). `apps/web/index.html` ganhou título,
    descrição e imagem para a prévia do link (WhatsApp guarda a prévia antiga por um tempo; teste com `?v=2` no fim).
+103. **2.0.17** (09/12/2026, da v3.1.19 da Usaparts): tabela de frete com `weightPerVolume` (migration
+   `20261213120000_peso_por_volume`; `heaviestVolume` em `motor.ts`): o peso final vale por volume. Cotação SSW com
+   aviso (OnlineQuote `warning`) usa o valor e mostra o aviso sem HTML. A cotação mostra só as opções que atendem; erro,
+   sem cobertura, sem tabela ou vencida vão para o grupo recolhido. Selo "Tabela conferida" por empresa (setting
+   `fretes.tabelas_conferidas`, `GET/PUT /fretes/tabelas-conferidas`, `components/fretes/tabela-conferida.tsx`).
 
 ## Como está no ar
 
