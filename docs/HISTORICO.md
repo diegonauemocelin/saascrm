@@ -490,6 +490,14 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    vira aviso nos avisos conhecidos (`SSW_WARNING`: área de risco, difícil acesso, agendamento, TDA, TRT); mensagem de
    destino não atendido (`SSW_NOT_SERVED`) é erro mesmo com valor. Corrige transportadoras do SSW que devolviam valor para
    destino que não atendem e apareciam como opção desde a 2.0.17.
+106. **2.0.20** (09/12/2026, da v3.1.22 da Usaparts): integração da Alfa Transportes (`AlfaConfig` em `integracoes.ts`,
+   chave `idr` geral e por filial, criptografada; cotação `POST /cotacao/v1.2/` com `modoJson: 1`, status 14 com valor
+   vira aviso de redespacho; rastreamento `POST /rastreamento/v1.3/` pelo número da NF, usado em `rastreio.service.ts`
+   quando a transportadora do pedido tem "Alfa" no nome). Filtro de transportadoras com o formato "!,id1,id2" (todas
+   menos estas, `expandCarrierFilter`) quando a maioria está marcada (antes, mais de 200 davam erro). Filtro por vendedor
+   na lista de CT-e (`vendedores`, separados por |, pelo vendedor das NF-es). Despacho do cadastro da transportadora
+   também nas cotações online; `carrierIdByName` escolhe o cadastro de nome igual quando há mais de um.
+
 ## Como está no ar
 
 - **VPS**: `srv772376`, IP `91.108.125.234`, código em `/opt/saascrm`. Tem outro sistema rodando (não mexer).
