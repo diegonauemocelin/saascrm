@@ -17,7 +17,7 @@ const DEFAULTS: Record<LookupType, string[]> = {
   TIPO_CLIENTE: ['Consumidor Final', 'Revenda', 'Empresa'],
   MARCA: [],
   TIPO_PECA: [],
-  MOTIVO_PERDA: ['Sem produto disponível', 'Não respondeu', 'Urgência', 'Preço', 'Frete', 'Indeciso', 'Outro'],
+  MOTIVO_PERDA: ['Sem produto disponível', 'Não respondeu', 'Urgência', 'Preço', 'Frete', 'Indeciso', 'Lead desqualificado', 'Outro'],
 }
 
 @Injectable()

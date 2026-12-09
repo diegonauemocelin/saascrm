@@ -497,6 +497,14 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    menos estas, `expandCarrierFilter`) quando a maioria está marcada (antes, mais de 200 davam erro). Filtro por vendedor
    na lista de CT-e (`vendedores`, separados por |, pelo vendedor das NF-es). Despacho do cadastro da transportadora
    também nas cotações online; `carrierIdByName` escolhe o cadastro de nome igual quando há mais de um.
+107. **2.0.21** (09/12/2026, da v3.1.23 da Usaparts): tela Logística e Fretes › Rastreamento (`GET /fretes/rastreamento`,
+   `RastreioService.list`, `pages/fretes/rastreamento.tsx`): pedidos com NF, última ocorrência, previsão e entrega, busca
+   e filtros. Rastreio pela API da Jadlog (tracking/consultar em prd-traffic.jadlogtech.com.br), Braspress (v3 byNf) e
+   Rodonaves (tracking-apigateway, token próprio) com as credenciais da cotação (`IntegracoesService.carrierTracking`).
+   Aba Conversa no atendimento (`GET /atendimentos/:id/conversa`, só leitura). Motivo de perda "Lead desqualificado"
+   (migração `20261214120000_motivo_lead_desqualificado`) e filtro de motivo com vários ids. Azul: serviços marcados que
+   não vêm na consulta geral (ex.: ECOMM_CORP) são pedidos à parte pelo `SiglaServico`; etiqueta com volumes sem peso
+   divide o peso total da cotação ou da nota (`fillVolumeWeights`).
 
 ## Como está no ar
 
