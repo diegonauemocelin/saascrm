@@ -23,7 +23,7 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 | Planos | Cada módulo do CRM é um "sistema"; o plano libera sistemas, usuários e números de WhatsApp; dá para liberar sistemas extras por empresa |
 | Integração e-commerce e ERP | Ficam no menu como **sob consulta** (cadeado + página de pedido de contato) |
 | Domínio | Plataforma em `crm.sgmulticonecta.com.br` (painel e cadastro no próprio domínio); empresas em `<empresa>.crm.sgmulticonecta.com.br`; domínio próprio da empresa por CNAME |
-| Site | `sgmulticonecta.com.br` com apresentação, vídeos por segmento (autopeças, loja de roupas, fábrica de roupas para padel) e **planos sob consulta** |
+| Site | `sgmulticonecta.com.br` com apresentação, telas do sistema, integrações, agendamento de demonstração (pelo WhatsApp) e **planos sob consulta** (site novo em 09/12/2026) |
 | Marca | Manual da Marca SG Multiconecta v1.0 (13/11/2026, versão 1.0.110): símbolo de 3 figuras a 120°, Plus Jakarta Sans, Violeta `#5B3FD6`, Azul `#1B9FE8`, Âmbar `#FFC220`, Tinta `#0F1222`, Lilás `#9485FF`, Névoa `#F4F3FB`, assinatura "CRM e atendimento em um só sistema". Pacote em `docs/marca` (ver docs/SITE.md) |
 | Ramo | Tudo genérico: nada do ramo de peças de máquinas da Usaparts (decisão de 25/10/2026) |
 | Preço dos planos | Sob consulta no site e no cadastro (Plataforma → Venda, "Mostrar os preços" desligado); o valor fica no painel e na fatura do Asaas |
@@ -467,6 +467,14 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    ou o WhatsApp, e Recuperado se o cliente comprar. WhatsApp das automações com intervalo aleatório por número
    (`automacoes.whatsapp_intervalo`, padrão 2 a 10 min). Etiqueta da Azul: volumes só com os campos da API e lojas pela
    cidade e pelo estado quando não há loja perto do CEP.
+102. **2.0.16** (09/12/2026): site novo em `apps/site` no modelo pedido pelo Diego (estilo das plataformas de e-commerce,
+   dinâmico): telas atuais do sistema (`img/sys-*.jpg`, tiradas das empresas de exemplo com o script de captura), seção
+   de lucro real nos marketplaces, diferenciais recentes, mapa de integrações com linhas animadas até o logo da SG
+   (todas as integrações do SaaS, com o ramo de Tcar/Tecinco, Trier e Linx), auditoria de frete (cobrado × tabela × nota;
+   "+ de R$ 10 mil/mês" foi frase pedida pelo Diego), recompra e automações, planos e contato vindos de
+   `/api/public/site`. O formulário "Agendar demonstração" abre o WhatsApp comercial (ou o e-mail) com os dados; não grava
+   lead. Os vídeos por segmento saíram do site (pasta `apps/site/video` apagada). `apps/web/index.html` ganhou título,
+   descrição e imagem para a prévia do link (WhatsApp guarda a prévia antiga por um tempo; teste com `?v=2` no fim).
 
 ## Como está no ar
 

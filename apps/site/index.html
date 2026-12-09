@@ -13,8 +13,8 @@
     <meta property="og:url" content="https://sgmulticonecta.com.br/" />
     <meta property="og:title" content="SG Multiconecta · A plataforma que conecta vendas, logística e marketing" />
     <meta property="og:description" content="Atendimento e WhatsApp com vários atendentes, CRM de pré e pós-venda, gestão de fretes com conciliação de CT-e, marketplaces, marketing com IA e relatórios, tudo integrado em uma só plataforma." />
-    <meta property="og:image" content="https://sgmulticonecta.com.br/img/compartilhar.jpg" />
-    <meta property="og:image:secure_url" content="https://sgmulticonecta.com.br/img/compartilhar.jpg" />
+    <meta property="og:image" content="https://sgmulticonecta.com.br/img/compartilhar.jpg?v=2" />
+    <meta property="og:image:secure_url" content="https://sgmulticonecta.com.br/img/compartilhar.jpg?v=2" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -22,7 +22,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SG Multiconecta · A plataforma que conecta vendas, logística e marketing" />
     <meta name="twitter:description" content="Atendimento, CRM, fretes, marketplaces e marketing com IA, tudo integrado." />
-    <meta name="twitter:image" content="https://sgmulticonecta.com.br/img/compartilhar.jpg" />
+    <meta name="twitter:image" content="https://sgmulticonecta.com.br/img/compartilhar.jpg?v=2" />
     <meta name="theme-color" content="#0F1222" />
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png" />
@@ -30,388 +30,246 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/site.css?v=1.0.167" />
+    <link rel="stylesheet" href="/site.css?v=2.0.16" />
   </head>
   <body>
-    <header class="topo">
-      <div class="wrap topo-in">
-        <a href="/" class="marca" aria-label="SG Multiconecta, início"><img src="/img/sg-logo-reduzida.svg" alt="SG Multiconecta" width="164" height="46" /></a>
-        <nav class="menu" aria-label="Seções">
-          <a href="#sistemas">Sistemas</a>
-          <a href="#recursos">Recursos</a>
-          <a href="#fretes">Fretes</a>
-          <a href="#marketplaces">Marketplaces</a>
-          <a href="#integracoes">Integrações</a>
-          <a href="#tour">Demonstração</a>
-          <a href="#planos">Planos</a>
-          <a href="#contato">Contato</a>
-        </nav>
-        <div class="acoes">
-          <a class="btn btn-linha" data-link="login" href="https://crm.sgmulticonecta.com.br/login">Entrar</a>
-          <a class="btn btn-cor" data-link="signup" href="https://crm.sgmulticonecta.com.br/cadastro">Criar conta</a>
+
+
+<header class="topo">
+  <div class="in">
+    <a href="/" aria-label="SG Multiconecta, início"><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta" width="150" height="48"></a>
+    <nav class="menu">
+      <div class="sol"><button type="button" id="bt-sol" aria-expanded="false">Soluções ▾</button>
+        <div class="mega" id="mega" hidden>
+          <div><h4>Conecta Vendas</h4><a href="#solucoes"><b>MultiChat</b>WhatsApp com vários atendentes</a><a href="#solucoes"><b>MultiVendas</b>Pré e pós-venda</a><a href="#solucoes"><b>MultiLeads</b>Captura de leads no site</a></div>
+          <div><h4>Conecta Logística</h4><a href="#fretes"><b>MultiFrete</b>Cotação, CT-e e faturas</a><a href="#marketplaces"><b>MultiMarket</b>Marketplaces num painel</a><a href="#solucoes"><b>MultiERP</b>Produtos do seu ERP</a></div>
+          <div><h4>Conecta Marketing</h4><a href="#solucoes"><b>MultiCampanhas</b>E-mail e automações</a><a href="#solucoes"><b>MultiSocial</b>Postagens com IA</a><a href="#solucoes"><b>MultiLoja · MultiRadar</b>Loja virtual e IA de mercado</a></div>
         </div>
       </div>
-    </header>
+      <a href="#novidades">Novidades</a><a href="#fretes">Fretes</a><a href="#marketplaces">Marketplaces</a><a href="#conectado">Integrações</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="acoes"><a class="btn b-vidro" data-link="login" href="https://crm.sgmulticonecta.com.br/login">Entrar</a><a class="btn b-ambar" href="#demonstracao">Agendar demonstração</a></div>
+  </div>
+</header>
 
-    <main>
-      <section class="hero">
-        <div class="wrap hero-in">
-          <div class="hero-texto">
-            <p class="selo">Vendas, logística e marketing conectados</p>
-            <h1>A plataforma que conecta vendas, logística e marketing.</h1>
-            <p class="lead">11 sistemas que trabalham juntos: atendimento no WhatsApp com vários atendentes, pré e pós-venda, gestão de fretes com conciliação de CT-e, marketplaces, e-mail marketing, postagens e marketing com inteligência artificial.</p>
-            <div class="hero-cta">
-              <a class="btn btn-cor btn-grande" data-link="signup" href="https://crm.sgmulticonecta.com.br/cadastro">Criar minha conta</a>
-              <a class="btn btn-claro btn-grande" href="#tour">Ver o sistema funcionando</a>
-            </div>
-            <ul class="hero-itens">
-              <li>Acesso pelo navegador e app do chat no celular: o WhatsApp da empresa na palma da mão</li>
-              <li>Endereço próprio para a sua empresa</li>
-              <li>Cada pessoa vê só o que o perfil dela permite</li>
-              <li>Monte o seu plano: pague só pelos sistemas que usar</li>
-              <li>Implantação e acompanhamento grátis</li>
-            </ul>
-          </div>
-          <div class="hero-video janela">
-            <div class="janela-barra" aria-hidden="true"><span></span><span></span><span></span></div>
-            <video src="/video/autopecas-chat.mp4" poster="/video/autopecas-chat.jpg" autoplay muted loop playsinline aria-label="Demonstração do chat de WhatsApp de uma loja de autopeças"></video>
-          </div>
-        </div>
-      </section>
+<section class="hero" id="inicio">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <div class="in">
+    <span class="selo"><img src="/img/sg-simbolo.svg" alt="">11 sistemas que trabalham juntos</span>
+    <h1>Sua empresa inteira <span>conectada</span> em uma só plataforma</h1>
+    <p class="lead">Venda mais, entregue melhor e divulgue sem esforço. WhatsApp com vários atendentes, pré e pós-venda, gestão de fretes, marketplaces e marketing com inteligência artificial, tudo conversando entre si.</p>
+    <div class="cta"><a class="btn b-ambar" href="#demonstracao">Agendar demonstração</a><a class="btn b-vidro" href="#solucoes">Conhecer os sistemas</a></div>
+    <ul class="vant"><li>Implantação e acompanhamento grátis</li><li>Endereço próprio para a sua empresa</li><li>App do chat no celular</li><li>Pague só pelos sistemas que usar</li></ul>
+    <div class="palco">
+      <div class="janela"><div class="barra"><i></i><i></i><i></i><em>suaempresa.crm.sgmulticonecta.com.br</em></div><img src="/img/sys-marketplaces.jpg" alt="Resultado das vendas nos marketplaces: valor vendido, valor limpo e porcentagem que sobra"></div>
+      <div class="flut f1"><span class="ic" style="background:#1faa59">W</span><span><b>Conversa atribuída</b><small>Fila do WhatsApp · vendedor</small></span></div>
+      <div class="flut f2"><span class="ic" style="background:var(--azul)">CT</span><span><b>CT-e cobrado acima da tabela</b><small>Gestor avisado para conferir</small></span></div>
+      <div class="flut f3"><span class="ic" style="background:var(--roxo)">%</span><span><b>Sobra 31,68% nas vendas</b><small>Já descontando tudo · meta 30%</small></span></div>
+    </div>
+  </div>
+</section>
 
-      <section id="sistemas" class="secao secao-suave">
-        <div class="wrap">
-          <h2>11 sistemas, tudo conectado</h2>
-          <p class="sub">As três peças do símbolo da SG são os três pilares da sua operação. Contrate só os sistemas que a empresa precisa: os dados passam de um para o outro sozinhos.</p>
-          <div class="pilares">
-            <article class="pilar pilar-roxo">
-              <p class="pilar-tag">Conecta Vendas</p>
-              <ul>
-                <li><strong>MultiVendas</strong><span>Do primeiro contato ao pós-venda: pré e pós-vendas, busca de leads e brindes.</span></li>
-                <li><strong>MultiChat</strong><span>Toda a equipe num só WhatsApp, com fila, etiquetas e app no celular.</span></li>
-                <li><strong>MultiLeads</strong><span>Cada visita vira um contato: formulários, pop-ups e botões no seu site.</span></li>
-              </ul>
-            </article>
-            <article class="pilar pilar-azul">
-              <p class="pilar-tag">Conecta Logística</p>
-              <ul>
-                <li><strong>MultiFrete</strong><span>Cote, despache e confira cada CT-e: tabelas, coletas, rastreamento e faturas.</span></li>
-                <li><strong>MultiMarket</strong><span>Mercado Livre, Shopee, Amazon e TikTok Shop num painel: anúncios, preços e perguntas.</span></li>
-                <li><strong>MultiERP</strong><span>Estoque, preço e produtos do seu ERP sem redigitar.</span></li>
-              </ul>
-            </article>
-            <article class="pilar pilar-amarelo">
-              <p class="pilar-tag">Conecta Marketing</p>
-              <ul>
-                <li><strong>MultiCampanhas</strong><span>E-mail marketing, landing pages, automações e Web Push que trabalham sozinhos.</span></li>
-                <li><strong>MultiSocial</strong><span>Posts no Instagram e no Facebook com IA, aprovação e agenda.</span></li>
-                <li><strong>MultiLoja</strong><span>Sua loja virtual ligada ao CRM: catálogo, carrinhos abandonados, SEO e fidelidade.</span></li>
-                <li><strong>MultiRadar</strong><span>Mídia, vendas e mercado lidos pela IA, com análise de mercado e recomendações.</span></li>
-              </ul>
-            </article>
-          </div>
-          <div class="pilar-centro"><strong>MultiInsights</strong><span>No centro de tudo: relatórios, Google Ads e Power BI com os números das três frentes num só painel.</span></div>
-        </div>
-      </section>
+<div class="faixa" id="integracoes"><p>Integrado às ferramentas que a sua empresa já usa, pela API oficial</p>
+  <div class="trilho" id="trilho"></div></div>
 
-      <section id="recursos" class="secao">
-        <div class="wrap">
-          <h2>Tudo o que a equipe comercial usa no dia a dia</h2>
-          <p class="sub">Cada módulo é um sistema. O plano define quais ficam liberados para a sua empresa.</p>
-          <div class="grade grade-4">
-            <article class="card"><span class="ic ic-roxo" aria-hidden="true">💬</span><h3>WhatsApp com vários atendentes</h3><p>Conversas distribuídas pela equipe, respostas rápidas, etiquetas, lembretes, figurinhas e o tempo de espera de cada cliente à vista.</p></article>
-            <article class="card"><span class="ic ic-azul" aria-hidden="true">📈</span><h3>Pré e pós-vendas</h3><p>Cada contato vira um atendimento: vendedor, origem, retorno, venda ou motivo da perda. Dashboard da equipe e resumo do dia.</p></article>
-            <article class="card"><span class="ic ic-amarelo" aria-hidden="true">🎯</span><h3>Captura de leads</h3><p>Formulários, pop-ups e botão de WhatsApp para o seu site. O lead entra na base com a origem e a pontuação.</p></article>
-            <article class="card"><span class="ic ic-roxo" aria-hidden="true">✉️</span><h3>E-mail marketing e automações</h3><p>Editor de e-mails, landing pages, segmentação da base e automações que disparam sozinhas.</p></article>
-            <article class="card"><span class="ic ic-azul" aria-hidden="true">📅</span><h3>Postagens com IA</h3><p>Calendário do Instagram e do Facebook (feed, stories e reels) com aprovação, textos e imagens criados pela IA e métricas por perfil.</p></article>
-            <article class="card"><span class="ic ic-azul" aria-hidden="true">⚡</span><h3>Vendas em tempo real</h3><p>O que entrou hoje no atendimento, no e-commerce e no marketplace, juntos ou separados, comparado com ontem até a mesma hora. Atualiza sozinho.</p></article>
-            <article class="card"><span class="ic ic-roxo" aria-hidden="true">🗺️</span><h3>Mapa de vendas</h3><p>O mapa do Brasil mostra onde a empresa vendeu: quanto maior o valor, mais forte a cor. Veja também onde já chegou e as cidades de cada estado.</p></article>
-            <article class="card"><span class="ic ic-amarelo" aria-hidden="true">📊</span><h3>Relatórios e anúncios</h3><p>Relatórios da equipe e do marketing, Google Ads e a origem de cada venda, do anúncio ao fechamento.</p></article>
-            <article class="card"><span class="ic ic-azul" aria-hidden="true">🔁</span><h3>Recompra automática</h3><p>Depois da venda ou da perda, o cliente recebe as mensagens de retorno no WhatsApp, com um texto para cada tipo de cliente (consumidor final, revenda).</p></article>
-            <article class="card"><span class="ic ic-roxo" aria-hidden="true">📺</span><h3>Painéis na TV</h3><p>Dashboard executivo e painel de coletas em tela cheia, com link protegido por senha e atualização automática.</p></article>
-            <article class="card"><span class="ic ic-roxo" aria-hidden="true">🔎</span><h3>Busca de leads</h3><p>Empresas do seu segmento na região, com telefone, WhatsApp e e-mail conferidos. A primeira mensagem sai em fila, uma de cada vez, com texto escrito pela IA.</p></article>
-            <article class="card"><span class="ic ic-amarelo" aria-hidden="true">🎁</span><h3>Controle de brindes</h3><p>Estoque e valor dos brindes, cota mensal de cada vendedor e o registro de cada entrega por cliente. O vendedor consulta o que tem livre.</p></article>
-            <article class="card" style="grid-column: 1 / -1"><span class="ic ic-azul" aria-hidden="true">📱</span><h3>App do chat: o WhatsApp na palma da mão</h3><p>O chat da empresa no celular, com o jeito do WhatsApp: a equipe atende de qualquer lugar, recebe notificação de mensagem nova e vê os painéis do perfil dela.</p></article>
-          </div>
-          <p class="consulta">Integração com e-commerce e ERP: <a href="#contato">sob consulta</a>.</p>
-        </div>
-      </section>
+<section class="band" id="solucoes"><div class="in">
+  <div class="cab"><span class="tag">11 sistemas, 3 frentes</span><h2>Tudo o que você precisa para vender mais, em um só lugar</h2><p>Escolha os sistemas que fazem sentido para o seu negócio. Os dados passam de um para o outro sozinhos.</p></div>
+  <div class="abas" role="tablist" id="abas"></div>
+  <div class="frente"><div class="lista" id="lista"></div><div class="tela"><img id="tela" src="/img/sys-chat.jpg" alt=""></div></div>
+  <p class="centro"><b>MultiInsights</b> no centro de tudo: relatórios, Google Ads e Power BI com os números das três frentes num só painel.</p>
+</div></section>
 
-      <section id="fretes" class="secao fretes">
-        <div class="wrap">
-          <p class="selo selo-claro">Gestão de fretes</p>
-          <h2>Pare de pagar frete errado</h2>
-          <p class="sub">Cotação, expedição, CT-e e fatura no mesmo lugar: o sistema confere o que foi cotado, o que a transportadora cobrou e o que a tabela manda cobrar, e mostra onde a empresa perde dinheiro.</p>
-          <div class="fluxo-frete" aria-label="Caminho do frete no sistema">
-            <div class="etapa"><span>1</span><strong>Praticado</strong><small>A cotação calcula todas as transportadoras com tabela vigente e guarda a versão de cada tabela usada.</small></div>
-            <div class="etapa"><span>2</span><strong>Cobrado</strong><small>Os CT-es chegam sozinhos da SEFAZ (certificado A1) ou por XML, e as faturas juntam os CT-es de cada transportadora.</small></div>
-            <div class="etapa"><span>3</span><strong>Executado</strong><small>Cada CT-e é conciliado com a cotação do pedido ou com a tabela vigente na data: diferença, motivo e decisão.</small></div>
-            <div class="etapa"><span>4</span><strong>Recuperado</strong><small>Divergências viram contestação, com o crédito obtido registrado. O painel mostra a perda por transportadora e por rota.</small></div>
-          </div>
-          <div class="grade grade-3">
-            <article class="card"><span class="ic ic-roxo" aria-hidden="true">🧮</span><h3>Cotação em segundos</h3><p>Todas as transportadoras com tabela vigente para a origem e o destino: frete peso, taxas (TDA, TDE, pedágio), ICMS, prazo e horário de coleta. Ordene por preço, prazo ou equilíbrio. Correios, Melhor Envio e Braspress também cotados online.</p></article>
-            <article class="card"><span class="ic ic-azul" aria-hidden="true">📑</span><h3>Tabelas sob controle</h3><p>Importação das planilhas das transportadoras (faixas de CEP, cidades, peso e taxas), versões com vigência, conferência em lote e alerta de tabela vencida.</p></article>
-            <article class="card"><span class="ic ic-amarelo" aria-hidden="true">🔍</span><h3>Conciliação de CT-e</h3><p>Cobrado × esperado em cada CT-e, com o motivo de cada diferença. Fretes de marketplace podem ficar fora da conciliação.</p></article>
-            <article class="card"><span class="ic ic-roxo" aria-hidden="true">🚚</span><h3>Gargalos e coletas</h3><p>Pedidos expedidos e a situação de cada um, horário de coleta por transportadora e painel de coletas na TV para a expedição.</p></article>
-            <article class="card"><span class="ic ic-azul" aria-hidden="true">💸</span><h3>Faturas e pagamentos</h3><p>Fatura com os CT-es da transportadora, aprovação e registro de pagamento: nada é pago sem conferência.</p></article>
-            <article class="card"><span class="ic ic-amarelo" aria-hidden="true">🛍️</span><h3>Frete no Google Shopping</h3><p>O frete de cada produto, calculado nas mesmas tabelas do carrinho da loja, enviado ao Google Merchant Center por estado.</p></article>
-          </div>
-          <p class="sub"><strong>Pronto para a reforma tributária (LC 214/2025).</strong> O sistema já lê os campos novos de IBS, CBS e Imposto Seletivo das NF-e e dos CT-es, e o DACTE mostra o bloco Total do IBS / CBS / IS. A partir de 01/01/2027, a cotação de frete, a conferência dos CT-es e a margem dos marketplaces passam sozinhas para as regras novas, com as alíquotas oficiais de cada período.</p>
-          <p class="beneficio">Menos perdas, menos gargalos e mais lucro em cada envio.</p>
-        </div>
-      </section>
-
-      <section id="marketplaces" class="secao secao-suave">
-        <div class="wrap">
-          <h2>Marketplaces e anúncios sob controle</h2>
-          <p class="sub">Venda mais nos marketplaces e pare de perder dinheiro com tráfego pago.</p>
-          <div class="destaques">
-            <article class="destaque">
-              <span class="ic ic-roxo" aria-hidden="true">🤖</span>
-              <h3>Gestão completa de marketplaces</h3>
-              <p>Perguntas do Mercado Livre respondidas pela IA com precisão, usando a base de conhecimento que o próprio sistema monta a partir das respostas aprovadas pela sua equipe.</p>
-              <ul>
-                <li>Respostas com a compatibilidade e os dados confirmados do produto</li>
-                <li>Indicação de produtos complementares para agregar na venda e aumentar o ticket médio</li>
-                <li>Aprovação da equipe antes de enviar, ou resposta automática quando a confiança é alta</li>
-              </ul>
-            </article>
-            <article class="destaque">
-              <span class="ic ic-amarelo" aria-hidden="true">🛒</span>
-              <h3>Dashboard de Ads dos marketplaces</h3>
-              <p>Visão completa dos anúncios patrocinados do Mercado Livre: investimento, vendas, ROAS e ACOS por campanha.</p>
-              <ul>
-                <li>O que vende e o que só consome verba</li>
-                <li>ROAS e ACOS para decidir onde investir</li>
-                <li>Em breve: Shopee, Amazon e TikTok Shop</li>
-              </ul>
-            </article>
-            <article class="destaque">
-              <span class="ic ic-azul" aria-hidden="true">📣</span>
-              <h3>Tráfego pago: Meta, Google e TikTok</h3>
-              <p>Painéis completos de Meta Ads, Google Ads e TikTok Ads, com sinais de atenção e ações sugeridas para parar de perder dinheiro e aumentar a margem de venda.</p>
-              <ul>
-                <li>Alertas de campanhas que gastam sem converter</li>
-                <li>Recomendações de ajuste de verba, públicos e palavras-chave</li>
-                <li>Do clique à venda: a origem de cada cliente no CRM</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="integracoes" class="secao integracoes">
-        <div class="wrap">
-          <h2>Integrações funcionando hoje</h2>
-          <p class="sub">O sistema conversa com as ferramentas que a sua empresa já usa, sempre pela <strong>API oficial</strong> de cada serviço. As exceções são o WhatsApp, conectado por QR Code, e o e-mail, enviado pelo servidor SMTP da sua empresa. Algumas integrações são liberadas sob consulta.</p>
-          <div class="int-quadro" style="--g: #5B3FD6">
-            <div class="int-cab">
-              <span class="int-selo">Marketing e anúncios</span>
-              <p class="int-sub">Anúncios, leads, resultados e e-mail.</p>
-              <span class="int-qtd">5 integrações</span>
-            </div>
-            <ul class="erps-grade">
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/meta.svg" alt="" class="erp-icone" width="34" height="34" /><strong>Meta</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Facebook e Instagram</span><ul class="erp-itens"><li>Leads do Lead Ads direto no CRM</li><li>Postagens no Instagram e no Facebook</li><li>Resultado das campanhas (só leitura)</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/googleads.svg" alt="" class="erp-icone" width="34" height="34" /><strong>Google Ads</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Campanhas e conversões</span><ul class="erp-itens"><li>Investimento e resultado por campanha (só leitura)</li><li>Envio das conversões de venda</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/googleanalytics.svg" alt="" class="erp-icone" width="34" height="34" /><strong>Google Analytics</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">e Search Console</span><ul class="erp-itens"><li>Tráfego do site e buscas no Google</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/tiktok.svg" alt="" class="erp-icone" width="34" height="34" /><strong>TikTok Ads</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Investimento e resultado</span><ul class="erp-itens"><li>Painel das campanhas (só leitura)</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><span class="erp-txt" aria-hidden="true">✉️</span><strong>E-mail (SMTP)</strong><span class="selo-api selo-neutro">Servidor SMTP</span></div><span class="erp-seg">Conta da sua empresa</span><ul class="erp-itens"><li>E-mails e campanhas enviados pelo servidor de e-mail da sua empresa</li></ul></li>
-            </ul>
-          </div>
-          <div class="int-quadro" style="--g: #16A34A">
-            <div class="int-cab">
-              <span class="int-selo">Atendimento e IA</span>
-              <p class="int-sub">WhatsApp com vários atendentes e a IA da sua escolha.</p>
-              <span class="int-qtd">3 integrações</span>
-            </div>
-            <ul class="erps-grade">
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/whatsapp.svg" alt="" class="erp-icone" width="34" height="34" /><strong>WhatsApp</strong><span class="selo-api selo-neutro">QR Code</span></div><span class="erp-seg">Vários atendentes</span><ul class="erp-itens"><li>Conexão por QR Code</li><li>Vários números e atendentes no mesmo sistema</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/claude.svg" alt="" class="erp-icone" width="34" height="34" /><strong>Claude</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">IA da Anthropic</span><ul class="erp-itens"><li>Usa a chave da sua empresa: o consumo é cobrado direto pela Anthropic</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/googlegemini.svg" alt="" class="erp-icone" width="34" height="34" /><strong>Gemini</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">IA do Google</span><ul class="erp-itens"><li>Usa a chave da sua empresa (há plano gratuito do Google)</li></ul></li>
-            </ul>
-          </div>
-          <div class="int-quadro" style="--g: #1B9FE8">
-            <div class="int-cab">
-              <span class="int-selo">Marketplaces e e-commerce</span>
-              <p class="int-sub">Mercado Livre, Shopee, Amazon, TikTok Shop, as principais plataformas de loja virtual e Google Shopping. Lojas virtuais: sob consulta.</p>
-              <span class="int-qtd">9 integrações</span>
-            </div>
-            <ul class="erps-grade">
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/mercadolivre.png" alt="" class="erp-icone" width="34" height="34" /><strong>Mercado Livre</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Marketplace</span><ul class="erp-itens"><li>Perguntas respondidas com IA</li><li>Painel de Ads</li><li>Preços, promoções e planejamento</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/shopee.svg" alt="" class="erp-icone" width="34" height="34" /><strong>Shopee</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Marketplace</span><ul class="erp-itens"><li>Anúncios com preço, estoque e margem</li><li>Preço sugerido e alteração de preço pelo CRM</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/amazon.svg" alt="" class="erp-icone" width="34" height="34" /><strong>Amazon</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Marketplace</span><ul class="erp-itens"><li>Anúncios com preço, estoque e margem</li><li>Preço sugerido e alteração de preço pelo CRM</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/tiktok.svg" alt="" class="erp-icone" width="34" height="34" /><strong>TikTok Shop</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Marketplace</span><ul class="erp-itens"><li>Produtos com preço, estoque e margem</li><li>Preço sugerido e alteração de preço pelo CRM</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/magazord.png" alt="" class="erp-icone" width="34" height="34" /><strong>Magazord</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Loja virtual</span><ul class="erp-itens"><li>Produtos, carrinhos abandonados e frete</li><li>Sob consulta</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/googlemerchant.png" alt="" class="erp-icone" width="34" height="34" /><strong>Google Merchant</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Google Shopping</span><ul class="erp-itens"><li>Frete de cada produto no anúncio do Shopping</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/nuvemshop.png" alt="Nuvemshop" class="erp-logo erp-logo-faixa" height="28" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Loja virtual</span><ul class="erp-itens"><li>Clientes viram leads e pedidos marcam a venda</li><li>Carrinhos abandonados com o link de recuperação</li><li>Produtos no Catálogo</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/tray.png" alt="Tray" class="erp-logo" height="34" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Loja virtual</span><ul class="erp-itens"><li>Clientes viram leads e pedidos marcam a venda</li><li>Carrinhos e produtos no Catálogo</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/lojaintegrada.svg" alt="Loja Integrada" class="erp-logo" height="22" style="height:22px" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Loja virtual</span><ul class="erp-itens"><li>Clientes viram leads e pedidos marcam a venda</li><li>Produtos no Catálogo</li></ul></li>
-            </ul>
-          </div>
-          <div class="int-quadro" style="--g: #E8A300">
-            <div class="int-cab">
-              <span class="int-selo">Transportes e fiscal</span>
-              <p class="int-sub">Cotação de frete em qualquer transportadora do Brasil e do exterior, e o CT-e da SEFAZ.</p>
-              <span class="int-qtd">6 integrações + tabelas de qualquer transportadora</span>
-            </div>
-            <ul class="erps-grade">
-              <li class="erp-card erp-destaque">
-                <div class="erp-topo"><span class="erp-txt" aria-hidden="true">🚚</span><strong>Qualquer transportadora, nacional ou internacional</strong></div>
-                <p class="erp-texto">Não fica só nas transportadoras com logo aqui. Importe a tabela de frete de qualquer transportadora (Excel ou CSV, no formato que ela enviar) e o sistema calcula por CEP, cidade ou região, faixa de peso, cubagem e taxas como GRIS, TDA e TDE, comparando todas na mesma cotação, com o prazo de cada uma.</p>
-              </li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/correios.png" alt="" class="erp-icone" width="34" height="34" /><strong>Correios</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Contrato da empresa</span><ul class="erp-itens"><li>Cotação com o contrato dos Correios</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/melhorenvio.png" alt="" class="erp-icone" width="34" height="34" style="border-radius:8px" /><strong>Melhor Envio</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Plataforma de fretes</span><ul class="erp-itens"><li>Cotação de frete</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/braspress.png" alt="" class="erp-icone" width="34" height="34" style="border-radius:8px" /><strong>Braspress</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Transportadora</span><ul class="erp-itens"><li>Cotação de frete</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/jadlog.png" alt="" class="erp-icone" width="34" height="34" /><strong>Jadlog</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">Transportadora</span><ul class="erp-itens"><li>Cotação de frete</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/rodonaves.png" alt="Rodonaves" class="erp-logo erp-logo-faixa" height="28" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Transportadora</span><ul class="erp-itens"><li>Cotação de frete</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/dhl.png" alt="DHL" class="erp-logo erp-logo-faixa" height="28" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Nacional e internacional</span><ul class="erp-itens"><li>Cotação de envio nacional e internacional</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/sefaz.png" alt="" class="erp-icone" width="34" height="34" /><strong>SEFAZ</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">CT-e automático</span><ul class="erp-itens"><li>Captura dos CT-e emitidos contra a sua empresa, com o certificado A1</li></ul></li>
-            </ul>
-          </div>
-          <div class="int-quadro" style="--g: #9485FF">
-            <div class="int-cab">
-              <span class="int-selo">Integrações com ERP</span>
-              <p class="int-sub">Sob consulta: liberamos só o ERP que a sua empresa usa.</p>
-              <span class="int-qtd">8 integrações</span>
-            </div>
-            <ul class="erps-grade">
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/tecinco.png" alt="" class="erp-icone" width="34" height="34" /><strong>Tcar</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">ERP de autopeças</span><ul class="erp-itens"><li>Consulta de produtos por código, referência ou título, com estoque e preço por filial</li><li>Fotos dos produtos</li><li>Orçamento e pré-nota para cotar o frete</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/trier.png" alt="" class="erp-icone" width="34" height="34" /><strong>Trier</strong><span class="selo-api">API oficial</span></div><span class="erp-seg">ERP de farmácias</span><ul class="erp-itens"><li>Produtos, estoque e preço de venda</li><li>Publicar do ERP no Mercado Livre (higiene, perfumaria e correlatos)</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/bling.png" alt="Bling" class="erp-logo" height="34" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Varejo e e-commerce</span><ul class="erp-itens"><li>Produtos, preço e estoque</li><li>Custo para os preços do Mercado Livre (opcional)</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/tiny.png" alt="Tiny by Olist" class="erp-logo" height="34" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Varejo e e-commerce</span><ul class="erp-itens"><li>Produtos, preço, estoque e categoria</li><li>Custo médio para os preços do Mercado Livre (opcional)</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/omie.png" alt="Omie" class="erp-logo" height="34" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Pequenas e médias empresas</span><ul class="erp-itens"><li>Produtos, preço, marca e estoque</li><li>Custo médio contábil (opcional)</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/cigam.png" alt="CIGAM by Senior" class="erp-logo" height="34" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Indústria e distribuição</span><ul class="erp-itens"><li>Materiais, tabela de preço e estoque on-line</li><li>Pelo Integrador do CIGAM</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/linx.png" alt="Linx" class="erp-logo" height="34" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Farmácias</span><ul class="erp-itens"><li>Produtos, preço e estoque</li><li>Implantação com a documentação da API da Linx</li></ul></li>
-              <li class="erp-card"><div class="erp-topo"><img src="/img/logos/linx.png" alt="Linx" class="erp-logo" height="34" /><span class="selo-api">API oficial</span></div><span class="erp-seg">Indústria de confecção e moda</span><ul class="erp-itens"><li>Produtos, preço e estoque</li><li>Implantação com a documentação da API da Linx</li></ul></li>
-            </ul>
-          </div>
-          <p class="consulta">Integrações com ERP e e-commerce: <a href="#contato">sob consulta</a>. Usa outro sistema com API? Fale com a gente.</p>
-        </div>
-      </section>
+<section class="band nevoa" style="padding-block:clamp(40px,5vw,72px)"><div class="in">
+  <div class="cab" style="margin-bottom:24px"><h2>Por que escolher a SG</h2></div>
+  <div class="cards porque">
+    <div class="card"><h3>Pague só o que usar</h3><p>Monte o plano com os sistemas que a sua empresa precisa, ou escolha um kit pronto.</p></div>
+    <div class="card"><h3>Implantação grátis</h3><p>A nossa equipe implanta e acompanha, sem custo, em todos os planos.</p></div>
+    <div class="card"><h3>Seus dados, só seus</h3><p>Endereço próprio, acesso por perfil e backup. Cada pessoa vê só o que pode.</p></div>
+    <div class="card"><h3>WhatsApp no bolso</h3><p>App do chat no celular: a equipe atende de qualquer lugar, com aviso de mensagem nova.</p></div>
+  </div>
+</div></section>
 
 
-
-      <section class="secao em-breve">
-        <div class="wrap">
-          <h2>Em breve</h2>
-          <p class="sub">Novos módulos em desenvolvimento.</p>
-          <div class="grade grade-3">
-            <article class="card"><span class="selo-breve">Em breve</span><h3>Mais recursos na Shopee, Amazon e TikTok Shop</h3><p>Perguntas respondidas pela IA, SEO dos anúncios e o dashboard de Ads também nesses marketplaces.</p></article>
-            <article class="card"><span class="selo-breve">Em breve</span><h3>Análise de concorrentes</h3><p>Preços, anúncios e presença digital dos concorrentes, lado a lado com os seus.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section id="tour" class="secao secao-escura">
-        <div class="wrap">
-          <h2>Tour pela plataforma</h2>
-          <p class="sub">Duas empresas de demonstração, com telas reais do sistema e dados fictícios: a Prime Construtora (Itapema/SC) usa vendas e marketing; a Pulso Sports (Brusque/SC), indústria de roupas esportivas, usa só o MultiFrete.</p>
-          <div class="tour">
-            <figure>
-              <div class="janela"><div class="janela-barra" aria-hidden="true"><span></span><span></span><span></span></div>
-                <video src="/video/tour-plataforma.mp4" poster="/video/tour-plataforma.jpg" controls playsinline preload="none" aria-label="Tour completo da plataforma SG Multiconecta, com legendas"></video></div>
-              <figcaption><strong>A plataforma completa</strong> · 1min43 · MultiChat, MultiVendas, MultiLeads, MultiCampanhas, MultiSocial, MultiRadar e MultiInsights</figcaption>
-            </figure>
-            <figure>
-              <div class="janela"><div class="janela-barra" aria-hidden="true"><span></span><span></span><span></span></div>
-                <video src="/video/tour-multifrete.mp4" poster="/video/tour-multifrete.jpg" controls playsinline preload="none" aria-label="Tour do MultiFrete, gestão de fretes, com legendas"></video></div>
-              <figcaption><strong>MultiFrete</strong> · 1min15 · cotação, coletas, CT-e, faturas e conciliação</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section id="funcionando" class="secao secao-escura">
-        <div class="wrap">
-          <h2>Veja funcionando no seu tipo de negócio</h2>
-          <p class="sub">Telas reais do sistema com empresas de exemplo (dados fictícios). Cada empresa usa com a própria marca e as próprias cores.</p>
-          <div class="segmentos" role="tablist" aria-label="Tipo de negócio">
-            <button role="tab" aria-selected="true" data-seg="autopecas"><span class="seg-cor" style="background:#c2410c"></span>Autopeças</button>
-            <button role="tab" aria-selected="false" data-seg="vitrinemoda"><span class="seg-cor" style="background:#be185d"></span>Loja de roupas</button>
-            <button role="tab" aria-selected="false" data-seg="smashpadel"><span class="seg-cor" style="background:#15803d"></span>Fábrica de roupas para padel</button>
-          </div>
-          <p class="seg-texto" id="seg-texto"></p>
-          <div class="abas" role="tablist" aria-label="Telas">
-            <button role="tab" aria-selected="true" data-tela="chat">Chat WhatsApp</button>
-            <button role="tab" aria-selected="false" data-tela="pre-vendas">Pré-vendas</button>
-            <button role="tab" aria-selected="false" data-tela="postagens">Postagens</button>
-            <button role="tab" aria-selected="false" data-tela="leads">Base de leads</button>
-            <button role="tab" aria-selected="false" data-tela="dashboard">Dashboard</button>
-          </div>
-          <div class="janela janela-grande">
-            <div class="janela-barra" aria-hidden="true"><span></span><span></span><span></span></div>
-            <video id="demo" src="/video/autopecas-chat.mp4" poster="/video/autopecas-chat.jpg" muted loop playsinline preload="none" aria-label="Demonstração do sistema"></video>
-          </div>
-          <p class="legenda" id="legenda"></p>
-        </div>
-      </section>
-
-      <section class="secao">
-        <div class="wrap">
-          <h2>Como começar</h2>
-          <ol class="passos">
-            <li><strong>Crie a conta</strong><span>Escolha o plano, cadastre a empresa e o administrador. A sua empresa ganha um endereço próprio.</span></li>
-            <li><strong>Conecte o WhatsApp</strong><span>Leia o QR Code no celular e convide a equipe. Cada perfil vê só o que precisa.</span></li>
-            <li><strong>Atenda e venda</strong><span>Conversas, atendimentos, campanhas e postagens no mesmo lugar, com relatórios do resultado.</span></li>
-          </ol>
-        </div>
-      </section>
-
-      <section id="planos" class="secao secao-suave">
-        <div class="wrap">
-          <h2>Planos</h2>
-          <p class="sub">Monte o seu com os sistemas que a sua empresa precisa, escolha um kit ou o completo.</p>
-          <p class="beneficio">Implantação e acompanhamento grátis em todos os planos.</p>
-          <div class="planos" id="planos-lista">
-            <article class="plano">
-              <h3>Planos sob medida</h3>
-              <p>Usuários, números de WhatsApp e módulos de acordo com a sua operação.</p>
-              <a class="btn btn-cor" href="#contato">Consultar valores</a>
-            </article>
-          </div>
-          <p class="planos-nota">Implantação e acompanhamento grátis. A inteligência artificial usa a chave da sua empresa (Google Gemini ou Anthropic Claude): o consumo é cobrado direto pelo provedor de IA, sem intermediário. Integração com ERP e e-commerce: sob consulta.</p>
-          <p class="consultoria">Consultoria em Marketing, CRM, Marketplaces e E-commerce: contratação à parte, negociada com você. <a href="#contato">Fale com a gente</a>.</p>
-        </div>
-      </section>
-
-      <section class="secao">
-        <div class="wrap faq">
-          <p class="rotulo">Perguntas</p>
-          <h2>O que perguntam antes de fechar.</h2>
-          <details><summary>Preciso trocar o meu número de WhatsApp?</summary><p>Não. O sistema conecta o número que a sua empresa já divulga, lendo o QR Code no celular, como no WhatsApp Web. Vários atendentes usam o mesmo número.</p></details>
-          <details><summary>Meus dados ficam misturados com os de outras empresas?</summary><p>Não. Cada empresa só enxerga os próprios dados, com endereço próprio e acesso por perfil, e os dados têm backup. A base de leads pode ser exportada em planilha quando você quiser.</p></details>
-          <details><summary>A inteligência artificial pode responder errado ao meu cliente?</summary><p>Ela responde com a base de conhecimento e as regras que a sua equipe aprova. Você escolhe se a resposta passa pela equipe antes de sair ou se vai sozinha só quando a confiança é alta; sem informação confirmada, a pergunta fica para uma pessoa.</p></details>
-          <details><summary>A IA tem custo extra?</summary><p>A IA usa a chave da sua empresa (Google Gemini ou Anthropic Claude). O consumo é cobrado direto pelo provedor, na sua conta; a SG Multiconecta não intermedeia nem cobra em cima.</p></details>
-          <details><summary>Vocês integram com o meu ERP ou e-commerce?</summary><p>Com a Magazord a integração já é pronta (produtos, carrinhos e frete). Com os ERPs Tcar, Trier, Bling, Tiny, Omie, Linx (farmácias e indústria de moda) e CIGAM, o CRM copia produtos, preço, estoque e custo (sob consulta). Se o seu sistema não está na lista mas tem API, traga o caso para a conversa.</p></details>
-          <details><summary>O sistema confere o frete cobrado pelas transportadoras?</summary><p>Sim. Os CT-es chegam sozinhos da SEFAZ e cada um é conferido com a cotação ou com a tabela vigente. A diferença aparece com o motivo, e a contestação e o crédito ficam registrados.</p></details>
-          <details><summary>O sistema está adequado à reforma tributária (IBS, CBS e Imposto Seletivo)?</summary><p>Sim. O sistema já lê os grupos de IBS, CBS e Imposto Seletivo das NF-e e dos CT-es no leiaute novo e mostra esses valores no DACTE. Os cálculos seguem a Lei Complementar 214/2025 e passam a valer sozinhos a partir de 01/01/2027: CBS e IBS no frete e na conferência dos CT-es, e CBS, IBS e Imposto Seletivo no lugar do PIS/COFINS na margem. As alíquotas usadas são as oficiais de cada período; enquanto a alíquota de um período não é publicada, a cotação de frete avisa e não inventa valor.</p></details>
-          <details><summary>Preciso instalar algum programa?</summary><p>Não. O sistema funciona no navegador do computador e do celular. O WhatsApp é conectado lendo o QR Code no celular.</p></details>
-          <details><summary>Posso usar o domínio da minha empresa?</summary><p>Sim. A empresa recebe um endereço na plataforma e pode usar também um domínio próprio, como crm.suaempresa.com.br, com certificado de segurança.</p></details>
-          <details><summary>Como funciona a cobrança?</summary><p>Mensalidade paga por Pix, boleto ou cartão: a soma dos sistemas que você escolheu, ou o valor do kit ou do completo. Implantação e acompanhamento não são cobrados.</p></details>
-          <details><summary>Cada vendedor vê todas as conversas?</summary><p>Não necessariamente. Os perfis definem o que cada pessoa acessa: só as próprias conversas, as da equipe ou todas.</p></details>
-        </div>
-      </section>
-
-      <section id="contato" class="secao secao-escura contato">
-        <div class="wrap contato-in">
-          <div>
-            <h2>Vamos conversar?</h2>
-            <p class="sub">Tire dúvidas, peça uma demonstração ou consulte os valores dos planos.</p>
-          </div>
-          <div class="contato-acoes" id="contato-acoes">
-            <a class="btn btn-cor btn-grande" data-link="signup" href="https://crm.sgmulticonecta.com.br/cadastro">Criar minha conta</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="rodape">
-      <div class="wrap rodape-in">
-        <img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta" class="rodape-logo" />
-        <div class="rodape-links" id="rodape-contato"></div>
-        <p class="rodape-copy">© <span id="ano">2026</span> SG Multiconecta · <a data-link="login" href="https://crm.sgmulticonecta.com.br/login">Área do cliente</a></p>
+<section class="band" id="novidades"><div class="in">
+  <div class="lucro">
+    <div>
+      <span class="tag">Novidade · diferencial</span>
+      <h2 style="font-size:clamp(30px,4vw,48px);margin:.3em 0">Saiba quanto sobra de verdade em cada venda</h2>
+      <p>Faturar muito nos marketplaces não é o mesmo que lucrar. A SG pega o valor de cada venda e desconta tudo o que sai do caixa, canal por canal, e compara com a margem que você quer ter.</p>
+      <div class="conta" id="conta">
+        <div>Valor vendido <em style="color:var(--ink)">100%</em></div>
+        <div>Custo do produto <em>−</em></div>
+        <div>Tarifas do marketplace <em>−</em></div>
+        <div>Frete real cobrado no envio <em>−</em></div>
+        <div>Impostos e custos operacionais <em>−</em></div>
+        <div>Investimento em Ads <em>−</em></div>
+        <div class="tot">O que sobra para a empresa <em>lucro real</em></div>
       </div>
-    </footer>
-    <script src="/site.js?v=1.0.136" defer></script>
+      <p style="font-size:15px">Produto abaixo da meta aparece na lista. O vigia de preço confere os anúncios escolhidos e avisa no celular quando é hora de mudar o preço.</p>
+    </div>
+    <div class="tela"><img src="/img/sys-marketplaces.jpg" alt="Resultado das vendas por canal: vendido, valor limpo e porcentagem"></div>
+  </div>
+  <div class="novos">
+    <div class="novo"><span class="sel">Fretes</span><h3>Auditoria de cada CT-e</h3><p>Compara o cobrado pela transportadora, a tabela e a nota, aponta a diferença e avisa o gestor.</p></div>
+    <div class="novo"><span class="sel">Marketplaces</span><h3>Vigia de preço</h3><p>Confere o lucro dos anúncios a cada poucas horas e sugere o preço novo, com envio em um clique.</p></div>
+    <div class="novo"><span class="sel">Pós-venda</span><h3>Recompra no automático</h3><p>Lembra o cliente na hora de comprar de novo, pelo WhatsApp do vendedor e por e-mail.</p></div>
+    <div class="novo"><span class="sel">Atendimento</span><h3>Qualidade com áudios</h3><p>A análise lê as conversas e transcreve os áudios para mostrar onde a venda se perdeu.</p></div>
+    <div class="novo"><span class="sel">Loja virtual</span><h3>Carrinho abandonado em etapas</h3><p>Mensagem de incentivo primeiro, cupom depois, e o carrinho mostra o que já foi enviado.</p></div>
+    <div class="novo"><span class="sel">Fretes</span><h3>Ajuste provisório da tabela</h3><p>Enquanto a transportadora não manda a tabela nova, o sistema sugere e ajusta o acréscimo.</p></div>
+  </div>
+</div></section>
+
+
+<section class="band nevoa" id="conectado"><div class="in">
+  <div class="cab"><span class="tag">Tudo conectado</span><h2>Um sistema fala com o outro. Você não precisa ser a ponte.</h2><p>A SG Multiconecta centraliza as integrações da empresa num só lugar. O pedido da loja vira cotação de frete, o CT-e chega da SEFAZ e é conferido, a venda do marketplace cai no resultado e o cliente volta para o WhatsApp do vendedor, sem exportar planilha, sem papel e sem redigitar.</p></div>
+  <div class="hub" id="hub"><svg class="fios" id="fios" aria-hidden="true"></svg>
+    <div class="esq">
+      <div class="grupo"><h4>Atendimento, mídia e IA</h4><div class="ls"><span title="WhatsApp"><img src="/img/logos/whatsapp.svg" alt="WhatsApp"><small>WhatsApp</small></span><span title="Meta"><img src="/img/logos/meta.svg" alt="Meta"><small>Meta</small></span><span title="Instagram"><img src="/img/logos/instagram.svg" alt="Instagram"><small>Instagram</small></span><span title="Facebook"><img src="/img/logos/facebook.svg" alt="Facebook"><small>Facebook</small></span><span title="YouTube"><img src="/img/logos/youtube.svg" alt="YouTube"><small>YouTube</small></span><span title="Google Ads"><img src="/img/logos/googleads.svg" alt="Google Ads"><small>Google Ads</small></span><span title="Google Analytics"><img src="/img/logos/googleanalytics.svg" alt="Google Analytics"><small>Google Analytics</small></span><span title="TikTok Ads"><img src="/img/logos/tiktok.svg" alt="TikTok Ads"><small>TikTok Ads</small></span><span title="Claude"><img src="/img/logos/claude.svg" alt="Claude"><small>Claude</small></span><span title="Gemini"><img src="/img/logos/googlegemini.svg" alt="Gemini"><small>Gemini</small></span><span title="Google Merchant"><img src="/img/logos/googlemerchant.png" alt="Google Merchant"><small>Google Merchant</small></span><span title="Google Search Console"><img src="/img/logos/googlesearchconsole.svg" alt="Google Search Console"><small>Google Search Console</small></span><span title="Power BI">Power BI</span><span>E-mail<br>SMTP</span></div></div>
+      <div class="grupo"><h4>Lojas virtuais e ERPs</h4><div class="ls"><span title="Magazord"><img src="/img/logos/magazord.png" alt="Magazord"><small>Magazord</small></span><span title="Tray"><img src="/img/logos/tray.png" alt="Tray"><small>Tray</small></span><span title="Nuvemshop"><img src="/img/logos/nuvemshop.png" alt="Nuvemshop"><small>Nuvemshop</small></span><span title="Loja Integrada"><img src="/img/logos/lojaintegrada.svg" alt="Loja Integrada"><small>Loja Integrada</small></span><span title="Tcar (Tecinco) · autopeças"><em style="display:flex;align-items:center;gap:3px;font-style:normal;font-weight:800;color:#22106A;font-size:12px"><img src="/img/logos/tecinco.png" alt="" style="max-height:13px">tecinco</em><small>Tcar · autopeças</small></span><span title="Trier Sistemas · farmácias"><img src="/img/logos/trier-sistemas.png" alt="Trier Sistemas" style="max-height:16px"><small>Trier · farmácias</small></span><span title="Bling"><img src="/img/logos/bling.png" alt="Bling"><small>Bling</small></span><span title="Tiny"><img src="/img/logos/tiny.png" alt="Tiny"><small>Tiny</small></span><span title="Omie"><img src="/img/logos/omie.png" alt="Omie"><small>Omie</small></span><span title="Linx · farmácias e moda"><img src="/img/logos/linx.png" alt="Linx" style="max-height:18px"><small>Linx · farmácias e moda</small></span><span title="CIGAM"><img src="/img/logos/cigam.png" alt="CIGAM"><small>CIGAM</small></span></div></div>
+    </div>
+    <div class="nucleo"><div><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta"><b>Tudo centralizado</b><small>dados passam de um sistema para o outro sozinhos</small></div></div>
+    <div class="dir">
+      <div class="grupo"><h4>Marketplaces</h4><div class="ls"><span title="Mercado Livre"><img src="/img/logos/mercadolivre.png" alt="Mercado Livre"><small>Mercado Livre</small></span><span title="Shopee"><img src="/img/logos/shopee.svg" alt="Shopee"><small>Shopee</small></span><span title="Amazon"><img src="/img/logos/amazon.svg" alt="Amazon"><small>Amazon</small></span><span title="TikTok Shop"><img src="/img/logos/tiktok.svg" alt="TikTok Shop"><small>TikTok Shop</small></span></div></div>
+      <div class="grupo"><h4>Transportadoras</h4><div class="ls"><span title="SSW"><img src="/img/logos/ssw.png" alt="SSW"><small>SSW</small></span><span title="Azul Cargo"><img src="/img/logos/azulcargo.png" alt="Azul Cargo"><small>Azul Cargo</small></span><span title="Jadlog"><img src="/img/logos/jadlog.png" alt="Jadlog"><small>Jadlog</small></span><span title="Braspress"><img src="/img/logos/braspress.png" alt="Braspress"><small>Braspress</small></span><span title="Rodonaves"><img src="/img/logos/rodonaves.png" alt="Rodonaves"><small>Rodonaves</small></span><span title="Correios"><img src="/img/logos/correios.png" alt="Correios"><small>Correios</small></span><span title="DHL"><img src="/img/logos/dhl.png" alt="DHL"><small>DHL</small></span><span title="Melhor Envio"><img src="/img/logos/melhorenvio.png" alt="Melhor Envio"><small>Melhor Envio</small></span></div></div>
+      <div class="grupo"><h4>Documentos fiscais</h4><div class="ls"><span title="SEFAZ"><img src="/img/logos/sefaz.png" alt="SEFAZ"><small>SEFAZ · CT-e</small></span><span>NF-e<br>XML</span><span>Certificado<br>A1</span></div></div>
+    </div>
+  </div>
+  <div class="semp">
+    <div><b>Sem planilha no meio</b><s>Exportar de um, importar no outro</s>: as integrações trazem os dados sozinhas.</div>
+    <div><b>Sem papel</b><s>Imprimir CT-e para conferir</s>: a conferência é feita na tela, com alerta para o gestor.</div>
+    <div><b>Sem redigitar</b><s>Copiar pedido, cliente e produto</s>: cada informação entra uma vez e vale para todos os sistemas.</div>
+  </div>
+</div></section>
+
+<section class="band escuro" id="fretes"><div class="in">
+  <div class="cab"><span class="tag">MultiFrete</span><h2>Pare de pagar frete errado</h2><p>A SG confere cada CT-e sozinha: o valor cobrado pela transportadora, o valor da tabela e o frete da nota. Achou diferença, o gestor é avisado na hora.</p></div>
+
+  <div class="audit">
+    <div><small>Cobrado no CT-e</small><b>R$ 335,39</b></div>
+    <div><small>Valor da tabela</small><b>R$ 291,64</b></div>
+    <div><small>Frete na nota</small><b>R$ 324,80</b></div>
+    <div class="alerta pulsa"><small>Alerta para o gestor</small><b>R$ 43,75 acima da tabela</b><p>Contestar com a transportadora ou aprovar com o motivo.</p></div>
+  </div>
+  <p style="margin:0;font-size:13px;color:#8C8FB0">Exemplo com dados fictícios da empresa de demonstração.</p>
+  <div class="grande"><strong>+ de R$ 10 mil/mês</strong><span>é quanto a economia pode chegar em operações com muitos envios, só cobrando o valor certo de cada transportadora.</span></div>
+  <div class="passos" id="passos">
+    <div class="passo"><span class="n">1</span><h3>Praticado</h3><p>A cotação calcula todas as transportadoras com tabela vigente e guarda a versão usada.</p></div>
+    <div class="passo"><span class="n">2</span><h3>Cobrado</h3><p>Os CT-es chegam sozinhos da SEFAZ (certificado A1) ou por XML.</p></div>
+    <div class="passo"><span class="n">3</span><h3>Executado</h3><p>Cada CT-e é conciliado com a cotação ou a tabela: diferença, motivo e decisão.</p></div>
+    <div class="passo"><span class="n">4</span><h3>Recuperado</h3><p>Divergência vira contestação, com o crédito obtido registrado.</p></div>
+  </div>
+  <div class="duo">
+    <ul>
+      <li><b>Cotação em segundos</b>: frete peso, taxas, ICMS, prazo e horário de coleta, por preço, prazo ou equilíbrio.</li>
+      <li><b>Tabelas sob controle</b>: importação das planilhas, versões com vigência e alerta de tabela vencida.</li>
+      <li><b>Faturas e pagamentos</b>: nada é pago sem conferência.</li>
+      <li><b>Todas as transportadoras do SSW</b>: quem usa o sistema SSW já entra integrado, com frete e prazo calculados online e rastreamento.</li>
+      <li><b>Cotação online pela API</b>: Azul Cargo, Jadlog, Braspress, Rodonaves, Correios e Melhor Envio, lado a lado com as suas tabelas.</li>
+      <li><b>Etiqueta da Azul Cargo</b>: informe a nota e o XML, imprima a etiqueta e a agência só bipa.</li>
+      <li><b>CT-es de todas as filiais</b>: o sistema captura na SEFAZ os CT-es emitidos para a empresa (certificado A1) e importa sozinho, sem sobrecarregar. Nada é enviado à SEFAZ.</li>
+    </ul>
+    <div>
+      <h3 style="color:#fff;margin:0 0 4px">Integrações de frete</h3>
+      <p style="margin:0;font-size:15px">Cotação e conferência pela API oficial de cada parceiro.</p>
+      <div class="logos">
+        <span class="ssw"><img src="/img/logos/ssw.png" alt="SSW Sistemas"><small>SSW Sistemas</small></span><span class="ssw"><img src="/img/logos/azulcargo.png" alt="Azul Cargo Express" style="max-height:28px"><small>Azul Cargo Express</small></span><span title="Jadlog"><img src="/img/logos/jadlog.png" alt="Jadlog"><small>Jadlog</small></span><span title="Braspress"><img src="/img/logos/braspress.png" alt="Braspress"><small>Braspress</small></span><span title="Rodonaves"><img src="/img/logos/rodonaves.png" alt="Rodonaves"><small>Rodonaves</small></span>
+        <span title="Correios"><img src="/img/logos/correios.png" alt="Correios"><small>Correios</small></span><span title="DHL"><img src="/img/logos/dhl.png" alt="DHL"><small>DHL</small></span><span title="Melhor Envio"><img src="/img/logos/melhorenvio.png" alt="Melhor Envio"><small>Melhor Envio</small></span><span class="ssw"><img src="/img/logos/sefaz.png" alt="SEFAZ" style="max-height:24px"><small>SEFAZ · captura de CT-e</small></span><span title="Mercado Livre"><img src="/img/logos/mercadolivre.png" alt="Mercado Livre"><small>Mercado Livre</small></span>
+      </div>
+    </div>
+  </div>
+  <div class="galeria">
+    <div class="abas" role="tablist" id="g-abas"></div>
+    <figure class="tela" style="margin:16px 0 0"><img id="g-img" src="/img/sys-fretes-conferencia.jpg" alt=""><figcaption id="g-leg"></figcaption></figure>
+  </div>
+  <p class="nota">Pronto para a reforma tributária (LC 214/2025): lê IBS, CBS e Imposto Seletivo das NF-e e dos CT-es e passa sozinho para as regras novas a partir de 01/01/2027.</p>
+</div></section>
+
+
+<section class="band nevoa" id="recompra"><div class="in">
+  <div class="cab"><span class="tag">Recompra e automações</span><h2>O cliente volta a comprar, sem ninguém precisar lembrar</h2><p>A SG sabe quando cada cliente vai precisar de novo e dispara a mensagem certa, pelo WhatsApp e por e-mail, com intervalo entre os envios para não parecer spam.</p></div>
+  <div class="fluxo">
+    <div><b>Venda feita</b>Pedido do e-commerce, marketplace ou vendedor entra no CRM.</div>
+    <div><b>Hora de trocar</b>A recompra calcula quando o produto vai acabar ou precisar de troca.</div>
+    <div><b>WhatsApp do vendedor</b>A mensagem sai do número de quem atendeu, com o produto certo.</div>
+    <div><b>E-mail no fluxo</b>Sem resposta? A automação segue com e-mail e cupom, se você quiser.</div>
+    <div><b>Nova venda</b>O retorno cai no Pré-Vendas e no painel do vendedor.</div>
+  </div>
+</div></section>
+
+<section class="band" id="marketplaces"><div class="in">
+  <div class="cab"><span class="tag">MultiMarket e MultiRadar</span><h2>Venda mais nos marketplaces, com lucro de verdade</h2></div>
+  <div class="cards">
+    <div class="card"><div class="ic" style="background:var(--roxo)"></div><h3>Perguntas com IA</h3><p>Respostas no Mercado Livre com a base de conhecimento que a sua equipe aprova.</p><ul><li>Compatibilidade e dados confirmados do produto</li><li>Indicação de produtos complementares</li><li>Aprovação da equipe ou envio automático</li></ul></div>
+    <div class="card"><div class="ic" style="background:var(--azul)"></div><h3>Preços e lucro</h3><p>Margem real de cada anúncio, já descontando tarifa, frete, imposto e custo.</p><ul><li>Vigia de preço com aviso no celular</li><li>Resultado das vendas por canal</li><li>Envio do preço novo com um clique</li></ul></div>
+    <div class="card"><div class="ic" style="background:var(--ambar)"></div><h3>Anúncios pagos</h3><p>Mercado Livre Ads, Meta, Google e TikTok num lugar, só leitura.</p><ul><li>O que vende e o que só consome verba</li><li>ROAS e ACOS por campanha</li><li>Do clique à venda no CRM</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band nevoa" id="demonstracao"><div class="in">
+  <div class="comeco">
+    <div><b>1. Agende</b>Escolha o melhor dia e horário para ver o sistema funcionando.</div>
+    <div><b>2. Veja no seu negócio</b>A demonstração mostra os sistemas que fazem sentido para a sua operação.</div>
+    <div><b>3. Comece</b>Implantação e acompanhamento grátis, com endereço próprio para a empresa.</div>
+  </div>
+  <div class="demo band" style="padding-bottom:0">
+    <div>
+      <span class="tag">Demonstração</span>
+      <h2>Veja a SG funcionando na sua empresa</h2>
+      <p>Agende uma demonstração por vídeo com a nossa equipe, no dia e horário que você escolher. Sem compromisso: ao enviar, a conversa abre no WhatsApp comercial com os seus dados prontos.</p>
+      <ul class="ok"><li>Os sistemas que interessam à sua empresa</li><li>Dúvidas sobre implantação e integrações</li><li>Valores do plano montado para você</li></ul>
+    </div>
+    <form id="form" novalidate>
+      <label>Nome<input id="d-nome" required autocomplete="name"></label>
+      <label>Empresa<input id="d-empresa" required autocomplete="organization"></label>
+      <label>WhatsApp<input id="d-whats" required inputmode="tel" placeholder="(49) 99999-9999"></label>
+      <label>E-mail<input id="d-email" type="email" autocomplete="email"></label>
+      <label class="full">Segmento<select id="d-seg"><option>Autopeças e máquinas</option><option>Varejo e e-commerce</option><option>Indústria e distribuição</option><option>Farmácia</option><option>Moda</option><option>Outro</option></select></label>
+      <div class="full"><label style="margin-bottom:8px">Interesse</label><div class="chips">
+        <label><input type="checkbox" checked> WhatsApp e vendas</label><label><input type="checkbox"> Fretes</label><label><input type="checkbox"> Marketplaces</label><label><input type="checkbox"> Marketing e IA</label></div></div>
+      <label>Melhor dia<input id="d-dia" type="date"></label>
+      <label>Período<select id="d-per"><option>Manhã</option><option>Tarde</option></select></label>
+      <button class="btn b-roxo full" type="submit">Agendar demonstração</button>
+      <p class="feito" id="feito" hidden></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band" id="planos"><div class="in">
+  <div class="cab"><span class="tag">Planos</span><h2>Pague só pelos sistemas que usar</h2><p>Monte o seu com os sistemas que a sua empresa precisa, escolha um kit ou o completo. Implantação e acompanhamento grátis em todos os planos.</p></div>
+  <div class="planos" id="planos-lista">
+    <article class="plano"><h3>Planos sob medida</h3><p>Usuários, números de WhatsApp e módulos de acordo com a sua operação.</p><a class="btn b-roxo" href="#demonstracao">Consultar valores</a></article>
+  </div>
+  <p class="planos-nota">A inteligência artificial usa a chave da sua empresa (Google Gemini ou Anthropic Claude): o consumo é cobrado direto pelo provedor de IA, sem intermediário.</p>
+  <p class="planos-nota">Consultoria em Marketing, CRM, Marketplaces e E-commerce: contratação à parte, negociada com você. <a href="#demonstracao">Fale com a gente</a>.</p>
+</div></section>
+
+<section class="band" id="perguntas"><div class="in">
+  <div class="cab"><h2>Perguntas</h2><p>O que perguntam antes de fechar.</p></div>
+  <details><summary>Preciso trocar o meu número de WhatsApp?</summary><p>Não. O sistema conecta o número que a sua empresa já divulga, lendo o QR Code no celular, como no WhatsApp Web. Vários atendentes usam o mesmo número.</p></details>
+  <details><summary>Meus dados ficam misturados com os de outras empresas?</summary><p>Não. Cada empresa só enxerga os próprios dados, com endereço próprio e acesso por perfil, e os dados têm backup. A base de leads pode ser exportada em planilha quando você quiser.</p></details>
+  <details><summary>A inteligência artificial pode responder errado ao meu cliente?</summary><p>Ela responde com a base de conhecimento e as regras que a sua equipe aprova. Você escolhe se a resposta passa pela equipe antes de sair ou se vai sozinha só quando a confiança é alta; sem informação confirmada, a pergunta fica para uma pessoa.</p></details>
+  <details><summary>A IA tem custo extra?</summary><p>A IA usa a chave da sua empresa (Google Gemini ou Anthropic Claude). O consumo é cobrado direto pelo provedor, na sua conta; a SG Multiconecta não intermedeia nem cobra em cima.</p></details>
+  <details><summary>Vocês integram com o meu ERP ou e-commerce?</summary><p>Sim. Lojas virtuais: Magazord, Tray, Nuvemshop e Loja Integrada. ERPs: Tcar da Tecinco (autopeças), Trier (farmácias), Linx (farmácias e moda), Bling, Tiny, Omie e CIGAM. Na implantação liberamos a integração do sistema que a sua empresa usa. Se o seu sistema não está na lista mas tem API, traga o caso para a conversa.</p></details>
+  <details><summary>O sistema confere o frete cobrado pelas transportadoras?</summary><p>Sim. O sistema captura na SEFAZ os CT-es emitidos para a empresa e confere cada um com o valor da tabela e o frete da nota. A diferença aparece com o motivo, o gestor recebe o alerta, e a contestação e o crédito ficam registrados.</p></details>
+  <details><summary>O sistema está adequado à reforma tributária (IBS, CBS e Imposto Seletivo)?</summary><p>Sim. O sistema já lê os grupos de IBS, CBS e Imposto Seletivo das NF-e e dos CT-es no leiaute novo e mostra esses valores no DACTE. Os cálculos seguem a Lei Complementar 214/2025 e passam a valer sozinhos a partir de 01/01/2027: CBS e IBS no frete e na conferência dos CT-es, e CBS, IBS e Imposto Seletivo no lugar do PIS/COFINS na margem. As alíquotas usadas são as oficiais de cada período; enquanto a alíquota de um período não é publicada, a cotação de frete avisa e não inventa valor.</p></details>
+  <details><summary>Preciso instalar algum programa?</summary><p>Não. O sistema funciona no navegador do computador e do celular. O WhatsApp é conectado lendo o QR Code no celular.</p></details>
+  <details><summary>Posso usar o domínio da minha empresa?</summary><p>Sim. A empresa recebe um endereço na plataforma e pode usar também um domínio próprio, como crm.suaempresa.com.br, com certificado de segurança.</p></details>
+  <details><summary>Como funciona a cobrança?</summary><p>Mensalidade paga por Pix, boleto ou cartão: a soma dos sistemas que você escolheu, ou o valor do kit ou do completo. Implantação e acompanhamento não são cobrados.</p></details>
+  <details><summary>Cada vendedor vê todas as conversas?</summary><p>Não necessariamente. Os perfis definem o que cada pessoa acessa: só as próprias conversas, as da equipe ou todas.</p></details>
+</div></section>
+
+<section class="band" id="contato" style="padding-top:0"><div class="in"><div class="final">
+  <h2>Comece hoje a crescer com a SG Multiconecta</h2>
+  <div class="cta" id="contato-acoes"><a class="btn b-ambar" href="#demonstracao">Agendar demonstração</a><a class="btn b-vidro" data-link="signup" href="https://crm.sgmulticonecta.com.br/cadastro">Criar minha conta</a></div>
+</div></div></section>
+
+<footer class="rodape"><div class="in">
+  <div><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta"><p style="margin:0;max-width:34ch">A plataforma que conecta vendas, logística e marketing.</p></div>
+  <div><b>Soluções</b><a href="#solucoes">Vendas</a><a href="#fretes">Logística e fretes</a><a href="#marketplaces">Marketplaces</a></div>
+  <div><b>Empresa</b><a href="#demonstracao">Demonstração</a><a href="#perguntas">Perguntas</a><a data-link="login" href="https://crm.sgmulticonecta.com.br/login">Área do cliente</a></div>
+  <div><b>Contato</b><div class="rodape-links" id="rodape-contato"></div><a href="#demonstracao">Agendar demonstração</a><span>© <span id="ano">2026</span> SG Multiconecta</span></div>
+</div></footer>
+
+    <script src="/site.js?v=2.0.16" defer></script>
   </body>
 </html>

@@ -7,8 +7,9 @@ Página estática em `apps/site` (HTML, CSS e JS sem build), entregue pelo conta
 |---|---|
 | Texto, seções e perguntas frequentes | `apps/site/index.html` |
 | Visual | `apps/site/site.css` (manual da marca: Violeta `#5B3FD6`, Azul `#1B9FE8`, Âmbar `#FFC220`, Tinta `#0F1222`, Lilás `#9485FF`, Névoa `#F4F3FB`; fonte Plus Jakarta Sans; botões em cápsula) |
-| Troca de segmento e de tela, planos e contato | `apps/site/site.js` |
-| Vídeos e capas | `apps/site/video/<segmento>-<tela>.mp4` e `.jpg` |
+| Abas, galeria do MultiFrete, mapa de integrações, demonstração (WhatsApp), planos e contato | `apps/site/site.js` |
+| Telas do sistema | `apps/site/img/sys-*.jpg` (1440×900, empresas de exemplo) |
+| Logos das integrações | `apps/site/img/logos` |
 | Logo e ícone | `apps/site/img` (cópia de `apps/web/public/marca`) |
 
 ## Dados que vêm do sistema
@@ -26,24 +27,21 @@ Página estática em `apps/site` (HTML, CSS e JS sem build), entregue pelo conta
 3. `sudo bash deploy/deploy.sh`. Em até 5 minutos o `deploy/certificados.sh` emite os certificados dos dois
    endereços (`sudo bash deploy/certificados.sh --status` mostra).
 
-## Refazer os vídeos
+## Refazer as telas do sistema
 
-Os vídeos mostram três empresas fictícias (autopeças, loja de roupas e fábrica de roupas para padel), cada uma com a
-própria marca e cores.
+As telas (`img/sys-*.jpg`) são das empresas fictícias de exemplo, no layout atual do sistema.
 
 1. Banco de desenvolvimento com a plataforma configurada (`PLATFORM_DOMAIN=saas.test`) e um plano "Profissional".
-2. `cd apps/api && npx tsx scripts/demo-segmentos.ts` (cria as três empresas; senha `Demo-Segmentos-2026!`).
+2. `cd apps/api && npx tsx scripts/demo-segmentos.ts` (empresas de exemplo; senha `Demo-Segmentos-2026!`).
 3. API e Vite rodando (`__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.saas.test npx vite`) e o navegador resolvendo
-   `*.saas.test` para 127.0.0.1 (o script usa `--host-resolver-rules`).
-4. `node scripts/site/gravar-videos.cjs /tmp/gravacoes` (navegador em pt-BR, fuso de Brasília).
-5. Converter e gerar as capas:
+   `*.saas.test` para 127.0.0.1 (`--host-resolver-rules=MAP *.saas.test 127.0.0.1`).
+4. Entrar com cada empresa, fechar "Novidades do sistema" e tirar a tela em 1440×900; salvar em JPG (qualidade ~78).
 
-   ```bash
-   for d in /tmp/gravacoes/videos2/*; do n=${d##*/}
-     ffmpeg -y -ss 2.2 -i $d/*.webm -an -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart apps/site/video/$n.mp4
-     ffmpeg -y -ss 4 -i apps/site/video/$n.mp4 -frames:v 1 -q:v 5 apps/site/video/$n.jpg
-   done
-   ```
+## Prévia do link (WhatsApp e redes)
+
+O `index.html` do site e o do sistema (`apps/web/index.html`) têm título, descrição e `og:image`
+(`img/compartilhar.jpg`, 1200×630). O WhatsApp guarda a prévia de cada link por um tempo: depois de mudar, teste com
+`?v=2` no fim do endereço e espere a prévia aparecer antes de enviar.
 
 ## Marca
 
@@ -56,7 +54,7 @@ giradas a 120°, nome em Plus Jakarta Sans, assinatura "CRM e atendimento em um 
 - Gerador: `python3 scripts/marca/gerar_marca.py docs/marca` (precisa de `pip install uharfbuzz fonttools numpy
   scikit-image`). A geometria do símbolo e as medidas do nome foram tiradas do manual e conferidas por sobreposição
   com as páginas dele. Não redesenhe nem redigite o logotipo: gere pelo script ou use os arquivos do pacote.
-- Onde está aplicada: site (`apps/site/img/sg-logo-reduzida.svg` no topo, `sg-logo-negativo.svg` no rodapé,
+- Onde está aplicada: site (`apps/site/img/sg-logo-negativo.svg` no topo escuro e no rodapé, `sg-logo-reduzida.svg` de reserva,
   `sg-simbolo.svg` no centro das integrações, `favicon.svg/png`, `apple-touch-icon.png`), login da plataforma
   (`apps/web/public/marca/sg-logo*.svg`), favicon e ícones do app (`apps/web/public/favicon.svg`, `app-icon.png`,
   `app-icon-maskable.png`, `app-badge.png`) e a marca padrão da plataforma (`apps/api/src/plataforma/perfis-padrao.ts`).

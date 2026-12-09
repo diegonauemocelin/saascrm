@@ -2,6 +2,25 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.16",
+      "date": "2026-12-09",
+      "title": "Site novo da SG Multiconecta e prévia do link no WhatsApp",
+      "changes": [
+        {
+          "type": "novo",
+          "text": "Site novo: telas atuais do sistema, lucro real nos marketplaces (custo do produto, tarifas, frete, impostos, custos operacionais e Ads), auditoria do frete (cobrado no CT-e × tabela × nota, com alerta ao gestor), recompra com automações por WhatsApp e e-mail, e o mapa de todas as integrações ligadas à plataforma."
+        },
+        {
+          "type": "novo",
+          "text": "Site: botão Agendar demonstração com formulário que abre a conversa no WhatsApp comercial com os dados prontos."
+        },
+        {
+          "type": "correcao",
+          "text": "Link do sistema compartilhado no WhatsApp e nas redes passa a mostrar título, descrição e imagem."
+        }
+      ]
+    },
+    {
       "version": "2.0.15",
       "date": "2026-12-08",
       "title": "Resultado das vendas, vigia de preço e campanha de carrinho abandonado",

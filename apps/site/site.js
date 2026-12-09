@@ -1,62 +1,99 @@
-// Site de apresentação: demonstrações por segmento, planos (sem preço) e contato vindos do painel da plataforma.
+// Site de apresentação: abas, galeria e mapa de integrações; planos (sem preço), contato e links vindos do painel da plataforma.
+{
+  const INTEG = [['Mercado Livre', 'mercadolivre.png'], ['Shopee', 'shopee.svg'], ['Amazon', 'amazon.svg'], ['TikTok Shop', 'tiktok.svg'], ['Magazord', 'magazord.png'], ['Meta', 'meta.svg'], ['Google Ads', 'googleads.svg'], ['WhatsApp', 'whatsapp.svg'], ['SEFAZ', 'sefaz.png'], ['SSW Sistemas', 'ssw.png'], ['Azul Cargo Express', 'azulcargo.png'], ['Correios', 'correios.png'], ['Jadlog', 'jadlog.png'], ['Braspress', 'braspress.png'], ['Rodonaves', 'rodonaves.png'], ['DHL', 'dhl.png'], ['Melhor Envio', 'melhorenvio.png'], ['Google Analytics', 'googleanalytics.svg'], ['Instagram', 'instagram.svg'], ['Facebook', 'facebook.svg'], ['YouTube', 'youtube.svg'], ['Google Merchant', 'googlemerchant.png'], ['Search Console', 'googlesearchconsole.svg'], ['Power BI'], ['Gemini', 'googlegemini.svg'], ['Tray', 'tray.png'], ['Nuvemshop', 'nuvemshop.png'], ['Loja Integrada', 'lojaintegrada.svg'], ['Tecinco · Tcar (autopeças)', 'tecinco.png'], ['Trier Sistemas · farmácias', 'trier-sistemas.png'], ['Bling', 'bling.png'], ['Tiny', 'tiny.png'], ['Omie', 'omie.png'], ['Linx · farmácias e moda', 'linx.png'], ['CIGAM', 'cigam.png'], ['Claude', 'claude.svg']]
+  const tr = document.getElementById('trilho')
+  tr.innerHTML = [...INTEG, ...INTEG].map(([n, f]) => `<span class="lg">${f ? `<img src="/img/logos/${f}" alt="">` : ''}${n}</span>`).join('')
+
+  const FRENTES = [
+    { id: 'vendas', nome: 'Conecta Vendas', cor: 'var(--lilas)', img: 'img/sys-chat.jpg', sis: [['MultiChat', 'Toda a equipe num só WhatsApp, com fila, etiquetas e app no celular.'], ['MultiVendas', 'Do primeiro contato ao pós-venda: pré e pós-vendas, recompra, garantia e qualidade do atendimento.'], ['MultiLeads', 'Cada visita vira um contato: formulários, pop-ups e botões no seu site.']] },
+    { id: 'logistica', nome: 'Conecta Logística', cor: 'var(--azul)', img: 'img/sys-fretes-conferencia.jpg', sis: [['MultiFrete', 'Cote, despache e confira cada CT-e: tabelas, coletas, rastreamento e faturas.'], ['MultiMarket', 'Mercado Livre, Shopee, Amazon e TikTok Shop num painel: anúncios, preços e perguntas.'], ['MultiERP', 'Estoque, preço e produtos do seu ERP sem redigitar.']] },
+    { id: 'marketing', nome: 'Conecta Marketing', cor: 'var(--ambar)', img: 'img/autopecas-postagens.jpg', sis: [['MultiCampanhas', 'E-mail marketing, landing pages, automações e Web Push que trabalham sozinhos.'], ['MultiSocial', 'Posts no Instagram e no Facebook com IA, aprovação e agenda.'], ['MultiLoja', 'Loja virtual ligada ao CRM: catálogo, carrinhos abandonados, SEO e fidelidade.'], ['MultiRadar', 'Mídia, vendas e mercado lidos pela IA, com recomendações.']] },
+  ]
+  const abas = document.getElementById('abas'), lista = document.getElementById('lista'), tela = document.getElementById('tela')
+  abas.innerHTML = FRENTES.map((f, i) => `<button class="aba" role="tab" id="aba-${f.id}" aria-selected="${i === 0}"><i style="background:${f.cor}"></i>${f.nome}</button>`).join('')
+  const mostra = (i) => {
+    const f = FRENTES[i]
+    abas.querySelectorAll('.aba').forEach((b, j) => b.setAttribute('aria-selected', String(i === j)))
+    lista.innerHTML = f.sis.map(([n, d]) => `<div class="sis"><b>${n}</b><p>${d}</p></div>`).join('')
+    tela.src = f.img
+    tela.alt = `Tela do ${f.sis[0][0]}`
+  }
+  abas.querySelectorAll('.aba').forEach((b, i) => b.addEventListener('click', () => mostra(i)))
+  mostra(0)
+
+  // Passos do frete acendem em sequência.
+  const passos = [...document.querySelectorAll('.passo')]
+  let k = 0
+  const acende = () => { passos.forEach((p, j) => p.classList.toggle('on', j === k)); k = (k + 1) % passos.length }
+  acende()
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(acende, 2200)
+
+  // Galeria do MultiFrete.
+  const GAL = [['Conferência', 'sys-fretes-conferencia.jpg', 'Conferência de frete: cobrado na nota, no CT-e e esperado pela tabela, com a diferença de cada pedido.'], ['CT-e', 'sys-fretes-ctes.jpg', 'CT-es importados da SEFAZ e conciliados: cobrado, esperado e divergência.'], ['Alertas', 'sys-fretes-alertas.jpg', 'Alertas para o gestor: CT-e com divergência, entrega atrasada e pedido sem cotação.'], ['Diagnóstico', 'sys-fretes-diagnostico.jpg', 'Diagnóstico das tabelas: quanto cada transportadora cobra acima e o ajuste sugerido.'], ['Cotações', 'sys-fretes-cotacoes.jpg', 'Histórico de cotações com a tabela usada em cada uma.'], ['Painel', 'sys-fretes-painel.jpg', 'Painel de fretes: gasto, custo por kg, economia e dinheiro em jogo.']]
+  const gA = document.getElementById('g-abas'), gI = document.getElementById('g-img'), gL = document.getElementById('g-leg')
+  gA.innerHTML = GAL.map(([n], i) => `<button class="aba" role="tab" aria-selected="${i === 0}">${n}</button>`).join('')
+  let gi = 0, gT
+  const gMostra = (i) => { gi = i; const [n, f, l] = GAL[i]; gA.querySelectorAll('.aba').forEach((b, j) => b.setAttribute('aria-selected', String(i === j))); gI.src = '/img/' + f; gI.alt = l; gL.textContent = l }
+  gA.querySelectorAll('.aba').forEach((b, i) => b.addEventListener('click', () => { clearInterval(gT); gMostra(i) }))
+  gMostra(0)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) gT = setInterval(() => gMostra((gi + 1) % GAL.length), 5000)
+
+  // A conta do lucro aparece ao rolar até ela.
+  const conta = document.getElementById('conta')
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { conta.classList.add('vis'); o.disconnect() } }, { threshold: .3 }).observe(conta)
+  else conta.classList.add('vis')
+
+  // Linhas animadas ligando cada integração ao logo da SG.
+  const hub = document.getElementById('hub'), fios = document.getElementById('fios'), NS = 'http://www.w3.org/2000/svg'
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const liga = () => {
+    fios.innerHTML = ''
+    if (getComputedStyle(fios).display === 'none') return
+    const H = hub.getBoundingClientRect(), N = hub.querySelector('.nucleo').getBoundingClientRect()
+    const cx = N.left + N.width / 2 - H.left, cy = N.top + N.height / 2 - H.top, r = N.width / 2
+    hub.querySelectorAll('.ls span').forEach((t, i) => {
+      const R = t.getBoundingClientRect(), esq = !!t.closest('.esq')
+      const x = (esq ? R.right : R.left) - H.left, y = R.top + R.height / 2 - H.top
+      const ang = Math.atan2(y - cy, x - cx), ex = cx + Math.cos(ang) * (r + 6), ey = cy + Math.sin(ang) * (r + 6)
+      const mx = (x + ex) / 2
+      const d = `M${x},${y} C${mx},${y} ${mx},${ey} ${ex},${ey}`
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', esq ? 'esq' : 'dir')
+      const pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', d); g.appendChild(pa)
+      if (!calma) {
+        const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '3.2'); if (i % 3 === 1) c.setAttribute('class', 'b')
+        const m = document.createElementNS(NS, 'animateMotion'); m.setAttribute('dur', (2.2 + (i % 5) * .35) + 's'); m.setAttribute('begin', (-(i * .37) % 3) + 's'); m.setAttribute('repeatCount', 'indefinite'); m.setAttribute('path', d)
+        if (!esq) { m.setAttribute('keyPoints', '1;0'); m.setAttribute('keyTimes', '0;1'); m.setAttribute('calcMode', 'linear') }
+        c.appendChild(m); g.appendChild(c)
+      }
+      fios.appendChild(g)
+    })
+  }
+  addEventListener('resize', liga); addEventListener('load', liga); liga()
+
+  // Menu de soluções.
+  const bt = document.getElementById('bt-sol'), mega = document.getElementById('mega')
+  bt.addEventListener('click', (e) => { e.stopPropagation(); mega.hidden = !mega.hidden; bt.setAttribute('aria-expanded', String(!mega.hidden)) })
+  document.addEventListener('click', () => { mega.hidden = true; bt.setAttribute('aria-expanded', 'false') })
+
+  // Demonstração: abre o WhatsApp comercial (ou o e-mail) com os dados prontos.
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault()
+    const v = (id) => document.getElementById(id).value.trim()
+    const nome = v('d-nome'), whats = v('d-whats'), fim = document.getElementById('feito')
+    fim.hidden = false
+    if (!nome || !whats) { fim.textContent = 'Preencha o nome e o WhatsApp para agendar.'; return }
+    const interesses = [...document.querySelectorAll('#form .chips input:checked')].map((c) => c.parentElement.textContent.trim())
+    const dia = v('d-dia') ? new Date(v('d-dia') + 'T12:00:00').toLocaleDateString('pt-BR') : 'a combinar'
+    const msg = ['Olá! Quero agendar uma demonstração da SG Multiconecta.', 'Nome: ' + nome, 'Empresa: ' + (v('d-empresa') || '-'), 'WhatsApp: ' + whats, 'E-mail: ' + (v('d-email') || '-'), 'Segmento: ' + v('d-seg'), 'Interesse: ' + (interesses.join(', ') || '-'), 'Melhor dia: ' + dia + ' (' + v('d-per') + ')'].join(String.fromCharCode(10))
+    const destino = window.SG_DEMO ? window.SG_DEMO(msg) : null
+    if (destino) { window.open(destino, '_blank', 'noopener'); fim.textContent = 'Obrigado, ' + nome.split(' ')[0] + '! Abrimos a conversa com a nossa equipe para confirmar o horário.' }
+    else fim.textContent = 'Não foi possível abrir o contato agora. Tente de novo em instantes.'
+  })
+}
+
 ;(function () {
-  var SEG = {
-    autopecas: 'Rota Autopeças: balcão e oficinas parceiras pedem peças pelo WhatsApp; cada pedido vira um atendimento com o vendedor e o resultado.',
-    vitrinemoda: 'Vitrine Moda: clientes chegam pelo Instagram, separam peças para provar e trocam tamanhos pelo WhatsApp; as postagens da coleção saem com aprovação.',
-    smashpadel: 'Smash Padel Wear: clubes, escolas e lojas pedem uniformes personalizados e reposição no atacado; o funil acompanha cada orçamento até a venda.',
-  }
-  var TELA = {
-    chat: 'Conversas da equipe no mesmo número, com o histórico do cliente e o atendimento de pré-vendas ao lado.',
-    'pre-vendas': 'Cada contato vira um atendimento: origem, vendedor, retorno e venda. O dashboard mostra o resultado da equipe.',
-    postagens: 'Calendário do Instagram e do Facebook: feed, stories e reels em várias contas, com aprovação antes de publicar.',
-    leads: 'Base de leads com origem, estágio do funil e pontuação de cada contato.',
-    dashboard: 'Tempo de resposta, conversas esperando, volume por atendente e metas de primeira resposta.',
-  }
-  var seg = 'autopecas'
-  var tela = 'chat'
-  var video = document.getElementById('demo')
-
-  function mostrar(play) {
-    video.poster = '/video/' + seg + '-' + tela + '.jpg'
-    video.src = '/video/' + seg + '-' + tela + '.mp4'
-    document.getElementById('seg-texto').textContent = SEG[seg]
-    document.getElementById('legenda').textContent = TELA[tela]
-    if (play) video.play().catch(function () {})
-  }
-  function marcar(lista, atual, attr) {
-    lista.forEach(function (b) {
-      b.setAttribute('aria-selected', b.getAttribute(attr) === atual ? 'true' : 'false')
-    })
-  }
-  var segs = Array.prototype.slice.call(document.querySelectorAll('[data-seg]'))
-  var telas = Array.prototype.slice.call(document.querySelectorAll('[data-tela]'))
-  segs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      seg = b.getAttribute('data-seg')
-      marcar(segs, seg, 'data-seg')
-      mostrar(true)
-    })
-  })
-  telas.forEach(function (b) {
-    b.addEventListener('click', function () {
-      tela = b.getAttribute('data-tela')
-      marcar(telas, tela, 'data-tela')
-      mostrar(true)
-    })
-  })
-  mostrar(false)
-  // O vídeo da demonstração só toca quando aparece na tela (economiza dados no celular).
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) video.play().catch(function () {})
-        else video.pause()
-      })
-    }, { threshold: 0.35 }).observe(video)
-  }
-
-  document.getElementById('ano').textContent = String(new Date().getFullYear())
-
+  var ano = document.getElementById('ano')
+  if (ano) ano.textContent = String(new Date().getFullYear())
   function el(tag, cls, text) {
     var n = document.createElement(tag)
     if (cls) n.className = cls
@@ -93,10 +130,10 @@
         if (c.email) return 'mailto:' + c.email + '?subject=' + encodeURIComponent('Planos SG Multiconecta') + '&body=' + encodeURIComponent(msg)
         return '#contato'
       }
+      window.SG_DEMO = function (msg) { return c.whatsapp ? whats(c.whatsapp, msg) : c.email ? 'mailto:' + c.email + '?subject=' + encodeURIComponent('Demonstração SG Multiconecta') + '&body=' + encodeURIComponent(msg) : null }
 
       var acoes = document.getElementById('contato-acoes')
-      if (c.whatsapp) acoes.insertBefore(link('btn btn-whats btn-grande', consultar(''), 'Falar no WhatsApp'), acoes.firstChild)
-      if (c.email) acoes.appendChild(link('btn btn-claro btn-grande', 'mailto:' + c.email, c.email))
+      if (c.whatsapp) acoes.appendChild(link('btn b-vidro', consultar(''), 'Falar no WhatsApp'))
       var rod = document.getElementById('rodape-contato')
       // Ícone antes de cada contato (WhatsApp, e-mail, Instagram), para saber o que cada link abre.
       var ICONES = {
@@ -139,40 +176,11 @@
         ;(c.off || []).forEach(function (s) { ul.appendChild(el('li', 'fora', s)) })
         card.appendChild(ul)
         var bt = el('div', 'plano-botoes')
-        if (!d.showPrices) bt.appendChild(link('btn btn-cor', consultar(c.consult), 'Consultar valores'))
-        if (c.signup) bt.appendChild(link(d.showPrices ? 'btn btn-cor' : 'btn btn-linha', c.signup, c.trial ? 'Testar ' + c.trial + ' dias grátis' : 'Contratar'))
+        if (!d.showPrices) bt.appendChild(link('btn b-roxo', consultar(c.consult), 'Consultar valores'))
+        if (c.signup) bt.appendChild(link(d.showPrices ? 'btn b-roxo' : 'btn b-linha', c.signup, c.trial ? 'Testar ' + c.trial + ' dias grátis' : 'Contratar'))
         card.appendChild(bt)
         box.appendChild(card)
       })
     })
     .catch(function () {})
-})()
-
-// Mapa de integrações: posiciona cada item e desenha as linhas curvas até o centro (no celular vira grade, sem linhas).
-;(function () {
-  var hub = document.getElementById('hub')
-  if (!hub) return
-  var svg = hub.querySelector('.hub-linhas')
-  var NS = 'http://www.w3.org/2000/svg'
-  var itens = hub.querySelectorAll('.hub-itens li')
-  itens.forEach(function (li, i) {
-    var x = Number(li.getAttribute('data-x'))
-    var y = Number(li.getAttribute('data-y'))
-    li.style.left = x + '%'
-    li.style.top = y + '%'
-    // Curva suave do item até o centro (50, 50); algumas linhas mostram o "dado passando".
-    var cx = (x + 50) / 2
-    var d = 'M' + x + ' ' + (y - 4) + ' C ' + cx + ' ' + (y - 4) + ', ' + cx + ' 50, 50 50'
-    var base = document.createElementNS(NS, 'path')
-    base.setAttribute('d', d)
-    svg.appendChild(base)
-    if (i % 3 === 0) {
-      var vivo = document.createElementNS(NS, 'path')
-      vivo.setAttribute('d', d)
-      vivo.setAttribute('class', 'vivo')
-      vivo.setAttribute('pathLength', '100')
-      vivo.style.animationDelay = (i * 0.35) + 's'
-      svg.appendChild(vivo)
-    }
-  })
 })()
