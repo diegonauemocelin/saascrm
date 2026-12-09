@@ -486,6 +486,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    some se outra versão for publicada, a vigência mudar ou a tabela vencer. Chaves antigas da cotação online são
    descartadas. Na cotação o selo só aparece e leva à tabela.
 
+105. **2.0.19** (09/12/2026, da v3.1.21 da Usaparts): cotação pelo SSW (`parseSswQuote`): valor com mensagem de erro só
+   vira aviso nos avisos conhecidos (`SSW_WARNING`: área de risco, difícil acesso, agendamento, TDA, TRT); mensagem de
+   destino não atendido (`SSW_NOT_SERVED`) é erro mesmo com valor. Corrige transportadoras do SSW que devolviam valor para
+   destino que não atendem e apareciam como opção desde a 2.0.17.
 ## Como está no ar
 
 - **VPS**: `srv772376`, IP `91.108.125.234`, código em `/opt/saascrm`. Tem outro sistema rodando (não mexer).
