@@ -515,6 +515,14 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    comercial, acompanhamento a cada 10 min (envios dos fluxos, resposta, pré-venda com origem "Reativação de clientes",
    venda) e painel por lista e vendedor. Telefone fixo conta como sem WhatsApp; reimportar não apaga campos que não
    vieram. Automação: passo Enviar WhatsApp com `numberId: "VENDEDOR"` e `imageId` (biblioteca de imagens do e-mail).
+110. **2.0.24** (10/12/2026, da v3.1.26 da Usaparts): Reativação: anexo do computador (`POST reativacao/anexo`, kind
+   `reativacao-anexo`; foto e vídeo até 16 MB vão como mídia, o resto como documento; `sendAutomatic` com `doc.kind`) e
+   número fixo que envia (`reactivation_sends.numberId`, `fileName`; migração `20261216120000_reativacao_anexo_numero`;
+   `numbers` no overview); .xls "Página da Web" sem dados dá aviso. Fretes: ICMS a creditar só dos CT-es em que a
+   empresa é tomadora e filtro por tomador (CT-e e Painel); selo verde "Cotação online"; etiqueta da Azul retirada
+   (modelo `FreightAzulAwb` mantido) e rastreio da Azul pela chave da NF-e (`/api/Rastreio/Consultar`,
+   `parseAzulTracking`). Automações: `dedupeName` no {produto} e no máximo 1 WhatsApp automático por cliente a cada
+   `porCliente` horas (padrão 24, 0 desliga).
 
 ## Como está no ar
 
