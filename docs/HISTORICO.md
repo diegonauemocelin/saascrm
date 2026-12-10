@@ -508,6 +508,13 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 108. **2.0.22** (09/12/2026, da v3.1.24 da Usaparts): Poupança de frete em três cores: verde (sobra), amarelo (abaixo
    de cotação + acréscimo) e vermelho (nota abaixo do próprio CT-e). `walletBalances` soma `abaixoCte`/`notasAbaixoCte`
    por vendedor e o total sai em `totals.abaixoCte` (quadro e coluna "Abaixo do CT-e").
+109. **2.0.23** (10/12/2026, da v3.1.25 da Usaparts): Reativação de clientes adormecidos (`apps/api/src/reativacao`,
+   tabelas `reactivation_*`, permissão `reativacao` no sistema MultiCampanhas): importa a planilha do ERP (.xls em HTML
+   com rowspan, .xlsx ou .csv) ligando pelo código do cliente (cria o lead se não existe), envio em fila pelo WhatsApp
+   do vendedor de cada cliente com o intervalo das automações (`waFreeAt`/`waUsed`, mesmo `waNext`) e só em horário
+   comercial, acompanhamento a cada 10 min (envios dos fluxos, resposta, pré-venda com origem "Reativação de clientes",
+   venda) e painel por lista e vendedor. Telefone fixo conta como sem WhatsApp; reimportar não apaga campos que não
+   vieram. Automação: passo Enviar WhatsApp com `numberId: "VENDEDOR"` e `imageId` (biblioteca de imagens do e-mail).
 
 ## Como está no ar
 

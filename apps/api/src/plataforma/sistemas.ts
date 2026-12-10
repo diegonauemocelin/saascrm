@@ -12,7 +12,7 @@ export const SYSTEMS = [
   { key: 'atendimento', label: 'MultiVendas · Atendimento (Pré-Vendas, Pós-Vendas, garantia e devoluções, busca de leads e controle de brindes)', modules: ['pre_vendas', 'pos_vendas', 'garantia', 'brindes', 'prospeccao'] },
   { key: 'whatsapp', label: 'MultiChat · WhatsApp (chat, números e monitoramento)', modules: ['chat', 'monitoramento', 'whatsapp'] },
   { key: 'captura', label: 'MultiLeads · Captura de leads (formulários, pop-ups e botões)', modules: ['captura'] },
-  { key: 'email_marketing', label: 'MultiCampanhas · E-mail marketing, landing pages, automações e Web Push', modules: ['email_marketing', 'automacoes', 'web_push'] },
+  { key: 'email_marketing', label: 'MultiCampanhas · E-mail marketing, landing pages, automações, Web Push e reativação de clientes', modules: ['email_marketing', 'automacoes', 'web_push', 'reativacao'] },
   { key: 'postagens', label: 'MultiSocial · Postagens no Instagram e no Facebook', modules: ['postagens'] },
   { key: 'ecommerce', label: 'MultiLoja · Integração com e-commerce (catálogo, carrinhos abandonados, SEO, concorrentes e fidelidade)', modules: ['carrinhos', 'catalogo', 'seo_ecommerce', 'concorrentes_ecommerce', 'fidelidade'], onRequest: true },
   { key: 'erp', label: 'MultiERP · Integração com ERP (consulta de produtos, estoque e preço; Tcar, Trier, Bling, Tiny, Omie, Linx e CIGAM)', modules: ['consulta_produtos', 'erp_trier', 'erp_bling', 'erp_tiny', 'erp_omie', 'erp_linx_farma', 'erp_linx_moda', 'erp_cigam'], onRequest: true },
