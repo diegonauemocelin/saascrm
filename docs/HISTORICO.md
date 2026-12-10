@@ -523,6 +523,14 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    (modelo `FreightAzulAwb` mantido) e rastreio da Azul pela chave da NF-e (`/api/Rastreio/Consultar`,
    `parseAzulTracking`). Automações: `dedupeName` no {produto} e no máximo 1 WhatsApp automático por cliente a cada
    `porCliente` horas (padrão 24, 0 desliga).
+111. **2.0.25** (10/12/2026, da v3.1.27 da Usaparts): Reativação: início programado do envio
+   (`reactivation_sends.startAt`, migração `20261217120000_reativacao_agendar`; a fila espera e depois segue o horário
+   comercial), botão Baixar lista (`GET reativacao/listas/:id/exportar`, CSV com `membersCsv`, registrado na
+   auditoria), lead com as etiquetas "reativação" e o nome da lista e com `clientSellerId` (o `sync` corrige as listas
+   já importadas em `fixLeads`), {nome} pula números/documentos no começo, janela de envio com `min-w-0` e aviso acima
+   de 16 MB. Leads: "E-mail incorreto"/"Descadastrou" na lista e na ficha, filtro `emailStatus=descadastrado`.
+   Automações: `emailOnly` + `exitOnEmailBlocked` (sai dos fluxos só de e-mail quem tem e-mail devolvido, inválido ou
+   descadastrado). Campanha: recusa 4xx aparece como temporária.
 
 ## Como está no ar
 
