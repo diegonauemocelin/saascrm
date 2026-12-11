@@ -531,6 +531,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    de 16 MB. Leads: "E-mail incorreto"/"Descadastrou" na lista e na ficha, filtro `emailStatus=descadastrado`.
    Automações: `emailOnly` + `exitOnEmailBlocked` (sai dos fluxos só de e-mail quem tem e-mail devolvido, inválido ou
    descadastrado). Campanha: recusa 4xx aparece como temporária.
+112. **2.0.26** (11/12/2026, da v3.1.28 da Usaparts): Reativação: a tela dava erro 500 quando um cliente já tinha
+   pré-venda (o `enrich` pedia `code` em `serviceRecord`, campo que não existe); agora usa `recordId` (link
+   `/pre-vendas?abrir=`, coluna "Pré-venda aberta" no CSV). Intervalo do WhatsApp automático (`waNext`) restaurado da
+   última mensagem "Automação"/"Reativação" das últimas 3 horas ao reiniciar (`restoreWaGaps`, chamado no tick das
+   automações e antes do envio da reativação).
 
 ## Como está no ar
 
