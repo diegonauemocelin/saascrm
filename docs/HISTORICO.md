@@ -536,6 +536,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    `/pre-vendas?abrir=`, coluna "Pré-venda aberta" no CSV). Intervalo do WhatsApp automático (`waNext`) restaurado da
    última mensagem "Automação"/"Reativação" das últimas 3 horas ao reiniciar (`restoreWaGaps`, chamado no tick das
    automações e antes do envio da reativação).
+113. **2.0.27** (11/12/2026, da v3.1.29 da Usaparts): Cotação: `cityInfo` em cada opção (lista de cidades atendidas:
+   somente retirada com base/endereço e observação da cidade), aviso amarelo `CityInfoNote` nos cartões e na lista,
+   inclusive nas cotações online (transportadora achada pelo nome). Reativação: situação `PERDEU` (pré-venda com
+   `saleStatus` NAO), métrica "Perdidas" no painel, listas e por vendedor; "Em atendimento" só as abertas. WhatsApp:
+   `evolutionErrorText` (erro legível, "o número ... não tem WhatsApp"); na reativação esse caso vira PULADO.
 
 ## Como está no ar
 
