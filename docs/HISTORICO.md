@@ -541,6 +541,10 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    inclusive nas cotações online (transportadora achada pelo nome). Reativação: situação `PERDEU` (pré-venda com
    `saleStatus` NAO), métrica "Perdidas" no painel, listas e por vendedor; "Em atendimento" só as abertas. WhatsApp:
    `evolutionErrorText` (erro legível, "o número ... não tem WhatsApp"); na reativação esse caso vira PULADO.
+114. **2.0.28** (11/12/2026, da v3.1.30 da Usaparts): Reativação: `isAutoReply` (resposta automática do WhatsApp
+   Business pelo texto típico ou em menos de 8 s) não conta como resposta; conversa arquivada ou marcada "não precisa
+   responder" no chat sem resposta da equipe também não. Motivo em `reactivation_members.replyNote` (migração
+   `20261218120000_reativacao_motivo_resposta`), mostrado na lista de clientes e na coluna "Observação da resposta" do CSV.
 
 ## Como está no ar
 
