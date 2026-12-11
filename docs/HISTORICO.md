@@ -556,6 +556,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 117. **2.0.31** (11/12/2026, da v3.1.33 da Usaparts): os parâmetros da versão da tabela voltam a salvar (`reformMode`
    faltava no `SettingsDto`); CT-e recebido a pagar conferido pela tabela da filial que paga, na rota até a cidade de
    origem (`payerRoute` em `fretes/conciliacao.ts`, usado na conciliação e na análise do CT-e).
+118. **2.0.32** (11/12/2026, da v3.1.34 da Usaparts): cotação da Rodonaves lê o preço em `Value` e o prazo em
+   `DeliveryTime` da resposta da simulação (`parseRodonaves` em `fretes/integracoes.ts`; a gera-cotacao usava
+   `FreightValue`).
 
 ## Como está no ar
 
