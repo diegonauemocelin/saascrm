@@ -553,6 +553,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 116. **2.0.30** (11/12/2026, da v3.1.32 da Usaparts): cotação da Rodonaves pela simulação da API
    (`POST /api/v1/simula-cotacao`, `rodonavesSimBody`): não exige o destinatário cadastrado na base da Rodonaves nem os
    endereços de coleta e entrega (a `gera-cotacao` exigia).
+117. **2.0.31** (11/12/2026, da v3.1.33 da Usaparts): os parâmetros da versão da tabela voltam a salvar (`reformMode`
+   faltava no `SettingsDto`); CT-e recebido a pagar conferido pela tabela da filial que paga, na rota até a cidade de
+   origem (`payerRoute` em `fretes/conciliacao.ts`, usado na conciliação e na análise do CT-e).
 
 ## Como está no ar
 
