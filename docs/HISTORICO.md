@@ -559,6 +559,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 118. **2.0.32** (11/12/2026, da v3.1.34 da Usaparts): cotação da Rodonaves lê o preço em `Value` e o prazo em
    `DeliveryTime` da resposta da simulação (`parseRodonaves` em `fretes/integracoes.ts`; a gera-cotacao usava
    `FreightValue`).
+119. **2.0.33** (11/12/2026, da v3.1.35 da Usaparts): prazo da tabela de frete para cidade com preço próprio sem prazo
+   vem da lista de cidades atendidas (na importação e na cotação, sem reimportar); login da API do SSW sempre em
+   minúsculas (em maiúsculas o SSW responde "usuário inválido"), com aviso na tela.
 
 ## Como está no ar
 
