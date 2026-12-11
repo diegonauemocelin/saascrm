@@ -545,6 +545,11 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    Business pelo texto típico ou em menos de 8 s) não conta como resposta; conversa arquivada ou marcada "não precisa
    responder" no chat sem resposta da equipe também não. Motivo em `reactivation_members.replyNote` (migração
    `20261218120000_reativacao_motivo_resposta`), mostrado na lista de clientes e na coluna "Observação da resposta" do CSV.
+115. **2.0.29** (11/12/2026, da v3.1.31 da Usaparts): Reativação com proteção do número: limites por empresa
+   (`reativacao.limites`: padrão 15 por dia por número, 8 a 20 min entre mensagens; botão "Limites de envio"), pausa
+   automática após 3 erros seguidos (`reactivation_sends.pauseReason`), anexo só para quem já respondeu, linha "responda
+   SAIR" (`optOutLine`) e quem responde SAIR fica com `reactivation_members.optOutAt` (fora dos envios e fluxos).
+   Migração `20261219120000_reativacao_protecao`; `waHold` nas automações; lição `reativacao.protecao` na trilha.
 
 ## Como está no ar
 
