@@ -550,6 +550,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    automática após 3 erros seguidos (`reactivation_sends.pauseReason`), anexo só para quem já respondeu, linha "responda
    SAIR" (`optOutLine`) e quem responde SAIR fica com `reactivation_members.optOutAt` (fora dos envios e fluxos).
    Migração `20261219120000_reativacao_protecao`; `waHold` nas automações; lição `reativacao.protecao` na trilha.
+116. **2.0.30** (11/12/2026, da v3.1.32 da Usaparts): cotação da Rodonaves pela simulação da API
+   (`POST /api/v1/simula-cotacao`, `rodonavesSimBody`): não exige o destinatário cadastrado na base da Rodonaves nem os
+   endereços de coleta e entrega (a `gera-cotacao` exigia).
 
 ## Como está no ar
 
