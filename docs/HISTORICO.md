@@ -562,6 +562,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 119. **2.0.33** (11/12/2026, da v3.1.35 da Usaparts): prazo da tabela de frete para cidade com preço próprio sem prazo
    vem da lista de cidades atendidas (na importação e na cotação, sem reimportar); login da API do SSW sempre em
    minúsculas (em maiúsculas o SSW responde "usuário inválido"), com aviso na tela.
+120. **2.0.34** (14/12/2026, da v3.1.36 da Usaparts): chat envia sem travar a tela (fila de envio na ordem, caixa limpa
+   na hora e texto/anexos voltam se falhar, em `chat-page.tsx`); envio pelo WhatsApp acima de 5 s vai para o log com
+   "com reconexão" quando houve Connection Closed (`onSlow` em `whatsapp/evolution.ts`).
 
 ## Como está no ar
 
