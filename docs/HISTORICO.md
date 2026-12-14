@@ -571,6 +571,9 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    recadastrar; rotina só para empresa com acesso liberado (`moduleActive`). Linha livre escolhida pela IA a partir das
    categorias (sem a lista de linhas da Usaparts); fornecedor sem marca = nome da empresa. Janela de envio da
    Reativação cabe na tela.
+122. **2.0.36** (14/12/2026, da v3.1.38 da Usaparts): câmbio da loja Shopify pode vir da PTAX de venda do Banco Central
+   (API Olinda, `ptaxUrl`/`lastPtax` em `shopify.ts`, `refreshRate` antes de cada rodada, cache de 1 h; GET
+   `/integracoes/shopify/ptax` para o botão PTAX). No SaaS o padrão é câmbio informado à mão (`rateSource: 'MANUAL'`).
 
 ## Como está no ar
 
