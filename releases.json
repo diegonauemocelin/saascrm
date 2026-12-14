@@ -2,6 +2,17 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.37",
+      "date": "2026-12-14",
+      "title": "Coleções por linha na loja Shopify",
+      "changes": [
+        {
+          "type": "melhoria",
+          "text": "Loja no Shopify: além da coleção da marca e da linha da marca, cada produto entra também na coleção da linha (todas as marcas), para montar a navegação por categoria na loja."
+        }
+      ]
+    },
+    {
       "version": "2.0.36",
       "date": "2026-12-14",
       "title": "Câmbio da loja Shopify pela PTAX do Banco Central",

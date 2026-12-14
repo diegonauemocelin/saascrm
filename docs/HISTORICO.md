@@ -574,6 +574,7 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 122. **2.0.36** (14/12/2026, da v3.1.38 da Usaparts): câmbio da loja Shopify pode vir da PTAX de venda do Banco Central
    (API Olinda, `ptaxUrl`/`lastPtax` em `shopify.ts`, `refreshRate` antes de cada rodada, cache de 1 h; GET
    `/integracoes/shopify/ptax` para o botão PTAX). No SaaS o padrão é câmbio informado à mão (`rateSource: 'MANUAL'`).
+123. **2.0.37** (14/12/2026, da v3.1.39 da Usaparts): na loja Shopify, cada produto entra também na coleção da linha (todas as marcas), além da marca e da linha da marca (`collectionTitles` em `apps/api/src/shopify/shopify.ts`).
 
 ## Como está no ar
 
