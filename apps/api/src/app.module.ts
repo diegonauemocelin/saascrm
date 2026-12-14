@@ -55,6 +55,7 @@ import { RastreamentoModule } from './rastreamento/rastreamento.module'
 import { RolesController } from './roles/roles.controller'
 import { RolesService } from './roles/roles.service'
 import { SettingsModule } from './settings/settings.module'
+import { ShopifyModule } from './shopify/shopify.module'
 import { SystemController } from './system/system.controller'
 import { SystemService } from './system/system.service'
 import { MonitorController } from './monitor/monitor.controller'
@@ -90,6 +91,7 @@ import { UsersService } from './users/users.service'
     LeadsModule,
     AtendimentoModule,
     RastreamentoModule,
+    ShopifyModule,
     CapturaModule,
     LandingModule,
     SeoModule,

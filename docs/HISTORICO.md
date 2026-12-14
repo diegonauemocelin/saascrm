@@ -565,6 +565,12 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
 120. **2.0.34** (14/12/2026, da v3.1.36 da Usaparts): chat envia sem travar a tela (fila de envio na ordem, caixa limpa
    na hora e texto/anexos voltam se falhar, em `chat-page.tsx`); envio pelo WhatsApp acima de 5 s vai para o log com
    "com reconexão" quando houve Connection Closed (`onSlow` em `whatsapp/evolution.ts`).
+121. **2.0.35** (14/12/2026, da v3.1.37 da Usaparts): integração Magazord → Shopify (`apps/api/src/shopify`, tabela
+   `shopify_products`, tela `settings/shopify-tab.tsx`): produtos, fotos, preço pelo câmbio informado, estoque a cada
+   15 min, categoria, coleções por marca/linha, cadastro com Gemini no idioma da loja (sem inventar), apagar tudo e
+   recadastrar; rotina só para empresa com acesso liberado (`moduleActive`). Linha livre escolhida pela IA a partir das
+   categorias (sem a lista de linhas da Usaparts); fornecedor sem marca = nome da empresa. Janela de envio da
+   Reativação cabe na tela.
 
 ## Como está no ar
 
