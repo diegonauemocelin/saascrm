@@ -42,6 +42,8 @@ export interface ShopifySettings {
   aiEnabled: boolean
   /** Idioma dos textos que a IA escreve. */
   language: 'pt' | 'es' | 'en'
+  /** Quem faz o cadastro: Gemini (gratuito, mais lento) ou Claude Haiku (pago, o mais barato do Claude). */
+  aiProvider: 'gemini' | 'claude'
   /** Categoria da taxonomia do Shopify (escolhida pela busca na tela). */
   categoryId: string
   categoryName: string
@@ -68,6 +70,7 @@ export const DEFAULT_SHOPIFY: ShopifySettings = {
   everyMin: 60,
   locationId: '',
   aiEnabled: true,
+  aiProvider: 'gemini',
   language: 'pt',
   categoryId: '',
   categoryName: '',

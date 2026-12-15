@@ -2,6 +2,21 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.39",
+      "date": "2026-12-15",
+      "title": "Loja no Shopify: escolha da IA do cadastro",
+      "changes": [
+        {
+          "type": "melhoria",
+          "text": "Loja no Shopify: dá para escolher a IA que faz o cadastro dos produtos: Gemini (gratuito, até 60 produtos por rodada) ou Claude Haiku (pago, o Claude mais barato, até 300 por rodada), com a chave do Assistente ML."
+        },
+        {
+          "type": "correcao",
+          "text": "Loja no Shopify: o Gemini passa a ser chamado com intervalo (o plano gratuito limita as chamadas por minuto), para na rodada quando a cota acaba e a tela mostra quantos cadastros a IA fez e o erro dela, se houver."
+        }
+      ]
+    },
+    {
       "version": "2.0.38",
       "date": "2026-12-15",
       "title": "Integração com o Shopify (loja virtual)",
