@@ -165,6 +165,7 @@ export const NAVIGATION: NavGroup[] = [
       { title: 'Integração Tray', to: '/loja/tray', icon: StoreIcon, module: 'loja_tray' },
       { title: 'Integração Nuvemshop', to: '/loja/nuvemshop', icon: StoreIcon, module: 'loja_nuvemshop' },
       { title: 'Integração Loja Integrada', to: '/loja/loja_integrada', icon: StoreIcon, module: 'loja_loja_integrada' },
+      { title: 'Integração Shopify', to: '/loja/shopify', icon: StoreIcon, module: 'loja_shopify' },
       { title: 'SEO dos produtos', to: '/seo-ecommerce', icon: SearchCheckIcon, module: 'seo_ecommerce' },
       { title: 'Concorrentes', to: '/concorrentes-ecommerce', icon: ScaleIcon, module: 'concorrentes_ecommerce' },
     ],

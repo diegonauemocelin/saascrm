@@ -575,6 +575,7 @@ o que falta. O histórico de código está nos commits da `main`; aqui ficam as 
    (API Olinda, `ptaxUrl`/`lastPtax` em `shopify.ts`, `refreshRate` antes de cada rodada, cache de 1 h; GET
    `/integracoes/shopify/ptax` para o botão PTAX). No SaaS o padrão é câmbio informado à mão (`rateSource: 'MANUAL'`).
 123. **2.0.37** (14/12/2026, da v3.1.39 da Usaparts): na loja Shopify, cada produto entra também na coleção da linha (todas as marcas), além da marca e da linha da marca (`collectionTitles` em `apps/api/src/shopify/shopify.ts`).
+124. **2.0.38** (15/12/2026, só no SaaS): integração padrão com o **Shopify** como loja virtual (`apps/api/src/lojas/provedores/shopify.ts`, chave `shopify`, módulo `loja_shopify`), no modelo de Tray/Nuvemshop: OAuth com o app da SG (Client ID e Client secret em Plataforma › loja Shopify), hmac conferido na volta, token que expira (1 h) renovado com o refresh token (90 dias), Admin GraphQL 2026-10 com paginação por cursor; clientes, pedidos (o Shopify libera 60 dias com `read_orders`), checkouts abandonados e produtos. A volta do OAuth das lojas passou a ler a consulta crua (o Shopify assina todos os parâmetros). Falta: criar o app da SG no Dev Dashboard do Shopify (redirect `https://crm.sgmulticonecta.com.br/api/lojas/shopify/oauth/retorno`, escopos read_customers, read_orders, read_products) e pedir o acesso a dados protegidos de clientes. Site com o logo do Shopify.
 
 ## Como está no ar
 

@@ -2,6 +2,21 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.38",
+      "date": "2026-12-15",
+      "title": "Integração com o Shopify (loja virtual)",
+      "changes": [
+        {
+          "type": "novo",
+          "text": "E-commerce › Integração Shopify: a empresa informa o endereço .myshopify.com, clica em Conectar e autoriza o aplicativo da SG Multiconecta; o CRM passa a ler os clientes (viram leads com origem Ecommerce), os pedidos (o pago marca a venda no lead), os checkouts abandonados (vão para Carrinhos abandonados com o link para o cliente voltar à compra) e os produtos (Catálogo). Só leitura: nada é alterado na loja. Liberada por empresa pela plataforma, como as outras lojas virtuais."
+        },
+        {
+          "type": "melhoria",
+          "text": "Site: o Shopify aparece na lista de integrações."
+        }
+      ]
+    },
+    {
       "version": "2.0.37",
       "date": "2026-12-14",
       "title": "Coleções por linha na loja Shopify",

@@ -1,12 +1,12 @@
 /**
- * Integrações com plataformas de loja virtual (Tray, Nuvemshop e Loja Integrada), no padrão da Magazord: clientes
+ * Integrações com plataformas de loja virtual (Tray, Nuvemshop, Loja Integrada e Shopify), no padrão da Magazord: clientes
  * viram leads (origem "Ecommerce"), pedidos marcam a venda, carrinhos vão para Carrinhos abandonados e produtos para o
  * Catálogo. Só leitura na loja. Cada plataforma é liberada pela plataforma SG para a empresa que a usa. Ids externos
  * levam o prefixo da plataforma ("tray:123") para nunca misturar com outra loja. Regras puras (test/lojas.spec.ts).
  */
 import type { CartItem, CustomerData, OrderLine } from '../integracoes/magazord'
 
-export const LOJA_KEYS = ['tray', 'nuvemshop', 'loja_integrada'] as const
+export const LOJA_KEYS = ['tray', 'nuvemshop', 'loja_integrada', 'shopify'] as const
 export type LojaKey = (typeof LOJA_KEYS)[number]
 
 export const lojaModule = (k: LojaKey) => `loja_${k}`

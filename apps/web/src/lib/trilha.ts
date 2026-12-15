@@ -1971,6 +1971,27 @@ export const TRAIL: TrailModule[] = [
     ],
   },
   {
+    key: 'loja-shopify',
+    title: 'Integração Shopify (loja virtual)',
+    module: 'loja_shopify',
+    routes: ['/loja/shopify'],
+    purpose: 'Trazer do Shopify os clientes, os pedidos, os checkouts abandonados e os produtos para o CRM.',
+    howItWorks: 'O CRM consulta o Shopify a cada 15 minutos (produtos a cada 6 horas), só lendo. Clientes viram leads com origem Ecommerce, pedidos pagos marcam a venda no lead, checkouts abandonados vão para Carrinhos abandonados (com o link para o cliente voltar à compra) e produtos para o Catálogo. O Shopify libera os pedidos dos últimos 60 dias.',
+    lessons: [
+      {
+        id: 'loja.shopify.config',
+        title: 'Conectar a loja',
+        steps: [
+          'Abra E-commerce → Integração Shopify.',
+          'Informe o endereço .myshopify.com da loja e salve.',
+          'Clique em Conectar e autorize o aplicativo da SG Multiconecta na sua loja Shopify.',
+          'Escolha o que importar, ligue a integração e salve. Use Sincronizar agora para a primeira cópia.',
+          'Confira os leads, os Carrinhos abandonados e o Catálogo. Para ver as visitas da loja no CRM, cole o código do site (Configurações › Rastreamento do site) no tema do Shopify.',
+        ],
+      },
+    ],
+  },
+  {
     key: 'loja-loja-integrada',
     title: 'Integração Loja Integrada (loja virtual)',
     module: 'loja_loja_integrada',

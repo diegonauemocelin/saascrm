@@ -49,6 +49,7 @@ export const ECOM_INTEGRATIONS = [
   { key: 'tray', module: 'loja_tray', label: 'Tray' },
   { key: 'nuvemshop', module: 'loja_nuvemshop', label: 'Nuvemshop' },
   { key: 'loja_integrada', module: 'loja_loja_integrada', label: 'Loja Integrada' },
+  { key: 'shopify', module: 'loja_shopify', label: 'Shopify' },
 ] as const
 export const ECOM_INTEGRATION_KEYS = ECOM_INTEGRATIONS.map((e) => e.key) as readonly string[]
 const ECOM_MODULES = new Set<string>(ECOM_INTEGRATIONS.map((e) => e.module))

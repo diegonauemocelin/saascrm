@@ -1,9 +1,9 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Put, Query, Res } from '@nestjs/common'
+import { Body, Controller, Get, HttpCode, Param, Post, Put, Req, Res } from '@nestjs/common'
 import { ApiProperty, ApiPropertyOptional, ApiTags } from '@nestjs/swagger'
 import { Throttle } from '@nestjs/throttler'
 import { Type } from 'class-transformer'
 import { IsArray, IsBoolean, IsInt, IsObject, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator'
-import type { Response } from 'express'
+import type { Request, Response } from 'express'
 import { CurrentUser, Public, ReqContext, type RequestCtx } from '../common/decorators'
 import type { AuthUser } from '../common/types'
 import { LojasService } from './lojas.service'
@@ -25,15 +25,7 @@ class LojaAppDto {
   @ApiProperty() @IsObject() values!: Record<string, string>
 }
 
-class LojaOauthQueryDto {
-  @IsOptional() @IsString() @MaxLength(2000) code?: string
-  @IsOptional() @IsString() @MaxLength(4000) state?: string
-  @IsOptional() @IsString() @MaxLength(100) store?: string
-  @IsOptional() @IsString() @MaxLength(300) api_address?: string
-  @IsOptional() @IsString() @MaxLength(300) error?: string
-}
-
-/** Integrações com loja virtual (Tray, Nuvemshop, Loja Integrada): configuração, conexão e sincronização. */
+/** Integrações com loja virtual (Tray, Nuvemshop, Loja Integrada e Shopify): configuração, conexão e sincronização. */
 @ApiTags('Integrações com loja virtual')
 @Controller('lojas')
 export class LojasController {
@@ -79,9 +71,12 @@ export class LojasController {
   @Public()
   @Get([':loja/oauth/retorno', ':loja/oauth/retorno/:state'])
   @Throttle({ default: { limit: 20, ttl: 60_000 } })
-  async oauthReturn(@Param('loja') loja: string, @Param('state') pathState: string | undefined, @Query() q: LojaOauthQueryDto, @Res() res: Response) {
+  async oauthReturn(@Param('loja') loja: string, @Param('state') pathState: string | undefined, @Req() req: Request, @Res() res: Response) {
+    // Consulta crua: cada plataforma manda parâmetros próprios (o Shopify assina todos com hmac e eles precisam chegar
+    // inteiros para a conferência). Só textos curtos, nome simples.
     const params: Record<string, string> = {}
-    for (const [k, v] of Object.entries(q)) if (typeof v === 'string') params[k] = v
+    for (const [k, v] of Object.entries(req.query ?? {})) if (typeof v === 'string' && /^[a-z_]{1,40}$/i.test(k) && v.length <= 4000) params[k] = v
+    const q = params
     if (pathState) params.state = pathState
     try {
       const r = await this.lojas.oauthReturn(loja, params)
