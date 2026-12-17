@@ -319,7 +319,8 @@ export function productSetVars(c: ProductContent, ids: Ids, o: { status: 'DRAFT'
   if (c.productType) input.productType = c.productType
   input.seo = { title: c.seoTitle, description: c.seoDescription }
   if (c.categoryId) input.category = c.categoryId
-  if (c.collections) input.collections = c.collections
+  // Coleções só no produto novo: depois quem organiza é a loja (mandar de novo substituiria as coleções ajustadas no Shopify).
+  if (isNew && c.collections) input.collections = c.collections
   input.tags = c.tags
   if (c.images.length) input.files = c.images.map((u) => ({ originalSource: u, contentType: 'IMAGE', alt: c.title.slice(0, 120) }))
   if (isNew) Object.assign(input, { handle: c.handle, status: o.status })

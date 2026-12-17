@@ -20,6 +20,7 @@ export const SISTEMAS: SistemaDef[] = [
   { id: 'mi', nome: 'MultiRadar', descricao: 'Marketing Inteligente: anúncios, Instagram, SEO, funil, análise de mercado e recomendações da IA.', grupos: ['Marketing Inteligente'] },
   { id: 'ecommerce', nome: 'MultiLoja', descricao: 'E-commerce: catálogo, carrinhos abandonados, SEO dos produtos e fidelidade.', grupos: ['E-commerce'] },
   { id: 'marketplaces', nome: 'MultiMarket', descricao: 'Marketplaces: Mercado Livre, Shopee, Amazon e TikTok Shop, anúncios, preços e perguntas.', grupos: ['Marketplaces'] },
+  { id: 'compras', nome: 'MultiCompras', descricao: 'Compras: fornecedores, tabelas de peças, busca da peça e cotação pelo WhatsApp.', grupos: ['Compras'] },
   { id: 'fretes', nome: 'MultiFrete', descricao: 'Gestão de fretes: cotação, tabelas das transportadoras, CT-e, faturas e conciliação.', grupos: ['Fretes'] },
   { id: 'admin', nome: 'Administração', descricao: 'Configurações, usuários, perfis e auditoria.', grupos: ['Administração', 'Plataforma'] },
 ]
