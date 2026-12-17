@@ -2,6 +2,41 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.42",
+      "date": "2026-12-17",
+      "title": "Compras, redespacho pelo centro logístico e vídeos em alta nas postagens",
+      "changes": [
+        {
+          "type": "novo",
+          "text": "Compras (novo sistema MultiCompras, para quem tem a permissão Compras): cadastro de fornecedores com o WhatsApp do vendedor, importação da tabela de cada fornecedor (Excel ou CSV, escolhendo as colunas de código, referências, descrição, marca, preço e foto), busca da peça em todos os fornecedores pelo título, código ou referência, com a foto e se já está no catálogo da loja, e cotação pelo WhatsApp Web com a mensagem pronta. As cotações enviadas ficam no histórico."
+        },
+        {
+          "type": "novo",
+          "text": "Cotação de frete com redespacho pelo centro logístico: marque “Redespacho” na cotação. O 1º trecho (filial até o centro logístico) é cobrado pela transportadora escolhida em Campanhas de frete, com % do valor da nota e frete mínimo; o 2º trecho vem das transportadoras marcadas “Faz redespacho”, pela tabela de redespacho delas (nova opção no cadastro da tabela). O total e o prazo somam os dois trechos."
+        },
+        {
+          "type": "melhoria",
+          "text": "Postagens: vídeos em alta definição. Reels até 300 MB e vídeo nos Stories até 100 MB (limites da Meta); o vídeo vai direto para o disco do servidor e é entregue em partes."
+        },
+        {
+          "type": "melhoria",
+          "text": "Postagens: a prévia mostra a imagem inteira no formato em que será publicada (feed quadrado, retrato ou paisagem; Stories e Reels em 9:16), sem cortar, e o carrossel mostra todas as imagens."
+        },
+        {
+          "type": "melhoria",
+          "text": "Fretes › CT-e: o filtro de filial traz os CT-es em que a filial é a tomadora do serviço (paga o frete); quem tem acesso só a algumas filiais vê também os CT-es que elas pagam."
+        },
+        {
+          "type": "melhoria",
+          "text": "Cotação de frete: o texto para a transportadora (WhatsApp) leva o número da cotação."
+        },
+        {
+          "type": "correcao",
+          "text": "Cotação de frete: na filial que cota a Alfa pela tabela (sem chave da API), a cotação online da Alfa não mostra mais o aviso de erro."
+        }
+      ]
+    },
+    {
       "version": "2.0.41",
       "date": "2026-12-15",
       "title": "Conferência do CT-e da Azul pela API e Shopify mais estável",

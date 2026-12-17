@@ -75,7 +75,7 @@ server {
     ssl_certificate $LIVE/$h/fullchain.pem;
     ssl_certificate_key $LIVE/$h/privkey.pem;
     add_header Strict-Transport-Security "max-age=31536000" always;
-    client_max_body_size 70m;
+    client_max_body_size 310m;
     access_log /var/log/nginx/saascrm.access.log;
     error_log /var/log/nginx/saascrm.error.log;
     location / {
