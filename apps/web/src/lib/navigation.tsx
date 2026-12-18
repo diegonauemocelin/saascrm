@@ -1,4 +1,5 @@
 import {
+  BoxesIcon,
   ShieldAlertIcon,
   TractorIcon,
   ActivityIcon,
@@ -156,6 +157,10 @@ export const NAVIGATION: NavGroup[] = [
     items: [{ title: 'Cotar peças', to: '/compras', icon: ShoppingBagIcon, module: 'compras' }],
   },
   {
+    title: 'Kits e Combos',
+    items: [{ title: 'Kits e Combos', to: '/kits', icon: BoxesIcon, module: 'kits' }],
+  },
+  {
     title: 'CRM',
     items: [
       { title: 'Base de leads', to: '/leads', icon: UsersRoundIcon, module: 'leads' },
@@ -172,6 +177,7 @@ export const NAVIGATION: NavGroup[] = [
       { title: 'Integração Shopify', to: '/loja/shopify', icon: StoreIcon, module: 'loja_shopify' },
       { title: 'SEO dos produtos', to: '/seo-ecommerce', icon: SearchCheckIcon, module: 'seo_ecommerce' },
       { title: 'Concorrentes', to: '/concorrentes-ecommerce', icon: ScaleIcon, module: 'concorrentes_ecommerce' },
+      { title: 'Tributos na loja', to: '/tributos-loja', icon: ReceiptIcon, module: 'catalogo' },
     ],
   },
   {
