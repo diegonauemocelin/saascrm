@@ -48,6 +48,7 @@ interface WaNumber {
   importHistoryDays?: number
   historyStatus?: 'AGUARDANDO' | 'IMPORTANDO' | 'CONCLUIDO' | null
   historyCount?: number
+  historyStats?: { pedacos: number; recebidas: number; grupos: number; foraDaJanela: number; ignoradas: number; jaNoCrm: number; gravadas: number } | null
   historyStartedAt?: string | null
   historyFinishedAt?: string | null
   connectedAt: string | null
@@ -76,23 +77,40 @@ const NONE = '__none__'
 const IMPORT_DAYS = [2, 7, 15, 30] as const
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString('pt-BR')} ${n === 1 ? one : many}`
 
+/** O que o WhatsApp mandou na importação (para entender um total baixo ou zero). */
+function HistoryStatsLine({ n }: { n: WaNumber }) {
+  const st = n.historyStats
+  if (!st) return n.historyStatus === 'CONCLUIDO' && !(n.historyCount ?? 0) ? <p className="text-xs text-muted-foreground">O WhatsApp não mandou mensagens do celular nesta conexão.</p> : null
+  return (
+    <p className="text-xs text-muted-foreground">
+      Recebidas do celular: {plural(st.recebidas, 'mensagem', 'mensagens')} em {plural(st.pedacos, 'pedaço', 'pedaços')} · de grupo {st.grupos} · fora do período {st.foraDaJanela} · já no CRM {st.jaNoCrm} · não lidas pelo CRM {st.ignoradas}
+    </p>
+  )
+}
+
 /** Andamento da importação do histórico do aparelho, no cartão do número. */
 function HistoryProgress({ n }: { n: WaNumber }) {
   if (n.historyStatus === 'IMPORTANDO')
     return (
-      <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
-        <Loader2Icon className="size-3.5 animate-spin" /> Importando histórico: {plural(n.historyCount ?? 0, 'mensagem', 'mensagens')}
-      </p>
+      <>
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+          <Loader2Icon className="size-3.5 animate-spin" /> Importando histórico: {plural(n.historyCount ?? 0, 'mensagem', 'mensagens')}
+        </p>
+        <HistoryStatsLine n={n} />
+      </>
     )
   if (n.historyStatus === 'AGUARDANDO' && n.status !== 'DESCONECTADO')
     return <p className="text-xs text-muted-foreground">Importar mensagens do aparelho: o histórico chega depois que o celular ler o QR Code.</p>
   if (n.historyStatus === 'CONCLUIDO')
     return (
+      <>
       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <HistoryIcon className="size-3.5 shrink-0" />
         Histórico importado: {plural(n.historyCount ?? 0, 'mensagem', 'mensagens')}
         {n.historyFinishedAt ? ` · terminou ${formatDateTime(n.historyFinishedAt)}` : ''}
       </p>
+      <HistoryStatsLine n={n} />
+      </>
     )
   if (n.importHistory) return <p className="text-xs text-muted-foreground">Importar mensagens do aparelho ligado ({n.importHistoryDays ?? 15} dias): vale na próxima leitura do QR Code.</p>
   return null
