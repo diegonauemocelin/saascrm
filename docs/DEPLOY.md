@@ -219,6 +219,10 @@ sudo bash deploy/whatsapp.sh desativar
 - **Limites do servidor:** `WHATSAPP_MAX_NUMBERS` e `WHATSAPP_MAX_CONNECTED` (somando todas as empresas). Ajuste conforme a
   memória: cada número conectado usa por volta de 100-150 MB. `sudo bash deploy/whatsapp.sh limite 20`.
 - **Chaves:** `EVOLUTION_API_KEY` e `EVOLUTION_WEBHOOK_SECRET` ficam só no `.env`.
+- **Banco da Evolution:** ela entra com o usuário `evolution` (sem poderes de administrador, dono só do banco `evolution`,
+  sem acesso ao banco do CRM, onde estão os dados de todas as empresas). Criado pelo `deploy.sh`/`whatsapp.sh ativar`
+  (`EVOLUTION_DB_PASSWORD` e `EVOLUTION_DB_AUTH` no `.env`). A troca acontece sozinha na atualização; até ela terminar,
+  a Evolution segue com o usuário do CRM.
 
 ## Remover completamente
 

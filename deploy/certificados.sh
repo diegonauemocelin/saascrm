@@ -74,6 +74,7 @@ server {
     server_tokens off;
     ssl_certificate $LIVE/$h/fullchain.pem;
     ssl_certificate_key $LIVE/$h/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
     add_header Strict-Transport-Security "max-age=31536000" always;
     client_max_body_size 310m;
     access_log /var/log/nginx/saascrm.access.log;
