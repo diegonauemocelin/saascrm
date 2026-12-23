@@ -10,7 +10,7 @@ export const BASE_MODULES = ['dashboard', 'leads', 'cadastros', 'usuarios', 'per
 
 export const SYSTEMS = [
   { key: 'atendimento', label: 'MultiVendas · Atendimento (Pré-Vendas, Pós-Vendas, garantia e devoluções, busca de leads e controle de brindes)', modules: ['pre_vendas', 'pos_vendas', 'garantia', 'brindes', 'prospeccao'] },
-  { key: 'whatsapp', label: 'MultiChat · WhatsApp (chat, números e monitoramento)', modules: ['chat', 'monitoramento', 'whatsapp'] },
+  { key: 'whatsapp', label: 'MultiChat · WhatsApp (chat, números, monitoramento e envio programado para grupos)', modules: ['chat', 'monitoramento', 'whatsapp', 'whatsapp_grupos'] },
   { key: 'captura', label: 'MultiLeads · Captura de leads (formulários, pop-ups e botões)', modules: ['captura'] },
   { key: 'email_marketing', label: 'MultiCampanhas · E-mail marketing, landing pages, automações, Web Push, App da loja e reativação de clientes', modules: ['email_marketing', 'automacoes', 'web_push', 'app_loja', 'reativacao'] },
   { key: 'postagens', label: 'MultiSocial · Postagens no Instagram e no Facebook', modules: ['postagens'] },

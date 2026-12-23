@@ -1,4 +1,5 @@
 import { open, readFile, rm } from 'node:fs/promises'
+import { cleanGroups } from '../whatsapp/grupos-envio'
 import { createHash, randomBytes } from 'node:crypto'
 import { BadRequestException, ForbiddenException, Injectable, Logger, NotFoundException, type OnApplicationBootstrap, type OnModuleDestroy } from '@nestjs/common'
 import { AuditService } from '../audit/audit.service'
@@ -921,6 +922,8 @@ export class PostagensService implements OnApplicationBootstrap, OnModuleDestroy
       approvedByName: p.approvedByName,
       approvedAt: p.approvedAt,
       publishedAt: p.publishedAt,
+      whatsapp: p.whatsapp,
+      whatsappSendId: p.whatsappSendId,
       createdAt: p.createdAt,
       updatedAt: p.updatedAt,
     }
@@ -960,12 +963,28 @@ export class PostagensService implements OnApplicationBootstrap, OnModuleDestroy
   private async clean(tenantId: string, d: PostInput): Promise<CleanPost> {
     const c = cleanPost(d, await this.accounts(tenantId))
     if ('error' in c) throw new BadRequestException(c.error)
-    return c
+    return { ...c, whatsappGroups: cleanGroups(d.whatsapp?.groups).length }
+  }
+
+  /**
+   * "Também no WhatsApp": número de atendimento da empresa e os grupos escolhidos. Só quem pode programar envio para
+   * grupos (Marketing › Grupos do WhatsApp) marca ou muda; sem mudança, fica o que estava.
+   */
+  private async whatsappOf(user: AuthUser, d: PostInput, current: Prisma.JsonValue | null = null): Promise<{ whatsapp?: Prisma.InputJsonValue | typeof Prisma.DbNull }> {
+    if (d.whatsapp === undefined) return {}
+    const groups = cleanGroups(d.whatsapp?.groups)
+    if (!d.whatsapp || !groups.length) return current ? { whatsapp: Prisma.DbNull } : {}
+    const next = { numberId: d.whatsapp.numberId ?? '', groups }
+    if (current && JSON.stringify(current) === JSON.stringify(next)) return {}
+    if (!can(user.permissions, user.role.isSystem, 'whatsapp_grupos', 'create')) throw new ForbiddenException('Você não tem permissão para enviar pelo WhatsApp para grupos.')
+    const n = await this.prisma.whatsappNumber.findFirst({ where: { id: next.numberId, tenantId: user.tenantId, deletedAt: null, purpose: 'ATENDIMENTO' }, select: { id: true } })
+    if (!n) throw new BadRequestException('Escolha o número de WhatsApp do envio.')
+    return { whatsapp: next as unknown as Prisma.InputJsonValue }
   }
 
   /** O que está gravado na postagem, como entrada para as regras. */
   private stored(p: Prisma.SocialPostGetPayload<object>): PostInput {
-    return { title: p.title, caption: p.caption, accountIds: p.accountIds, format: p.format, mediaIds: p.mediaIds, scheduledAt: p.scheduledAt?.toISOString() ?? null }
+    return { title: p.title, caption: p.caption, accountIds: p.accountIds, format: p.format, mediaIds: p.mediaIds, scheduledAt: p.scheduledAt?.toISOString() ?? null, whatsapp: (p.whatsapp as PostInput['whatsapp']) ?? null }
   }
 
   async create(user: AuthUser, d: PostInput, ctx: RequestCtx) {
@@ -973,8 +992,10 @@ export class PostagensService implements OnApplicationBootstrap, OnModuleDestroy
     const c = await this.clean(user.tenantId, d)
     const media = await this.mediaInfo(user.tenantId, c.mediaIds)
     const assignee = await this.assigneeOf(user.tenantId, d.assigneeId)
+    const { whatsappGroups: _g, ...fields } = c
+    const wa = await this.whatsappOf(user, d)
     const p = await this.prisma.socialPost.create({
-      data: { tenantId: user.tenantId, ...c, ...briefingOf(d), ...assignee, history: pushHistory([], { at: new Date().toISOString(), by: user.name, what: 'criou a postagem' }) as unknown as Prisma.InputJsonValue, mediaIds: media.map((m) => m.id), publicToken: randomBytes(24).toString('base64url'), createdById: user.id, createdByName: user.name.slice(0, 120) },
+      data: { tenantId: user.tenantId, ...fields, ...wa, ...briefingOf(d), ...assignee, history: pushHistory([], { at: new Date().toISOString(), by: user.name, what: 'criou a postagem' }) as unknown as Prisma.InputJsonValue, mediaIds: media.map((m) => m.id), publicToken: randomBytes(24).toString('base64url'), createdById: user.id, createdByName: user.name.slice(0, 120) },
     })
     await this.audit.byUser(user, ctx, 'postagens.criada', 'social_post', p.id, { titulo: p.title })
     if (p.assigneeId && p.assigneeId !== user.id) this.notify('ATRIBUIDA', [p], user.name)
@@ -1003,9 +1024,11 @@ export class PostagensService implements OnApplicationBootstrap, OnModuleDestroy
     const next = { ...p, ...c, ...briefingOf(d), ...assignee, mediaIds: media.map((m) => m.id), scheduledAt: c.scheduledAt ? new Date(c.scheduledAt) : null }
     const what = changeSummary(p, next)
     const history = what.length ? (pushHistory(p.history, { at: new Date().toISOString(), by: user.name, what: `alterou ${what.join(', ')}` }) as unknown as Prisma.InputJsonValue) : undefined
+    const { whatsappGroups: _g, ...fields } = c
+    const wa = await this.whatsappOf(user, d, p.whatsapp)
     const r = await this.prisma.socialPost.update({
       where: { id },
-      data: { ...c, ...briefingOf(d), ...assignee, ...(history ? { history } : {}), ...(dropPre ? { preApproved: false, approvedById: null, approvedByName: null, approvedAt: null } : {}), mediaIds: media.map((m) => m.id), updatedByName: user.name.slice(0, 120), ...(back ? { status: 'EM_APROVACAO', approvedById: null, approvedByName: null, approvedAt: null, submittedAt: new Date() } : {}), ...(back && p.status === 'ERRO' ? { error: null } : {}) },
+      data: { ...fields, ...wa, ...briefingOf(d), ...assignee, ...(history ? { history } : {}), ...(dropPre ? { preApproved: false, approvedById: null, approvedByName: null, approvedAt: null } : {}), mediaIds: media.map((m) => m.id), updatedByName: user.name.slice(0, 120), ...(back ? { status: 'EM_APROVACAO', approvedById: null, approvedByName: null, approvedAt: null, submittedAt: new Date() } : {}), ...(back && p.status === 'ERRO' ? { error: null } : {}) },
     })
     await this.audit.byUser(user, ctx, 'postagens.alterada', 'social_post', id, { titulo: r.title, voltouParaAprovacao: back })
     // Avisa o responsável: postagem passada para ele, ou alterada por outra pessoa.
@@ -1104,6 +1127,7 @@ export class PostagensService implements OnApplicationBootstrap, OnModuleDestroy
         networks: p.networks,
         format: p.format,
         mediaIds: p.mediaIds,
+        ...(p.whatsapp ? { whatsapp: p.whatsapp as Prisma.InputJsonValue } : {}),
         briefing: p.briefing,
         assigneeId: p.assigneeId,
         assigneeName: p.assigneeName,
