@@ -53,7 +53,45 @@ const FORM = (title: string, text: string) => ({
 })
 const FINAL_CTA = (title: string) => ({ type: 'cta', background: 'destaque', title, text: 'Fale com a nossa equipe e receba o orçamento.', ctaText: 'Pedir orçamento', action: 'formulario', url: '' })
 
+/** Estilo moderno (23/12/2026): topo em caixa, linhas com fotos grandes, faixa-cartaz e lojas com mapa. Cores da marca. */
+const MODERNO: LandingTemplate = {
+  key: 'moderno',
+  name: 'Moderno · Linhas de produto (orçamento)',
+  description: 'Estilo moderno: topo com destaque, linhas com fotos grandes, faixa-cartaz, lojas com mapa e formulário.',
+  goal: 'orcamento',
+  theme: { style: 'moderno', radius: 'arredondado', button: 'pilula', header: 'logo-botao', headerCta: 'Pedir orçamento' },
+  seo: { title: '[Empresa] | [o que vende]', description: '[Uma frase sobre o que a empresa vende e para quem, com a cidade ou região.]' },
+  blocks: [
+    { type: 'hero', variant: 'imagem-direita', background: 'padrao', eyebrow: '[Selo: ex.: desde 2005]', title: '[Chamada principal com *destaque*]', subtitle: '[O que a empresa oferece, para quem e por que escolher vocês, em duas linhas.]', image: '', ctaText: 'Pedir orçamento', action: 'formulario', url: '', note: '[Horário de atendimento]', chipValue: '[Nº]', chipLabel: '[ex.: clientes atendidos]' },
+    { type: 'marcas', background: 'padrao', title: '', items: BRANDS },
+    {
+      type: 'linhas',
+      background: 'padrao',
+      title: '[Título das linhas de produto]',
+      subtitle: '[Uma frase sobre as linhas. Escolha a linha e peça o orçamento.]',
+      statValue: '[Nº]',
+      statLabel: '[ex.: produtos no catálogo]',
+      highlight: '[Diferencial em uma frase]',
+      items: [1, 2, 3, 4, 5, 6].map((n) => ({ image: '', tag: n === 1 ? 'Mais pedido' : '', title: `[Linha ${n}]`, text: '[Descrição curta]' })),
+    },
+    { type: 'cartaz', background: 'padrao', title: '[Frase forte sobre a empresa]', text: '[Complemento em uma linha]', image: '', closing: '[Assinatura da marca]' },
+    {
+      type: 'lojas',
+      background: 'padrao',
+      title: '[Onde estamos]',
+      subtitle: '[Lojas, retirada e entrega]',
+      items: [{ kind: 'Matriz', name: '[Cidade/UF]', address: '[Endereço com CEP]', lat: '', lng: '' }, { kind: 'Filial', name: '[Cidade/UF]', address: '[Endereço com CEP]', lat: '', lng: '' }],
+      reachTitle: '',
+      reachText: '',
+      reachImage: '',
+    },
+    FORM('Peça seu orçamento.', '[O que a pessoa deve informar para o orçamento sair mais rápido.]'),
+    FAQ,
+  ],
+}
+
 export const TEMPLATES: LandingTemplate[] = [
+  MODERNO,
   {
     key: 'orcamento',
     name: 'Pedido de orçamento',

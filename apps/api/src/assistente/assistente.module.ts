@@ -14,6 +14,7 @@ import { AssistIntegrationService } from './integracao.service'
 import { AssistPipelineService } from './pipeline.service'
 import { AssistSalesService } from './vendas.service'
 import { AssistAlertService } from './avisos.service'
+import { AssistPostSaleService } from './posvenda.service'
 
 /**
  * Assistente das perguntas do Mercado Livre (veio do painel.suaempresa.com.br): perguntas, respostas com IA ou regras,
@@ -23,6 +24,6 @@ import { AssistAlertService } from './avisos.service'
 @Module({
   imports: [MarketplacesModule, RastreamentoModule, FretesModule],
   controllers: [AssistenteController, MercadoLivreWebhookController, ConcorrentesController],
-  providers: [AssistService, AssistMlService, AssistKnowledgeService, AssistPipelineService, AssistSalesService, AssistImportService, AssistQueriesService, AssistIntegrationService, ConcorrentesService, AssistAlertService],
+  providers: [AssistService, AssistMlService, AssistKnowledgeService, AssistPipelineService, AssistSalesService, AssistImportService, AssistQueriesService, AssistIntegrationService, ConcorrentesService, AssistAlertService, AssistPostSaleService],
 })
 export class AssistenteModule {}

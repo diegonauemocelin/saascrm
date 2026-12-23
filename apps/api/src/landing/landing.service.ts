@@ -1,3 +1,4 @@
+import { env } from '../config/env'
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common'
 import { AuditService } from '../audit/audit.service'
 import { CapturaService } from '../captura/captura.service'
@@ -183,7 +184,9 @@ export class LandingService {
     const tpl = d.template ? TEMPLATES.find((t) => t.key === d.template) : null
     if (d.template && !tpl) throw new BadRequestException('Modelo não encontrado.')
     const name = (d.name ?? '').trim().slice(0, 120) || tpl?.name || 'Nova landing page'
-    const cleaned = cleanBlocks(d.blocks ?? tpl?.blocks ?? [{ type: 'hero', variant: 'imagem-direita', title: name, action: 'formulario', ctaText: 'Pedir orçamento' }, { type: 'formulario', variant: 'lado-a-lado', title: 'Fale com a gente' }])
+    // Fotos dos modelos ficam no próprio CRM ({APP}/modelos-lp/...).
+    const tplBlocks = tpl ? (JSON.parse(JSON.stringify(tpl.blocks).replaceAll('{APP}', env.appUrl.replace(/\/$/, ''))) as Record<string, unknown>[]) : null
+    const cleaned = cleanBlocks(d.blocks ?? tplBlocks ?? [{ type: 'hero', variant: 'imagem-direita', title: name, action: 'formulario', ctaText: 'Pedir orçamento' }, { type: 'formulario', variant: 'lado-a-lado', title: 'Fale com a gente' }])
     if ('error' in cleaned) throw new BadRequestException(cleaned.error)
     const theme = d.theme ? cleanTheme(d.theme, await this.brandTheme(T, tpl?.theme)) : await this.brandTheme(T, tpl?.theme)
     const page = await this.prisma.landingPage.create({
