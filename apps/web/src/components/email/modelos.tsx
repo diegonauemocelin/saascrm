@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { api } from '@/lib/api'
 import { contrastText, useBranding } from '@/lib/branding'
 import type { WhatsappNumber } from '@/lib/email'
-import { ACCENT, EMAIL_TEMPLATES, type EmailTemplate, ON_ACCENT } from '@/lib/email-modelos'
+import { ACCENT, type EmailTemplate, ON_ACCENT, templatesFor } from '@/lib/email-modelos'
 import { cn } from '@/lib/utils'
 
 type Picked = { name: string; subject: string; preheader: string; blocks: unknown[] } | null
@@ -52,8 +52,11 @@ function Sketch({ t }: { t: EmailTemplate }) {
 export function TemplateGallery({ open, automation, pending, onClose, onPick }: { open: boolean; automation?: boolean; pending: boolean; onClose: () => void; onPick: (t: Picked) => void }) {
   const brand = useBranding()
   const numbers = useQuery({ queryKey: ['email-whatsapp'], queryFn: () => api.get<WhatsappNumber[]>('/email/whatsapp'), enabled: open })
+  // Ramo da empresa (Primeiros passos): os modelos do segmento aparecem primeiro.
+  const ramo = useQuery({ queryKey: ['ramo-empresa'], queryFn: () => api.get<{ ramo: string | null }>('/primeiros-passos/ramo'), enabled: open, staleTime: 300_000 })
+  const all = templatesFor(ramo.data?.ramo ?? null)
   // Carrinho abandonado só funciona nas automações (os produtos do carrinho entram no envio para cada lead).
-  const list = automation ? [...EMAIL_TEMPLATES].sort((a, b) => Number(b.id === 'carrinho') - Number(a.id === 'carrinho')) : EMAIL_TEMPLATES.filter((t) => t.id !== 'carrinho')
+  const list = automation ? [...all].sort((a, b) => Number(b.id === 'carrinho') - Number(a.id === 'carrinho')) : all.filter((t) => t.id !== 'carrinho')
   const pick = (t: EmailTemplate) => {
     const phone = numbers.data?.[0]?.phone ?? ''
     // Os modelos são desenhados com um tom de destaque; aqui ele vira a cor da marca da empresa (e o texto sobre ela, o de contraste).
@@ -83,7 +86,10 @@ export function TemplateGallery({ open, automation, pending, onClose, onPick }: 
             <button key={t.id} type="button" disabled={pending} onClick={() => pick(t)} className="flex flex-col gap-2 rounded-lg border p-2 text-left transition hover:border-primary disabled:opacity-60">
               <Sketch t={t} />
               <div>
-                <p className="text-sm font-semibold">{t.name}</p>
+                <p className="text-sm font-semibold">
+                  {t.name}
+                  {t.ramos && ramo.data?.ramo && t.ramos.includes(ramo.data.ramo) && <span className="ml-1.5 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">Do seu ramo</span>}
+                </p>
                 <p className="text-xs text-muted-foreground">{t.purpose}</p>
               </div>
             </button>

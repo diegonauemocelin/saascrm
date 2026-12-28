@@ -62,39 +62,5 @@ export function overdueByCompany(now: Date, payments: { tenantId: string; valueC
 
 export const ONBOARDING_KEY = 'primeiros_passos'
 
-export interface OnboardingCounts {
-  whatsappConnected: number
-  whatsappNumbers: number
-  users: number
-  contacts: number
-}
-
-/** Passos do cliente novo e se cada um já foi feito (conferido pelos dados da empresa). */
-export function onboardingSteps(c: OnboardingCounts) {
-  return [
-    {
-      key: 'whatsapp',
-      title: 'Conectar o WhatsApp',
-      text: c.whatsappNumbers && !c.whatsappConnected ? 'O número está cadastrado, falta ler o QR Code no celular.' : 'Cadastre o número de atendimento e leia o QR Code no celular.',
-      done: c.whatsappConnected > 0,
-      to: '/configuracoes?secao=whatsapp-numeros',
-      module: 'whatsapp',
-    },
-    {
-      key: 'usuarios',
-      title: 'Cadastrar a equipe',
-      text: 'Convide os atendentes e vendedores e defina o perfil de cada um.',
-      done: c.users > 1,
-      to: '/usuarios',
-      module: 'usuarios',
-    },
-    {
-      key: 'contatos',
-      title: 'Importar os contatos',
-      text: 'Traga a agenda do WhatsApp ou uma planilha de clientes e leads.',
-      done: c.contacts > 0,
-      to: '/agenda',
-      module: 'chat',
-    },
-  ]
-}
+/** Passos do cadastro guiado: ficam com os modelos por ramo (modelos-ramo.ts). */
+export { onboardingSteps, type OnboardingState } from './modelos-ramo'

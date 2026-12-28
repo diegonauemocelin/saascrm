@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger, NotFoundException, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common'
+import { BadRequestException, Injectable, Logger, type OnApplicationBootstrap, type OnModuleDestroy, NotFoundException, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common'
 import { timingSafeEqual } from 'node:crypto'
 import { AuditService } from '../audit/audit.service'
 import { passwordProblems } from '../auth/password'
@@ -11,7 +11,7 @@ import { MailService } from '../settings/mail.service'
 import { SettingsService } from '../settings/settings.service'
 import { AsaasClient, type AsaasPayment, brDate, isPaid, paidUntilAfter, paymentStatus } from './asaas'
 import { PlataformaService } from './plataforma.service'
-import { avulsoTotal, chosenSystems, cleanSlug, isComplete, STATUS_LABEL, SYSTEMS, type TenantStatus, validDocument } from './sistemas'
+import { avulsoTotal, chosenSystems, cleanSlug, isComplete, needsTrialSubscription, STATUS_LABEL, SYSTEMS, type TenantStatus, validDocument } from './sistemas'
 
 export interface SignupInput {
   company: string
@@ -31,8 +31,9 @@ export interface SignupInput {
  * de pagamento (webhook) que liberam o acesso, e a tela da assinatura para a empresa.
  */
 @Injectable()
-export class CobrancaService {
+export class CobrancaService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(CobrancaService.name)
+  private timer: NodeJS.Timeout | null = null
 
   constructor(
     private readonly prisma: PrismaService,
@@ -42,6 +43,47 @@ export class CobrancaService {
     private readonly mail: MailService,
     private readonly settings: SettingsService,
   ) {}
+
+  onApplicationBootstrap() {
+    this.timer = setInterval(() => void this.retryTrialSubscriptions(), 3_600_000)
+    this.timer.unref()
+    setTimeout(() => void this.retryTrialSubscriptions(), 120_000).unref()
+  }
+
+  onModuleDestroy() {
+    if (this.timer) clearInterval(this.timer)
+  }
+
+  /**
+   * Venda sem atendimento: quem se cadastrou sozinho em teste grátis precisa da assinatura no Asaas para a cobrança sair
+   * sozinha no fim do teste. Se o Asaas falhou no cadastro, tenta de novo a cada hora (só empresas do cadastro público;
+   * as criadas pela plataforma seguem com a cobrança combinada por ela).
+   */
+  async retryTrialSubscriptions() {
+    if (!this.client()) return
+    try {
+      const rows = await this.prisma.tenant.findMany({
+        where: { status: 'TESTE', isPlatform: false, isDemo: false, asaasSubscriptionId: null, document: { not: null } },
+        select: { id: true, name: true, status: true, isPlatform: true, isDemo: true, asaasSubscriptionId: true, document: true },
+        take: 50,
+      })
+      if (!rows.length) return
+      const selfSignup = new Set(
+        (await this.prisma.auditLog.findMany({ where: { action: 'plataforma.cadastro', entity: 'tenant', entityId: { in: rows.map((r) => r.id) } }, select: { entityId: true } })).map((a) => a.entityId),
+      )
+      for (const t of rows) {
+        if (!needsTrialSubscription({ ...t, selfSignup: selfSignup.has(t.id) })) continue
+        try {
+          await this.ensureSubscription(t.id)
+          this.logger.log(`Assinatura no Asaas criada para ${t.name} (teste grátis do cadastro).`)
+        } catch (err) {
+          this.logger.warn(`Assinatura de ${t.name} ainda não criada no Asaas: ${(err as Error).message}`)
+        }
+      }
+    } catch (err) {
+      this.logger.warn(`Revisão das assinaturas em teste: ${(err as Error).message}`)
+    }
+  }
 
   private client() {
     if (!env.asaasApiKey) return null
@@ -174,7 +216,7 @@ export class CobrancaService {
       trialDays,
       payUrl,
       message: trialDays
-        ? `Pronto! Seu teste grátis de ${trialDays} dias começou. Entre em ${r.url} com o seu e-mail e a senha que você criou.`
+        ? `Pronto! Seu teste grátis de ${trialDays} dias começou. Entre em ${r.url} com o seu e-mail e a senha que você criou.${cents > 0 && !billingError ? ' A primeira mensalidade vence no fim do teste; o link de pagamento fica em Assinatura, dentro do sistema.' : ''}`
         : billingError
           ? `Empresa cadastrada. A cobrança da primeira mensalidade não foi gerada agora (${billingError}); a SG Multiconecta vai entrar em contato.`
           : 'Empresa cadastrada. Pague a primeira mensalidade para liberar o acesso: assim que o pagamento for confirmado, você já pode entrar.',
