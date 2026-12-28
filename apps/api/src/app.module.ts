@@ -51,6 +51,7 @@ import { WhatsappModule } from './whatsapp/whatsapp.module'
 import { ProspeccaoModule } from './prospeccao/prospeccao.module'
 import { MercadoModule } from './mercado/mercado.module'
 import { AppMovelModule } from './app-movel/app-movel.module'
+import { GestorModule } from './app-movel/gestor.module'
 import { env } from './config/env'
 import { FilesModule } from './files/files.module'
 import { LeadsModule } from './leads/leads.module'
@@ -91,6 +92,7 @@ import { UsersService } from './users/users.service'
     FilesModule,
     SettingsModule,
     AppMovelModule,
+    GestorModule,
     AuthModule,
     LeadsModule,
     AtendimentoModule,

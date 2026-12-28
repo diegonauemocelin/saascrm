@@ -47,6 +47,7 @@ export class AccountService {
       screens,
       theme: row.theme,
       chatPopups: row.chatPopups,
+      attendancePopups: row.attendancePopups,
       allowLayoutChoice: branding.allowLayoutChoice,
       lastLoginAt: row.lastLoginAt,
       role: user.role,
@@ -79,7 +80,7 @@ export class AccountService {
     }
   }
 
-  async updatePreferences(user: AuthUser, prefs: { layout?: LayoutMode; theme?: ThemeMode; screens?: 'ATUAL' | 'NOVO'; chatPopups?: boolean }) {
+  async updatePreferences(user: AuthUser, prefs: { layout?: LayoutMode; theme?: ThemeMode; screens?: 'ATUAL' | 'NOVO'; chatPopups?: boolean; attendancePopups?: boolean }) {
     if (prefs.layout || prefs.screens) {
       const branding = await this.settings.branding(user.tenantId)
       if (!branding.allowLayoutChoice) throw new ForbiddenException('O administrador definiu um layout fixo para todos.')

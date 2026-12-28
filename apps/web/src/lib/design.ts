@@ -143,6 +143,23 @@ const onlyPopup = (kind: EditorKind, blocks: Block[]) => (kind === 'popup' ? blo
 
 export const TEMPLATES: Template[] = [
   {
+    id: 'internacional',
+    name: 'Outros países (espanhol)',
+    description: 'Clientes de outros países: título em espanhol e formulário com o país.',
+    tip: 'Use com o formulário “Clientes de outros países (espanhol)” (modelo internacional, idioma Espanhol) e mostre só nas páginas para outros países.',
+    build: (kind) => ({
+      v: 1,
+      box: { ...DEFAULT_BOX, width: 460, bg: '#ececec', text: '#1e1e1e', radius: 18 },
+      mobile: { ...DEFAULT_MOBILE, position: 'centro' },
+      blocks: onlyPopup(kind, [
+        title('¿Buscas un producto?', { size: 26, align: 'centro', color: '#1e1e1e' }),
+        para('Déjanos tus datos y te enviamos la cotización por WhatsApp.', { align: 'centro', color: '#363434' }),
+        form({ labelColor: '#1e1e1e', inputBorder: '#d4d4d4', inputRadius: 999, buttonText: 'Quiero mi cotización', buttonBg: '#5B3FD6', buttonColor: '#ffffff', buttonRadius: 999 }),
+        decline('Ahora no', '#64748b'),
+      ]),
+    }),
+  },
+  {
     id: 'orcamento',
     name: 'Pedido de orçamento',
     description: 'Chamada direta para pedir orçamento, campos em duas colunas.',
