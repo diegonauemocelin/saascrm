@@ -88,12 +88,12 @@ export class PrimeirosPassosService {
     return { ramo, label: ramoLabel(ramo), count: planCount(plan), plan: { customerTypes: plan.customerTypes, lostReasons: plan.lostReasons, quickReplies: plan.quickReplies.map((q) => q.title), form: plan.form?.name ?? null, automation: plan.automation?.name ?? null }, skipped: plan.skipped }
   }
 
-  private async existing(T: string) {
+  private async existing(T: string, db: Pick<Prisma.TransactionClient, 'lookupItem' | 'whatsappQuickReply' | 'captureForm' | 'automation'> = this.prisma) {
     const [lookups, replies, forms, automations] = await Promise.all([
-      this.prisma.lookupItem.findMany({ where: { tenantId: T, type: { in: ['TIPO_CLIENTE', 'MOTIVO_PERDA'] } }, select: { type: true, name: true } }),
-      this.prisma.whatsappQuickReply.findMany({ where: { tenantId: T, userId: null }, select: { title: true } }),
-      this.prisma.captureForm.findMany({ where: { tenantId: T }, select: { name: true } }),
-      this.prisma.automation.findMany({ where: { tenantId: T }, select: { name: true } }),
+      db.lookupItem.findMany({ where: { tenantId: T, type: { in: ['TIPO_CLIENTE', 'MOTIVO_PERDA'] } }, select: { type: true, name: true } }),
+      db.whatsappQuickReply.findMany({ where: { tenantId: T, userId: null }, select: { title: true } }),
+      db.captureForm.findMany({ where: { tenantId: T }, select: { name: true } }),
+      db.automation.findMany({ where: { tenantId: T }, select: { name: true } }),
     ])
     return {
       customerTypes: lookups.filter((l) => l.type === 'TIPO_CLIENTE').map((l) => l.name),
@@ -114,8 +114,11 @@ export class PrimeirosPassosService {
     const T = user.tenantId
     const info = await this.tenants.info(T)
     if (info.isPlatform) throw new BadRequestException('A empresa dona da plataforma não usa os modelos por ramo.')
-    const plan = ramoPlan(ramo, allowedModules(info), await this.existing(T))
-    await this.prisma.$transaction(async (tx) => {
+    // Conferir o que já existe e criar o que falta na mesma transação, com trava por empresa: clique duplo ou nova
+    // tentativa espera a primeira terminar e então não acha nada faltando (não duplica formulário, automação nem respostas).
+    const plan = await this.prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`ramo:${T}`}))`
+      const plan = ramoPlan(ramo, allowedModules(info), await this.existing(T, tx))
       const lookups = [...plan.customerTypes.map((name) => ({ tenantId: T, type: 'TIPO_CLIENTE' as const, name })), ...plan.lostReasons.map((name) => ({ tenantId: T, type: 'MOTIVO_PERDA' as const, name }))]
       if (lookups.length) await tx.lookupItem.createMany({ data: lookups, skipDuplicates: true })
       if (plan.quickReplies.length) await tx.whatsappQuickReply.createMany({ data: plan.quickReplies.map((q) => ({ tenantId: T, userId: null, title: q.title, text: q.text })) })
@@ -127,6 +130,7 @@ export class PrimeirosPassosService {
         const a = plan.automation
         await tx.automation.create({ data: { tenantId: T, name: a.name, description: a.description, active: false, trigger: a.trigger as unknown as Prisma.InputJsonValue, steps: a.steps as unknown as Prisma.InputJsonValue, exitOnReply: true, createdById: user.id } })
       }
+      return plan
     })
     await this.settings.set(T, RAMO_KEY, { ramo, appliedAt: new Date().toISOString() } satisfies RamoSaved)
     const count = planCount(plan)

@@ -34,6 +34,8 @@ export interface SignupInput {
 export class CobrancaService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(CobrancaService.name)
   private timer: NodeJS.Timeout | null = null
+  private firstRun: NodeJS.Timeout | null = null
+  private retrying = false
 
   constructor(
     private readonly prisma: PrismaService,
@@ -47,33 +49,42 @@ export class CobrancaService implements OnApplicationBootstrap, OnModuleDestroy 
   onApplicationBootstrap() {
     this.timer = setInterval(() => void this.retryTrialSubscriptions(), 3_600_000)
     this.timer.unref()
-    setTimeout(() => void this.retryTrialSubscriptions(), 120_000).unref()
+    this.firstRun = setTimeout(() => void this.retryTrialSubscriptions(), 120_000)
+    this.firstRun.unref()
   }
 
   onModuleDestroy() {
     if (this.timer) clearInterval(this.timer)
+    if (this.firstRun) clearTimeout(this.firstRun)
   }
 
   /**
    * Venda sem atendimento: quem se cadastrou sozinho em teste grátis precisa da assinatura no Asaas para a cobrança sair
-   * sozinha no fim do teste. Se o Asaas falhou no cadastro, tenta de novo a cada hora (só empresas do cadastro público;
-   * as criadas pela plataforma seguem com a cobrança combinada por ela).
+   * sozinha no fim do teste. Se o Asaas falhou no cadastro, tenta de novo a cada hora, só para empresas do cadastro
+   * público (as criadas pela plataforma seguem com a cobrança combinada por ela), com mensalidade acima de zero e com o
+   * teste ainda correndo: teste já vencido e abandonado nunca ganha assinatura nem cobrança.
    */
   async retryTrialSubscriptions() {
-    if (!this.client()) return
+    if (!this.client() || this.retrying) return
+    this.retrying = true
     try {
+      const signups = await this.prisma.auditLog.findMany({
+        where: { action: 'plataforma.cadastro', entity: 'tenant', entityId: { not: null } },
+        select: { entityId: true },
+        distinct: ['entityId'],
+      })
+      const ids = signups.map((a) => a.entityId).filter((id): id is string => !!id)
+      if (!ids.length) return
       const rows = await this.prisma.tenant.findMany({
-        where: { status: 'TESTE', isPlatform: false, isDemo: false, asaasSubscriptionId: null, document: { not: null } },
-        select: { id: true, name: true, status: true, isPlatform: true, isDemo: true, asaasSubscriptionId: true, document: true },
+        where: { id: { in: ids }, status: 'TESTE', isPlatform: false, isDemo: false, asaasSubscriptionId: null, document: { not: null }, trialEndsAt: { gt: new Date() } },
+        select: { id: true, name: true, status: true, isPlatform: true, isDemo: true, asaasSubscriptionId: true, document: true, trialEndsAt: true, extraSystems: true, plan: { select: { name: true, priceCents: true } } },
+        orderBy: { createdAt: 'desc' },
         take: 50,
       })
-      if (!rows.length) return
-      const selfSignup = new Set(
-        (await this.prisma.auditLog.findMany({ where: { action: 'plataforma.cadastro', entity: 'tenant', entityId: { in: rows.map((r) => r.id) } }, select: { entityId: true } })).map((a) => a.entityId),
-      )
       for (const t of rows) {
-        if (!needsTrialSubscription({ ...t, selfSignup: selfSignup.has(t.id) })) continue
+        if (!needsTrialSubscription({ ...t, selfSignup: true })) continue
         try {
+          if ((await this.monthly(t)).cents <= 0) continue
           await this.ensureSubscription(t.id)
           this.logger.log(`Assinatura no Asaas criada para ${t.name} (teste grátis do cadastro).`)
         } catch (err) {
@@ -82,6 +93,8 @@ export class CobrancaService implements OnApplicationBootstrap, OnModuleDestroy 
       }
     } catch (err) {
       this.logger.warn(`Revisão das assinaturas em teste: ${(err as Error).message}`)
+    } finally {
+      this.retrying = false
     }
   }
 

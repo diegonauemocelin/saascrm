@@ -212,8 +212,13 @@ export function accessOf(t: { isPlatform: boolean; status: string; trialEndsAt: 
  * Empresa do cadastro público em teste grátis sem assinatura no Asaas (o Asaas falhou na hora do cadastro): a rotina
  * tenta criar de novo, para a cobrança sair sozinha no fim do teste.
  */
-export function needsTrialSubscription(t: { status: string; isPlatform: boolean; isDemo: boolean; asaasSubscriptionId: string | null; document: string | null; selfSignup: boolean }): boolean {
-  return t.status === 'TESTE' && !t.isPlatform && !t.isDemo && !t.asaasSubscriptionId && !!t.document && validDocument(t.document) && t.selfSignup
+export function needsTrialSubscription(
+  t: { status: string; isPlatform: boolean; isDemo: boolean; asaasSubscriptionId: string | null; document: string | null; selfSignup: boolean; trialEndsAt: Date | null },
+  now = Date.now(),
+): boolean {
+  // Teste já vencido (abandonado) nunca ganha assinatura nem cobrança.
+  const trialRunning = !!t.trialEndsAt && t.trialEndsAt.getTime() > now
+  return t.status === 'TESTE' && trialRunning && !t.isPlatform && !t.isDemo && !t.asaasSubscriptionId && !!t.document && validDocument(t.document) && t.selfSignup
 }
 
 /** Situação que a rotina diária grava (ATIVA → ATRASADA → SUSPENSA), conforme o vencimento. */

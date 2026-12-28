@@ -92,9 +92,12 @@ describe('cadastro guiado', () => {
 })
 
 describe('assinatura do teste grátis', () => {
-  const t = { status: 'TESTE', isPlatform: false, isDemo: false, asaasSubscriptionId: null, document: '11222333000181', selfSignup: true }
+  const t = { status: 'TESTE', isPlatform: false, isDemo: false, asaasSubscriptionId: null, document: '11222333000181', selfSignup: true, trialEndsAt: new Date(Date.now() + 86_400_000) }
   it('tenta de novo só para o cadastro público em teste sem assinatura', () => {
     expect(needsTrialSubscription(t)).toBe(true)
+    // Teste vencido (abandonado) ou sem data de fim: nunca cria assinatura nem cobrança.
+    expect(needsTrialSubscription({ ...t, trialEndsAt: new Date(Date.now() - 1000) })).toBe(false)
+    expect(needsTrialSubscription({ ...t, trialEndsAt: null })).toBe(false)
     expect(needsTrialSubscription({ ...t, selfSignup: false })).toBe(false)
     expect(needsTrialSubscription({ ...t, asaasSubscriptionId: 'sub_1' })).toBe(false)
     expect(needsTrialSubscription({ ...t, status: 'ATIVA' })).toBe(false)
