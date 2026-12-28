@@ -29,75 +29,112 @@
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/site.css?v=2.0.16" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/site.css?v=2.0.67" />
   </head>
   <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M2 7l4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-2-.8 2.7 2.7 0 0 1-4 0 2.7 2.7 0 0 1-4 0 2.7 2.7 0 0 1-4 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.7 4.73a2 2 0 0 0 2 0L20.7 7"/></symbol>
+  <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
 
-
-<header class="topo">
+<header class="topo dark">
   <div class="in">
-    <a href="/" aria-label="SG Multiconecta, início"><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta" width="150" height="48"></a>
-    <nav class="menu">
-      <div class="sol"><button type="button" id="bt-sol" aria-expanded="false">Soluções ▾</button>
+    <a class="marca" href="/" aria-label="SG Multiconecta, início"><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta" width="110" height="38"></a>
+    <nav class="menu" aria-label="Principal">
+      <div class="sol"><button type="button" id="bt-sol" aria-expanded="false" aria-controls="mega">Soluções <svg class="i i-sm"><use href="#i-chevron"/></svg></button>
         <div class="mega" id="mega" hidden>
-          <div><h4>Conecta Vendas</h4><a href="#solucoes"><b>MultiChat</b>WhatsApp com vários atendentes</a><a href="#solucoes"><b>MultiVendas</b>Pré e pós-venda</a><a href="#solucoes"><b>MultiLeads</b>Captura de leads no site</a></div>
-          <div><h4>Conecta Logística</h4><a href="#fretes"><b>MultiFrete</b>Cotação, CT-e e faturas</a><a href="#marketplaces"><b>MultiMarket</b>Marketplaces num painel</a><a href="#gestao"><b>MultiCompras</b>Fornecedores e avisos de ruptura</a><a href="#solucoes"><b>MultiERP</b>Produtos do seu ERP</a></div>
-          <div><h4>Conecta Marketing</h4><a href="#solucoes"><b>MultiCampanhas</b>E-mail e automações</a><a href="#solucoes"><b>MultiSocial</b>Postagens com IA</a><a href="#solucoes"><b>MultiLoja · MultiRadar</b>Loja virtual e IA de mercado</a><a href="#gestao"><b>MultiInsights</b>Relatórios, funil e Power BI</a></div>
+          <div><h4>Conecta Vendas</h4><a href="#solucoes" data-frente="0"><b>MultiChat</b>WhatsApp com vários atendentes</a><a href="#solucoes" data-frente="0"><b>MultiVendas</b>Pré e pós-venda</a><a href="#solucoes" data-frente="0"><b>MultiLeads</b>Captura de leads no site</a></div>
+          <div><h4>Conecta Logística</h4><a href="#fretes"><b>MultiFrete</b>Cotação, CT-e e faturas</a><a href="#marketplaces"><b>MultiMarket</b>Marketplaces num painel</a><a href="#gestao"><b>MultiCompras</b>Fornecedores e avisos de ruptura</a><a href="#solucoes" data-frente="1"><b>MultiERP</b>Produtos do seu ERP</a></div>
+          <div><h4>Conecta Marketing</h4><a href="#solucoes" data-frente="2"><b>MultiCampanhas</b>E-mail e automações</a><a href="#solucoes" data-frente="2"><b>MultiSocial</b>Postagens com IA</a><a href="#solucoes" data-frente="2"><b>MultiLoja · MultiRadar</b>Loja virtual e IA de mercado</a><a href="#gestao"><b>MultiInsights</b>Relatórios, funil e Power BI</a></div>
         </div>
       </div>
-      <a href="#novidades">Novidades</a><a href="#fretes">Fretes</a><a href="#marketplaces">Marketplaces</a><a href="#conectado">Integrações</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a>
+      <a href="#fretes">Fretes</a><a href="#conectado">Integrações</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a>
     </nav>
-    <div class="acoes"><a class="btn b-vidro" data-link="login" href="https://crm.sgmulticonecta.com.br/login">Entrar</a><a class="btn b-ambar" href="#demonstracao">Agendar demonstração</a></div>
+    <div class="acoes"><a class="btn btn-sec btn-sm entrar" data-link="login" href="https://crm.sgmulticonecta.com.br/login">Entrar</a><a class="btn btn-pri btn-sm" href="#demonstracao">Agendar demonstração</a></div>
+    <button type="button" class="bt-menu" id="bt-menu" aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir o menu"><svg class="i ab"><use href="#i-menu"/></svg><svg class="i fe"><use href="#i-x"/></svg></button>
   </div>
+  <nav class="menu-cel" id="menu-cel" aria-label="Menu" hidden>
+    <div class="in">
+      <p class="mc-tit">Soluções</p>
+      <a href="#solucoes" data-frente="0"><svg class="i"><use href="#i-chat"/></svg>Conecta Vendas</a>
+      <a href="#solucoes" data-frente="1"><svg class="i"><use href="#i-truck"/></svg>Conecta Logística</a>
+      <a href="#solucoes" data-frente="2"><svg class="i"><use href="#i-megaphone"/></svg>Conecta Marketing</a>
+      <p class="mc-tit">Site</p>
+      <a href="#novidades">Novidades</a><a href="#fretes">Fretes</a><a href="#marketplaces">Marketplaces</a><a href="#conectado">Integrações</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a>
+      <div class="mc-acoes"><a class="btn btn-sec" data-link="login" href="https://crm.sgmulticonecta.com.br/login">Entrar</a><a class="btn btn-pri" href="#demonstracao">Agendar demonstração</a></div>
+    </div>
+  </nav>
 </header>
 
-<section class="hero" id="inicio">
-  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+<main>
+<section class="hero dark" id="inicio">
   <div class="in">
-    <span class="selo"><img src="/img/sg-simbolo.svg" alt="">12 sistemas que trabalham juntos</span>
-    <h1>Sua empresa inteira <span>conectada</span> em uma só plataforma</h1>
+    <span class="selo"><img src="/img/sg-simbolo.svg" alt="" width="22" height="22">12 sistemas que trabalham juntos</span>
+    <h1>Sua empresa inteira <span>conectada</span><br> em uma só plataforma</h1>
     <p class="lead">Venda mais, entregue melhor e divulgue sem esforço. WhatsApp com vários atendentes, pré e pós-venda, gestão de fretes, marketplaces e marketing com inteligência artificial, tudo conversando entre si.</p>
-    <div class="cta"><a class="btn b-ambar" href="#demonstracao">Agendar demonstração</a><a class="btn b-vidro" href="#solucoes">Conhecer os sistemas</a></div>
-    <ul class="vant"><li>Implantação e acompanhamento grátis</li><li>Endereço próprio para a sua empresa</li><li>App no celular para a equipe e o gestor</li><li>Pague só pelos sistemas que usar</li></ul>
+    <div class="cta"><a class="btn btn-pri" href="#demonstracao">Agendar demonstração</a><a class="btn btn-sec" href="#solucoes">Conhecer os sistemas</a></div>
+    <ul class="vant"><li><svg class="i i-sm"><use href="#i-check"/></svg>Implantação e acompanhamento grátis</li><li><svg class="i i-sm"><use href="#i-check"/></svg>Endereço próprio para a sua empresa</li><li><svg class="i i-sm"><use href="#i-check"/></svg>App no celular para a equipe e o gestor</li><li><svg class="i i-sm"><use href="#i-check"/></svg>Pague só pelos sistemas que usar</li></ul>
     <div class="palco">
-      <div class="janela"><div class="barra"><i></i><i></i><i></i><em>suaempresa.crm.sgmulticonecta.com.br</em></div><img src="/img/sys-marketplaces.jpg" alt="Resultado das vendas nos marketplaces: valor vendido, valor limpo e porcentagem que sobra"></div>
-      <div class="flut f1"><span class="ic" style="background:#1faa59">W</span><span><b>Conversa atribuída</b><small>Fila do WhatsApp · vendedor</small></span></div>
-      <div class="flut f2"><span class="ic" style="background:var(--azul)">CT</span><span><b>CT-e cobrado acima da tabela</b><small>Gestor avisado para conferir</small></span></div>
-      <div class="flut f3"><span class="ic" style="background:var(--roxo)">%</span><span><b>Sobra 31,68% nas vendas</b><small>Já descontando tudo · meta 30%</small></span></div>
+      <div class="janela"><div class="barra"><i></i><i></i><i></i><em>suaempresa.crm.sgmulticonecta.com.br</em></div><img src="/img/sys-marketplaces.jpg" alt="Resultado das vendas nos marketplaces: valor vendido, valor limpo e porcentagem que sobra" width="1440" height="900" fetchpriority="high"></div>
+      <div class="flut f1"><span class="ic ic-verde"><svg class="i"><use href="#i-chat"/></svg></span><span><b>Conversa atribuída</b><small>Fila do WhatsApp · vendedor</small></span></div>
+      <div class="flut f2"><span class="ic ic-azul"><svg class="i"><use href="#i-file"/></svg></span><span><b>CT-e cobrado acima da tabela</b><small>Gestor avisado para conferir</small></span></div>
+      <div class="flut f3"><span class="ic"><svg class="i"><use href="#i-percent"/></svg></span><span><b>Sobra 31,68% nas vendas</b><small>Exemplo · já descontando tudo · meta 30%</small></span></div>
     </div>
   </div>
 </section>
 
-<div class="faixa" id="integracoes"><p>Integrado às ferramentas que a sua empresa já usa, pela API oficial</p>
-  <div class="trilho" id="trilho"></div></div>
+<div class="faixa" id="integracoes"><div class="in faixa-in"><p>Integrado a</p><div class="trilho-vista"><div class="trilho" id="trilho"></div></div></div></div>
 
 <section class="band" id="solucoes"><div class="in">
   <div class="cab"><span class="tag">12 sistemas, 3 frentes</span><h2>Tudo o que você precisa para vender mais, em um só lugar</h2><p>Escolha os sistemas que fazem sentido para o seu negócio. Os dados passam de um para o outro sozinhos.</p></div>
-  <div class="abas" role="tablist" id="abas"></div>
-  <div class="frente"><div class="lista" id="lista"></div><div class="tela"><img id="tela" src="/img/sys-chat.jpg" alt=""></div></div>
-  <p class="centro"><b>MultiInsights</b> no centro de tudo: relatórios, Google Ads e Power BI com os números das três frentes num só painel.</p>
-</div></section>
-
-<section class="band nevoa" style="padding-block:clamp(40px,5vw,72px)"><div class="in">
-  <div class="cab" style="margin-bottom:24px"><h2>Por que escolher a SG</h2></div>
-  <div class="cards porque">
-    <div class="card"><h3>Pague só o que usar</h3><p>Monte o plano com os sistemas que a sua empresa precisa, ou escolha um kit pronto.</p></div>
-    <div class="card"><h3>Implantação grátis</h3><p>A nossa equipe implanta e acompanha, sem custo, em todos os planos.</p></div>
-    <div class="card"><h3>Seus dados, só seus</h3><p>Endereço próprio, acesso por perfil e backup. Cada pessoa vê só o que pode.</p></div>
-    <div class="card"><h3>Empresa no bolso</h3><p>App no celular: a equipe atende de qualquer lugar e o gestor acompanha o painel do dia.</p></div>
+  <div class="abas" role="tablist" aria-label="Frentes" id="abas"></div>
+  <div class="frente"><div class="lista" id="lista" role="tabpanel"></div><div class="tela"><img id="tela" src="/img/sys-chat.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"></div></div>
+  <p class="centro"><svg class="i"><use href="#i-pie"/></svg><span><b>MultiInsights</b> no centro de tudo: relatórios, Google Ads e Power BI com os números das três frentes num só painel.</span></p>
+  <h3 class="porque-tit">Por que escolher a SG</h3>
+  <div class="porque">
+    <div><span class="ic"><svg class="i"><use href="#i-wallet"/></svg></span><b>Pague só o que usar</b><p>Monte o plano com os sistemas que a sua empresa precisa, ou escolha um kit pronto.</p></div>
+    <div><span class="ic"><svg class="i"><use href="#i-rocket"/></svg></span><b>Implantação grátis</b><p>A nossa equipe implanta e acompanha, sem custo, em todos os planos.</p></div>
+    <div><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><b>Seus dados, só seus</b><p>Endereço próprio, acesso por perfil e backup. Cada pessoa vê só o que pode.</p></div>
+    <div><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><b>Empresa no bolso</b><p>App no celular: a equipe atende de qualquer lugar e o gestor acompanha o painel do dia.</p></div>
   </div>
 </div></section>
 
-
-<section class="band" id="novidades"><div class="in">
+<section class="band nevoa" id="novidades"><div class="in">
   <div class="lucro">
     <div>
       <span class="tag">Novidade · diferencial</span>
-      <h2 style="font-size:clamp(30px,4vw,48px);margin:.3em 0">Saiba quanto sobra de verdade em cada venda</h2>
+      <h2>Saiba quanto sobra de verdade em cada venda</h2>
       <p>Faturar muito nos marketplaces não é o mesmo que lucrar. A SG pega o valor de cada venda e desconta tudo o que sai do caixa, canal por canal, e compara com a margem que você quer ter.</p>
       <div class="conta" id="conta">
-        <div>Valor vendido <em style="color:var(--ink)">100%</em></div>
+        <div>Valor vendido <em class="cheio">100%</em></div>
         <div>Custo do produto <em>−</em></div>
         <div>Tarifas do marketplace <em>−</em></div>
         <div>Frete real cobrado no envio <em>−</em></div>
@@ -105,12 +142,12 @@
         <div>Investimento em Ads <em>−</em></div>
         <div class="tot">O que sobra para a empresa <em>lucro real</em></div>
       </div>
-      <p style="font-size:15px">Produto abaixo da meta aparece na lista. O vigia de preço confere os anúncios escolhidos e avisa no celular quando é hora de mudar o preço.</p>
+      <p class="pq">Produto abaixo da meta aparece na lista. O vigia de preço confere os anúncios escolhidos e avisa no celular quando é hora de mudar o preço.</p>
     </div>
-    <div class="tela"><img src="/img/sys-marketplaces.jpg" alt="Resultado das vendas por canal: vendido, valor limpo e porcentagem"></div>
+    <div class="tela"><img src="/img/sys-marketplaces.jpg" alt="Resultado das vendas por canal: vendido, valor limpo e porcentagem" width="1440" height="900" loading="lazy" decoding="async"></div>
   </div>
   <div class="cab novos-cab"><span class="tag">Acabou de chegar</span><h2>Novidades em cada sistema</h2><p>O que entrou no sistema nas últimas versões. Cada novidade aparece no sistema que ela melhora.</p></div>
-  <div class="novos">
+  <div class="novos" id="novos">
     <div class="novo"><span class="sel">MultiCampanhas</span><h3>Landing pages no estilo moderno</h3><p>Blocos de fotos grandes, suas lojas com mapa e "Como chegar" e faixa-cartaz para a oferta da semana.</p></div>
     <div class="novo"><span class="sel">MultiCampanhas</span><h3>10 modelos de e-mail prontos</h3><p>Destaque de produto, vitrine, oferta, newsletter, pós-venda, carrinho abandonado e mais, já na cor da sua marca.</p></div>
     <div class="novo"><span class="sel">MultiChat</span><h3>Envio programado para grupos</h3><p>Texto, foto, vídeo, PDF ou áudio para os grupos do WhatsApp, agora, numa data ou toda semana, um grupo por vez para evitar bloqueio.</p></div>
@@ -125,21 +162,21 @@
     <div class="novo"><span class="sel">MultiVendas</span><h3>Recompra pelo histórico da loja</h3><p>Você cadastra as linhas de reposição; o sistema aprende o ciclo de recompra pelo histórico da loja virtual e chama o cliente no WhatsApp na hora certa, com a loja virtual integrada (MultiLoja).</p></div>
     <div class="novo"><span class="sel">MultiRadar</span><h3>Funil de ponta a ponta</h3><p>Do investimento à recompra, canal por canal, com custo por venda e retorno de cada um.</p></div>
   </div>
+  <p class="mais-wrap"><button type="button" class="btn btn-sec mais" id="bt-novos" aria-expanded="false" aria-controls="novos">Ver todas as 13 novidades <svg class="i i-sm"><use href="#i-chevron"/></svg></button></p>
 </div></section>
 
-
-<section class="band nevoa" id="conectado"><div class="in">
+<section class="band" id="conectado"><div class="in">
   <div class="cab"><span class="tag">Tudo conectado</span><h2>Um sistema fala com o outro. Você não precisa ser a ponte.</h2><p>A SG Multiconecta centraliza as integrações da empresa num só lugar. O pedido da loja vira cotação de frete, o CT-e chega da SEFAZ e é conferido, a venda do marketplace cai no resultado e o cliente volta para o WhatsApp do vendedor, sem exportar planilha, sem papel e sem redigitar.</p></div>
   <div class="hub" id="hub"><svg class="fios" id="fios" aria-hidden="true"></svg>
     <div class="esq">
-      <div class="grupo"><h4>Atendimento, mídia e IA</h4><div class="ls"><span title="WhatsApp"><img src="/img/logos/whatsapp.svg" alt="WhatsApp"><small>WhatsApp</small></span><span title="Meta"><img src="/img/logos/meta.svg" alt="Meta"><small>Meta</small></span><span title="Instagram"><img src="/img/logos/instagram.svg" alt="Instagram"><small>Instagram</small></span><span title="Facebook"><img src="/img/logos/facebook.svg" alt="Facebook"><small>Facebook</small></span><span title="YouTube"><img src="/img/logos/youtube.svg" alt="YouTube"><small>YouTube</small></span><span title="Google Ads"><img src="/img/logos/googleads.svg" alt="Google Ads"><small>Google Ads</small></span><span title="Google Analytics"><img src="/img/logos/googleanalytics.svg" alt="Google Analytics"><small>Google Analytics</small></span><span title="TikTok Ads"><img src="/img/logos/tiktok.svg" alt="TikTok Ads"><small>TikTok Ads</small></span><span title="Claude"><img src="/img/logos/claude.svg" alt="Claude"><small>Claude</small></span><span title="Gemini"><img src="/img/logos/googlegemini.svg" alt="Gemini"><small>Gemini</small></span><span title="Google Merchant"><img src="/img/logos/googlemerchant.png" alt="Google Merchant"><small>Google Merchant</small></span><span title="Google Search Console"><img src="/img/logos/googlesearchconsole.svg" alt="Google Search Console"><small>Google Search Console</small></span><span title="Power BI">Power BI</span><span>E-mail<br>SMTP</span></div></div>
-      <div class="grupo"><h4>Lojas virtuais e ERPs</h4><div class="ls"><span title="Shopify"><img src="/img/logos/shopify.png" alt="Shopify"><small>Shopify</small></span><span title="Magazord"><img src="/img/logos/magazord.png" alt="Magazord"><small>Magazord</small></span><span title="Tray"><img src="/img/logos/tray.png" alt="Tray"><small>Tray</small></span><span title="Nuvemshop"><img src="/img/logos/nuvemshop.png" alt="Nuvemshop"><small>Nuvemshop</small></span><span title="Loja Integrada"><img src="/img/logos/lojaintegrada.svg" alt="Loja Integrada"><small>Loja Integrada</small></span><span title="Tcar (Tecinco) · autopeças"><em style="display:flex;align-items:center;gap:3px;font-style:normal;font-weight:800;color:#22106A;font-size:12px"><img src="/img/logos/tecinco.png" alt="" style="max-height:13px">tecinco</em><small>Tcar · autopeças</small></span><span title="Trier Sistemas · farmácias"><img src="/img/logos/trier-sistemas.png" alt="Trier Sistemas" style="max-height:16px"><small>Trier · farmácias</small></span><span title="Bling"><img src="/img/logos/bling.png" alt="Bling"><small>Bling</small></span><span title="Tiny"><img src="/img/logos/tiny.png" alt="Tiny"><small>Tiny</small></span><span title="Omie"><img src="/img/logos/omie.png" alt="Omie"><small>Omie</small></span><span title="Linx · farmácias e moda"><img src="/img/logos/linx.png" alt="Linx" style="max-height:18px"><small>Linx · farmácias e moda</small></span><span title="CIGAM"><img src="/img/logos/cigam.png" alt="CIGAM"><small>CIGAM</small></span></div></div>
+      <div class="grupo"><h4>Atendimento, mídia e IA</h4><div class="ls"><span title="WhatsApp"><img src="/img/logos/whatsapp.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>WhatsApp</small></span><span title="Meta"><img src="/img/logos/meta.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Meta</small></span><span title="Instagram"><img src="/img/logos/instagram.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Instagram</small></span><span title="Facebook"><img src="/img/logos/facebook.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Facebook</small></span><span title="YouTube"><img src="/img/logos/youtube.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>YouTube</small></span><span title="Google Ads"><img src="/img/logos/googleads.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Google Ads</small></span><span title="Google Analytics"><img src="/img/logos/googleanalytics.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Google Analytics</small></span><span title="TikTok Ads"><img src="/img/logos/tiktok.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>TikTok Ads</small></span><span title="Claude"><img src="/img/logos/claude.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Claude</small></span><span title="Gemini"><img src="/img/logos/googlegemini.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Gemini</small></span><span title="Google Merchant"><img src="/img/logos/googlemerchant.png" alt="" width="100" height="102" loading="lazy" decoding="async"><small>Google Merchant</small></span><span title="Google Search Console"><img src="/img/logos/googlesearchconsole.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Search Console</small></span><span title="Power BI" class="sem-logo"><small>Power BI</small></span><span title="E-mail SMTP" class="sem-logo"><small>E-mail SMTP</small></span></div></div>
+      <div class="grupo"><h4>Lojas virtuais e ERPs</h4><div class="ls"><span title="Shopify"><img src="/img/logos/shopify.png" alt="" width="420" height="120" loading="lazy" decoding="async"><small>Shopify</small></span><span title="Magazord"><img src="/img/logos/magazord.png" alt="" width="115" height="128" loading="lazy" decoding="async"><small>Magazord</small></span><span title="Tray"><img src="/img/logos/tray.png" alt="" width="268" height="120" loading="lazy" decoding="async"><small>Tray</small></span><span title="Nuvemshop"><img src="/img/logos/nuvemshop.png" alt="" width="477" height="120" loading="lazy" decoding="async"><small>Nuvemshop</small></span><span title="Loja Integrada"><img src="/img/logos/lojaintegrada.svg" alt="" width="1200" height="180" loading="lazy" decoding="async"><small>Loja Integrada</small></span><span title="Tcar (Tecinco) · autopeças"><img src="/img/logos/tecinco.png" alt="" width="128" height="126" loading="lazy" decoding="async"><small>Tcar · autopeças</small></span><span title="Trier Sistemas · farmácias"><img src="/img/logos/trier-sistemas.png" alt="" width="400" height="119" loading="lazy" decoding="async"><small>Trier · farmácias</small></span><span title="Bling"><img src="/img/logos/bling.png" alt="" width="247" height="120" loading="lazy" decoding="async"><small>Bling</small></span><span title="Tiny"><img src="/img/logos/tiny.png" alt="" width="192" height="120" loading="lazy" decoding="async"><small>Tiny</small></span><span title="Omie"><img src="/img/logos/omie.png" alt="" width="393" height="120" loading="lazy" decoding="async"><small>Omie</small></span><span title="Linx · farmácias e moda"><img src="/img/logos/linx.png" alt="" width="203" height="120" loading="lazy" decoding="async"><small>Linx · farmácias e moda</small></span><span title="CIGAM"><img src="/img/logos/cigam.png" alt="" width="303" height="120" loading="lazy" decoding="async"><small>CIGAM</small></span></div></div>
     </div>
-    <div class="nucleo"><div><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta"><b>Tudo centralizado</b><small>dados passam de um sistema para o outro sozinhos</small></div></div>
+    <div class="nucleo"><div><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta" width="110" height="38" loading="lazy" decoding="async"><b>Tudo centralizado</b><small>dados passam de um sistema para o outro sozinhos</small></div></div>
     <div class="dir">
-      <div class="grupo"><h4>Marketplaces</h4><div class="ls"><span title="Mercado Livre"><img src="/img/logos/mercadolivre.png" alt="Mercado Livre"><small>Mercado Livre</small></span><span title="Shopee"><img src="/img/logos/shopee.svg" alt="Shopee"><small>Shopee</small></span><span title="Amazon"><img src="/img/logos/amazon.svg" alt="Amazon"><small>Amazon</small></span><span title="TikTok Shop"><img src="/img/logos/tiktok.svg" alt="TikTok Shop"><small>TikTok Shop</small></span></div></div>
-      <div class="grupo"><h4>Transportadoras</h4><div class="ls"><span title="SSW"><img src="/img/logos/ssw.png" alt="SSW"><small>SSW</small></span><span title="Azul Cargo"><img src="/img/logos/azulcargo.png" alt="Azul Cargo"><small>Azul Cargo</small></span><span title="Jadlog"><img src="/img/logos/jadlog.png" alt="Jadlog"><small>Jadlog</small></span><span title="Braspress"><img src="/img/logos/braspress.png" alt="Braspress"><small>Braspress</small></span><span title="Rodonaves"><img src="/img/logos/rodonaves.png" alt="Rodonaves"><small>Rodonaves</small></span><span title="Correios"><img src="/img/logos/correios.png" alt="Correios"><small>Correios</small></span><span title="DHL"><img src="/img/logos/dhl.png" alt="DHL"><small>DHL</small></span><span title="Melhor Envio"><img src="/img/logos/melhorenvio.png" alt="Melhor Envio"><small>Melhor Envio</small></span></div></div>
-      <div class="grupo"><h4>Documentos fiscais</h4><div class="ls"><span title="SEFAZ"><img src="/img/logos/sefaz.png" alt="SEFAZ"><small>SEFAZ · CT-e</small></span><span>NF-e<br>XML</span><span>Certificado<br>A1</span></div></div>
+      <div class="grupo"><h4>Marketplaces</h4><div class="ls"><span title="Mercado Livre"><img src="/img/logos/mercadolivre.png" alt="" width="128" height="89" loading="lazy" decoding="async"><small>Mercado Livre</small></span><span title="Shopee"><img src="/img/logos/shopee.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Shopee</small></span><span title="Amazon"><img src="/img/logos/amazon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>Amazon</small></span><span title="TikTok Shop"><img src="/img/logos/tiktok.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><small>TikTok Shop</small></span></div></div>
+      <div class="grupo"><h4>Transportadoras</h4><div class="ls"><span title="SSW"><img src="/img/logos/ssw.png" alt="" width="300" height="300" loading="lazy" decoding="async"><small>SSW</small></span><span title="Azul Cargo"><img src="/img/logos/azulcargo.png" alt="" width="428" height="118" loading="lazy" decoding="async"><small>Azul Cargo</small></span><span title="Jadlog"><img src="/img/logos/jadlog.png" alt="" width="110" height="128" loading="lazy" decoding="async"><small>Jadlog</small></span><span title="Braspress"><img src="/img/logos/braspress.png" alt="" width="128" height="128" loading="lazy" decoding="async"><small>Braspress</small></span><span title="Rodonaves"><img src="/img/logos/rodonaves.png" alt="" width="589" height="120" loading="lazy" decoding="async"><small>Rodonaves</small></span><span title="Correios"><img src="/img/logos/correios.png" alt="" width="128" height="88" loading="lazy" decoding="async"><small>Correios</small></span><span title="DHL"><img src="/img/logos/dhl.png" alt="" width="544" height="120" loading="lazy" decoding="async"><small>DHL</small></span><span title="Melhor Envio"><img src="/img/logos/melhorenvio.png" alt="" width="128" height="128" loading="lazy" decoding="async"><small>Melhor Envio</small></span></div></div>
+      <div class="grupo"><h4>Documentos fiscais</h4><div class="ls"><span title="SEFAZ"><img src="/img/logos/sefaz.png" alt="" width="126" height="128" loading="lazy" decoding="async"><small>SEFAZ · CT-e</small></span><span title="NF-e XML" class="sem-logo"><small>NF-e XML</small></span><span title="Certificado A1" class="sem-logo"><small>Certificado A1</small></span></div></div>
     </div>
   </div>
   <div class="semp">
@@ -149,17 +186,15 @@
   </div>
 </div></section>
 
-<section class="band escuro" id="fretes"><div class="in">
+<section class="band escuro dark" id="fretes"><div class="in">
   <div class="cab"><span class="tag">MultiFrete</span><h2>Pare de pagar frete errado</h2><p>A SG confere cada CT-e sozinha: o valor cobrado pela transportadora, o valor da tabela e o frete da nota. Achou diferença, o gestor é avisado na hora.</p></div>
-
   <div class="audit">
     <div><small>Cobrado no CT-e</small><b>R$ 335,39</b></div>
     <div><small>Valor da tabela</small><b>R$ 291,64</b></div>
     <div><small>Frete na nota</small><b>R$ 324,80</b></div>
     <div class="alerta pulsa"><small>Alerta para o gestor</small><b>R$ 43,75 acima da tabela</b><p>Contestar com a transportadora ou aprovar com o motivo.</p></div>
   </div>
-  <p style="margin:0;font-size:13px;color:#8C8FB0">Exemplo com dados fictícios da empresa de demonstração.</p>
-  <div class="grande"><strong>+ de R$ 10 mil/mês</strong><span>é quanto a economia pode chegar em operações com muitos envios, só cobrando o valor certo de cada transportadora.</span></div>
+  <p class="exemplo">Exemplo com dados fictícios da empresa de demonstração.</p>
   <div class="passos" id="passos">
     <div class="passo"><span class="n">1</span><h3>Praticado</h3><p>A cotação calcula todas as transportadoras com tabela vigente e guarda a versão usada.</p></div>
     <div class="passo"><span class="n">2</span><h3>Cobrado</h3><p>Os CT-es chegam sozinhos da SEFAZ (certificado A1) ou por XML.</p></div>
@@ -168,109 +203,115 @@
   </div>
   <div class="duo">
     <ul>
-      <li><b>Cotação em segundos</b>: frete peso, taxas, ICMS, prazo e horário de coleta, por preço, prazo ou equilíbrio.</li>
-      <li><b>Tabelas sob controle</b>: importação das planilhas, versões com vigência e alerta de tabela vencida.</li>
-      <li><b>Faturas e pagamentos</b>: nada é pago sem conferência.</li>
-      <li><b>Todas as transportadoras do SSW</b>: quem usa o sistema SSW já entra integrado, com frete e prazo calculados online e rastreamento.</li>
-      <li><b>Cotação online pela API</b>: Azul Cargo, Jadlog, Braspress, Rodonaves, Correios e Melhor Envio, lado a lado com as suas tabelas.</li>
-      <li><b>Etiqueta da Azul Cargo</b>: informe a nota e o XML, imprima a etiqueta e a agência só bipa.</li>
-      <li><b>CT-es de todas as filiais</b>: o sistema captura na SEFAZ os CT-es emitidos para a empresa (certificado A1) e importa sozinho, sem sobrecarregar. Nada é enviado à SEFAZ.</li>
+      <li><svg class="i i-sm"><use href="#i-check"/></svg><span><b>Cotação em segundos</b>: frete peso, taxas, ICMS, prazo e horário de coleta, por preço, prazo ou equilíbrio.</span></li>
+      <li><svg class="i i-sm"><use href="#i-check"/></svg><span><b>Tabelas sob controle</b>: importação das planilhas, versões com vigência e alerta de tabela vencida.</span></li>
+      <li><svg class="i i-sm"><use href="#i-check"/></svg><span><b>Faturas e pagamentos</b>: nada é pago sem conferência.</span></li>
+      <li><svg class="i i-sm"><use href="#i-check"/></svg><span><b>Todas as transportadoras do SSW</b>: quem usa o sistema SSW já entra integrado, com frete e prazo calculados online e rastreamento.</span></li>
+      <li><svg class="i i-sm"><use href="#i-check"/></svg><span><b>Cotação online pela API</b>: Azul Cargo, Jadlog, Braspress, Rodonaves, Correios e Melhor Envio, lado a lado com as suas tabelas.</span></li>
+      <li><svg class="i i-sm"><use href="#i-check"/></svg><span><b>Etiqueta da Azul Cargo</b>: informe a nota e o XML, imprima a etiqueta e a agência só bipa.</span></li>
+      <li><svg class="i i-sm"><use href="#i-check"/></svg><span><b>CT-es de todas as filiais</b>: o sistema captura na SEFAZ os CT-es emitidos para a empresa (certificado A1) e importa sozinho, sem sobrecarregar. Nada é enviado à SEFAZ.</span></li>
     </ul>
-    <div>
-      <h3 style="color:#fff;margin:0 0 4px">Integrações de frete</h3>
-      <p style="margin:0;font-size:15px">Cotação e conferência pela API oficial de cada parceiro.</p>
-      <div class="logos">
-        <span class="ssw"><img src="/img/logos/ssw.png" alt="SSW Sistemas"><small>SSW Sistemas</small></span><span class="ssw"><img src="/img/logos/azulcargo.png" alt="Azul Cargo Express" style="max-height:28px"><small>Azul Cargo Express</small></span><span title="Jadlog"><img src="/img/logos/jadlog.png" alt="Jadlog"><small>Jadlog</small></span><span title="Braspress"><img src="/img/logos/braspress.png" alt="Braspress"><small>Braspress</small></span><span title="Rodonaves"><img src="/img/logos/rodonaves.png" alt="Rodonaves"><small>Rodonaves</small></span>
-        <span title="Correios"><img src="/img/logos/correios.png" alt="Correios"><small>Correios</small></span><span title="DHL"><img src="/img/logos/dhl.png" alt="DHL"><small>DHL</small></span><span title="Melhor Envio"><img src="/img/logos/melhorenvio.png" alt="Melhor Envio"><small>Melhor Envio</small></span><span class="ssw"><img src="/img/logos/sefaz.png" alt="SEFAZ" style="max-height:24px"><small>SEFAZ · captura de CT-e</small></span><span title="Mercado Livre"><img src="/img/logos/mercadolivre.png" alt="Mercado Livre"><small>Mercado Livre</small></span>
-      </div>
+    <div class="galeria">
+      <div class="abas" role="tablist" aria-label="Telas do MultiFrete" id="g-abas"></div>
+      <figure class="tela"><img id="g-img" src="/img/sys-fretes-conferencia.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"><figcaption id="g-leg"></figcaption></figure>
     </div>
-  </div>
-  <div class="galeria">
-    <div class="abas" role="tablist" id="g-abas"></div>
-    <figure class="tela" style="margin:16px 0 0"><img id="g-img" src="/img/sys-fretes-conferencia.jpg" alt=""><figcaption id="g-leg"></figcaption></figure>
   </div>
   <p class="nota">Pronto para a reforma tributária (LC 214/2025): lê IBS, CBS e Imposto Seletivo das NF-e e dos CT-es e passa sozinho para as regras novas a partir de 01/01/2027.</p>
 </div></section>
 
+<section class="band nevoa" id="mais-vendas"><div class="in">
+  <div class="cab"><span class="tag">Marketplaces, recompra e gestão</span><h2>Mais venda, com o número de cada etapa</h2><p>Escolha um assunto para ver o que a SG faz por você.</p></div>
+  <div class="abas" role="tablist" aria-label="Assuntos" id="p-abas">
+    <button type="button" class="aba" role="tab" aria-selected="true" aria-controls="marketplaces" id="tab-marketplaces"><svg class="i i-sm"><use href="#i-store"/></svg>Marketplaces</button>
+    <button type="button" class="aba" role="tab" aria-selected="false" aria-controls="recompra" id="tab-recompra"><svg class="i i-sm"><use href="#i-users"/></svg>Recompra e automações</button>
+    <button type="button" class="aba" role="tab" aria-selected="false" aria-controls="gestao" id="tab-gestao"><svg class="i i-sm"><use href="#i-chart"/></svg>Funil, compras e gestão</button>
+  </div>
 
-<section class="band nevoa" id="recompra"><div class="in">
-  <div class="cab"><span class="tag">Recompra e automações</span><h2>O cliente volta a comprar, sem ninguém precisar lembrar</h2><p>A SG sabe quando cada cliente vai precisar de novo e dispara a mensagem certa, pelo WhatsApp e por e-mail, com intervalo entre os envios para não parecer spam.</p></div>
-  <div class="fluxo">
-    <div><b>Venda feita</b>O pedido da loja virtual ou do vendedor entra no CRM com o histórico do cliente.</div>
-    <div><b>Hora de comprar de novo</b>O ciclo de recompra é aprendido com o histórico de compras da loja.</div>
-    <div><b>WhatsApp do vendedor</b>A mensagem sai do número de quem atendeu, com o produto certo.</div>
-    <div><b>E-mail no fluxo</b>Sem resposta? A automação segue com e-mail e cupom, se você quiser.</div>
-    <div><b>Nova venda</b>O retorno cai no Pré-Vendas e no painel do vendedor.</div>
+  <div class="painel" role="tabpanel" id="marketplaces" aria-labelledby="tab-marketplaces">
+    <h3 class="p-tit">Venda mais nos marketplaces, com lucro de verdade</h3>
+    <p class="p-sub">MultiMarket e MultiRadar.</p>
+    <div class="cards c4">
+      <div class="card"><span class="ic"><svg class="i"><use href="#i-sparkles"/></svg></span><h3>Perguntas com IA</h3><p>Respostas no Mercado Livre com a base de conhecimento que a sua equipe aprova.</p><ul><li>Compatibilidade e dados confirmados do produto</li><li>Indicação de produtos complementares</li><li>Aprovação da equipe ou envio automático</li><li>Frete respondido pela cotação do CRM</li></ul></div>
+      <div class="card"><span class="ic"><svg class="i"><use href="#i-tag"/></svg></span><h3>Preços e lucro</h3><p>Margem real de cada anúncio, já descontando tarifa, frete, imposto e custo.</p><ul><li>Vigia de preço com aviso no celular</li><li>Resultado das vendas por canal</li><li>Envio do preço novo com um clique</li></ul></div>
+      <div class="card"><span class="ic"><svg class="i"><use href="#i-megaphone"/></svg></span><h3>Anúncios pagos</h3><p>Mercado Livre Ads, Meta, Google e TikTok num lugar, só leitura.</p><ul><li>O que vende e o que só consome verba</li><li>ROAS e ACOS por campanha</li><li>Do clique à venda no CRM</li><li>Planejamento do Mercado Livre Ads com IA: estimativas, e a sua equipe cria as campanhas</li></ul></div>
+      <div class="card"><span class="ic"><svg class="i"><use href="#i-package"/></svg></span><h3>Pós-venda automático</h3><p>No Mercado Livre, o comprador recebe resposta logo depois da compra.</p><ul><li>Frete, rastreio e previsão de entrega</li><li>Nota fiscal e instalação</li><li>Defeito abre o chamado de garantia</li></ul></div>
+    </div>
+  </div>
+
+  <div class="painel" role="tabpanel" id="recompra" aria-labelledby="tab-recompra">
+    <h3 class="p-tit">O cliente volta a comprar, sem ninguém precisar lembrar</h3>
+    <p class="p-sub">A SG sabe quando cada cliente vai precisar de novo e dispara a mensagem certa, pelo WhatsApp e por e-mail, com intervalo entre os envios para não parecer spam.</p>
+    <div class="fluxo">
+      <div><b>Venda feita</b>O pedido da loja virtual ou do vendedor entra no CRM com o histórico do cliente.</div>
+      <div><b>Hora de comprar de novo</b>O ciclo de recompra é aprendido com o histórico de compras da loja.</div>
+      <div><b>WhatsApp do vendedor</b>A mensagem sai do número de quem atendeu, com o produto certo.</div>
+      <div><b>E-mail no fluxo</b>Sem resposta? A automação segue com e-mail e cupom, se você quiser.</div>
+      <div><b>Nova venda</b>O retorno cai no Pré-Vendas e no painel do vendedor.</div>
+    </div>
+  </div>
+
+  <div class="painel" role="tabpanel" id="gestao" aria-labelledby="tab-gestao">
+    <h3 class="p-tit">Do anúncio à recompra, com o número de cada etapa</h3>
+    <p class="p-sub">MultiRadar, MultiInsights e MultiCompras. Veja onde o dinheiro entra, onde a venda se perde e o que falta no estoque, sem montar planilha.</p>
+    <div class="fluxo funil">
+      <div><b>Investimento</b>Quanto cada canal recebeu em anúncios.</div>
+      <div><b>Leads</b>Quem chegou, por qual canal e formulário.</div>
+      <div><b>Atendimento</b>Pré-venda e negociação de cada vendedor.</div>
+      <div><b>Venda</b>Custo por venda e retorno de cada canal.</div>
+      <div><b>Recompra</b>Quem voltou a comprar e de onde veio.</div>
+    </div>
+    <div class="cards c4">
+      <div class="card"><span class="ic"><svg class="i"><use href="#i-trend-down"/></svg></span><h3>Perdas do mês</h3><p>Motivo de cada negociação perdida, por produto, marca e vendedor, e o que levar para Compras.</p></div>
+      <div class="card"><span class="ic"><svg class="i"><use href="#i-cart"/></svg></span><h3>Avisos para Compras</h3><p>Ruptura com a quantidade sugerida e perdas por estoque, preço ou prazo num só lugar.</p></div>
+      <div class="card"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><h3>Painel do gestor no celular</h3><p>Os números do dia e da equipe no app, para decidir de qualquer lugar.</p></div>
+      <div class="card"><span class="ic"><svg class="i"><use href="#i-flag"/></svg></span><h3>Começo guiado</h3><p>Cadastro passo a passo com modelos prontos para o seu ramo, e teste grátis nos planos que oferecem.</p></div>
+    </div>
   </div>
 </div></section>
 
-<section class="band" id="gestao"><div class="in">
-  <div class="cab"><span class="tag">MultiRadar, MultiInsights e MultiCompras</span><h2>Do anúncio à recompra, com o número de cada etapa</h2><p>Veja onde o dinheiro entra, onde a venda se perde e o que falta no estoque, sem montar planilha.</p></div>
-  <div class="fluxo funil">
-    <div><b>Investimento</b>Quanto cada canal recebeu em anúncios.</div>
-    <div><b>Leads</b>Quem chegou, por qual canal e formulário.</div>
-    <div><b>Atendimento</b>Pré-venda e negociação de cada vendedor.</div>
-    <div><b>Venda</b>Custo por venda e retorno de cada canal.</div>
-    <div><b>Recompra</b>Quem voltou a comprar e de onde veio.</div>
-  </div>
-  <div class="cards quatro">
-    <div class="card"><div class="ic" style="background:var(--roxo)"></div><h3>Perdas do mês</h3><p>Motivo de cada negociação perdida, por produto, marca e vendedor, e o que levar para Compras.</p></div>
-    <div class="card"><div class="ic" style="background:var(--azul)"></div><h3>Avisos para Compras</h3><p>Ruptura com a quantidade sugerida e perdas por estoque, preço ou prazo num só lugar.</p></div>
-    <div class="card"><div class="ic" style="background:var(--ambar)"></div><h3>Painel do gestor no celular</h3><p>Os números do dia e da equipe no app, para decidir de qualquer lugar.</p></div>
-    <div class="card"><div class="ic" style="background:var(--verde)"></div><h3>Começo guiado</h3><p>Cadastro passo a passo com modelos prontos para o seu ramo, e teste grátis nos planos que oferecem.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="marketplaces"><div class="in">
-  <div class="cab"><span class="tag">MultiMarket e MultiRadar</span><h2>Venda mais nos marketplaces, com lucro de verdade</h2></div>
-  <div class="cards quatro">
-    <div class="card"><div class="ic" style="background:var(--roxo)"></div><h3>Perguntas com IA</h3><p>Respostas no Mercado Livre com a base de conhecimento que a sua equipe aprova.</p><ul><li>Compatibilidade e dados confirmados do produto</li><li>Indicação de produtos complementares</li><li>Aprovação da equipe ou envio automático</li><li>Frete respondido pela cotação do CRM</li></ul></div>
-    <div class="card"><div class="ic" style="background:var(--azul)"></div><h3>Preços e lucro</h3><p>Margem real de cada anúncio, já descontando tarifa, frete, imposto e custo.</p><ul><li>Vigia de preço com aviso no celular</li><li>Resultado das vendas por canal</li><li>Envio do preço novo com um clique</li></ul></div>
-    <div class="card"><div class="ic" style="background:var(--ambar)"></div><h3>Anúncios pagos</h3><p>Mercado Livre Ads, Meta, Google e TikTok num lugar, só leitura.</p><ul><li>O que vende e o que só consome verba</li><li>ROAS e ACOS por campanha</li><li>Do clique à venda no CRM</li><li>Planejamento do Mercado Livre Ads com IA: estimativas, e a sua equipe cria as campanhas</li></ul></div>
-    <div class="card"><div class="ic" style="background:var(--verde)"></div><h3>Pós-venda automático</h3><p>No Mercado Livre, o comprador recebe resposta logo depois da compra.</p><ul><li>Frete, rastreio e previsão de entrega</li><li>Nota fiscal e instalação</li><li>Defeito abre o chamado de garantia</li></ul></div>
-  </div>
-</div></section>
-
-<section class="band nevoa" id="demonstracao"><div class="in">
-  <div class="comeco">
-    <div><b>1. Agende</b>Escolha o melhor dia e horário para ver o sistema funcionando.</div>
-    <div><b>2. Veja no seu negócio</b>A demonstração mostra os sistemas que fazem sentido para a sua operação.</div>
-    <div><b>3. Comece</b>Implantação e acompanhamento grátis, com endereço próprio para a empresa.</div>
-  </div>
-  <div class="demo band" style="padding-bottom:0">
+<section class="band" id="demonstracao"><div class="in">
+  <div class="demo">
     <div>
       <span class="tag">Demonstração</span>
       <h2>Veja a SG funcionando na sua empresa</h2>
       <p>Agende uma demonstração por vídeo com a nossa equipe, no dia e horário que você escolher. Sem compromisso: ao enviar, a conversa abre no WhatsApp comercial com os seus dados prontos.</p>
-      <ul class="ok"><li>Os sistemas que interessam à sua empresa</li><li>Dúvidas sobre implantação e integrações</li><li>Valores do plano montado para você</li></ul>
+      <ol class="comeco">
+        <li><b>Agende</b>Escolha o melhor dia e horário para ver o sistema funcionando.</li>
+        <li><b>Veja no seu negócio</b>A demonstração mostra os sistemas que fazem sentido para a sua operação.</li>
+        <li><b>Comece</b>Implantação e acompanhamento grátis, com endereço próprio para a empresa.</li>
+      </ol>
+      <p class="ok-tit">Na conversa:</p>
+      <ul class="ok"><li><svg class="i i-sm"><use href="#i-check"/></svg>Os sistemas que interessam à sua empresa</li><li><svg class="i i-sm"><use href="#i-check"/></svg>Dúvidas sobre implantação e integrações</li><li><svg class="i i-sm"><use href="#i-check"/></svg>Valores do plano montado para você</li></ul>
     </div>
     <form id="form" novalidate>
       <label>Nome<input id="d-nome" required autocomplete="name"></label>
       <label>Empresa<input id="d-empresa" required autocomplete="organization"></label>
-      <label>WhatsApp<input id="d-whats" required inputmode="tel" placeholder="(49) 99999-9999"></label>
+      <label>WhatsApp<input id="d-whats" required inputmode="tel" autocomplete="tel" placeholder="(49) 99999-9999"></label>
       <label>E-mail<input id="d-email" type="email" autocomplete="email"></label>
       <label class="full">Segmento<select id="d-seg"><option>Autopeças e máquinas</option><option>Varejo e e-commerce</option><option>Indústria e distribuição</option><option>Farmácia</option><option>Moda</option><option>Outro</option></select></label>
-      <div class="full"><label style="margin-bottom:8px">Interesse</label><div class="chips">
-        <label><input type="checkbox" checked> WhatsApp e vendas</label><label><input type="checkbox"> Fretes</label><label><input type="checkbox"> Marketplaces</label><label><input type="checkbox"> Marketing e IA</label></div></div>
+      <fieldset class="full"><legend>Interesse</legend><div class="chips">
+        <label><input type="checkbox" checked> WhatsApp e vendas</label><label><input type="checkbox"> Fretes</label><label><input type="checkbox"> Marketplaces</label><label><input type="checkbox"> Marketing e IA</label></div></fieldset>
       <label>Melhor dia<input id="d-dia" type="date"></label>
       <label>Período<select id="d-per"><option>Manhã</option><option>Tarde</option></select></label>
-      <button class="btn b-roxo full" type="submit">Agendar demonstração</button>
-      <p class="feito" id="feito" hidden></p>
+      <button class="btn btn-pri full" type="submit">Agendar demonstração</button>
+      <p class="feito" id="feito" role="status" hidden></p>
     </form>
   </div>
 </div></section>
 
-<section class="band" id="planos"><div class="in">
+<section class="band nevoa" id="planos"><div class="in">
   <div class="cab"><span class="tag">Planos</span><h2>Pague só pelos sistemas que usar</h2><p>Monte o seu com os sistemas que a sua empresa precisa, escolha um kit ou o completo. Implantação e acompanhamento grátis em todos os planos. O cadastro é guiado, com modelos prontos para o seu ramo.</p></div>
   <div class="planos" id="planos-lista">
-    <article class="plano"><h3>Planos sob medida</h3><p>Usuários, números de WhatsApp e módulos de acordo com a sua operação.</p><a class="btn b-roxo" href="#demonstracao">Consultar valores</a></article>
+    <article class="plano"><h3>Planos sob medida</h3><p>Usuários, números de WhatsApp e módulos de acordo com a sua operação.</p><div class="plano-botoes"><a class="btn btn-pri" href="#demonstracao">Consultar valores</a></div></article>
   </div>
+  <div class="cmp" id="cmp" hidden><h3>Compare o que cada plano inclui</h3><div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparação dos planos"><table id="cmp-tab"></table></div></div>
   <p class="planos-nota">A inteligência artificial usa a chave da sua empresa (Google Gemini ou Anthropic Claude): o consumo é cobrado direto pelo provedor de IA, sem intermediário.</p>
   <p class="planos-nota">Consultoria em Marketing, CRM, Marketplaces e E-commerce: contratação à parte, negociada com você. <a href="#demonstracao">Fale com a gente</a>.</p>
 </div></section>
 
 <section class="band" id="perguntas"><div class="in">
   <div class="cab"><h2>Perguntas</h2><p>O que perguntam antes de fechar.</p></div>
+  <div class="faq">
   <details><summary>Preciso trocar o meu número de WhatsApp?</summary><p>Não. O sistema conecta o número que a sua empresa já divulga, lendo o QR Code no celular, como no WhatsApp Web. Vários atendentes usam o mesmo número.</p></details>
   <details><summary>Meus dados ficam misturados com os de outras empresas?</summary><p>Não. Cada empresa só enxerga os próprios dados, com endereço próprio e acesso por perfil, e os dados têm backup. A base de leads pode ser exportada em planilha quando você quiser.</p></details>
   <details><summary>A inteligência artificial pode responder errado ao meu cliente?</summary><p>Ela responde com a base de conhecimento e as regras que a sua equipe aprova. Você escolhe se a resposta passa pela equipe antes de sair ou se vai sozinha só quando a confiança é alta; sem informação confirmada, a pergunta fica para uma pessoa.</p></details>
@@ -285,20 +326,23 @@
   <details><summary>Posso usar o domínio da minha empresa?</summary><p>Sim. A empresa recebe um endereço na plataforma e pode usar também um domínio próprio, como crm.suaempresa.com.br, com certificado de segurança.</p></details>
   <details><summary>Como funciona a cobrança?</summary><p>Mensalidade paga por Pix, boleto ou cartão: a soma dos sistemas que você escolheu, ou o valor do kit ou do completo. Implantação e acompanhamento não são cobrados.</p></details>
   <details><summary>Cada vendedor vê todas as conversas?</summary><p>Não necessariamente. Os perfis definem o que cada pessoa acessa: só as próprias conversas, as da equipe ou todas.</p></details>
+  </div>
 </div></section>
 
-<section class="band" id="contato" style="padding-top:0"><div class="in"><div class="final">
+<section class="band" id="contato"><div class="in"><div class="final dark">
   <h2>Comece hoje a crescer com a SG Multiconecta</h2>
-  <div class="cta" id="contato-acoes"><a class="btn b-ambar" href="#demonstracao">Agendar demonstração</a><a class="btn b-vidro" data-link="signup" href="https://crm.sgmulticonecta.com.br/cadastro">Criar minha conta</a></div>
+  <div class="cta" id="contato-acoes"><a class="btn btn-pri" href="#demonstracao">Agendar demonstração</a><a class="btn btn-sec" data-link="signup" href="https://crm.sgmulticonecta.com.br/cadastro">Criar minha conta</a></div>
 </div></div></section>
+</main>
 
-<footer class="rodape"><div class="in">
-  <div><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta"><p style="margin:0;max-width:34ch">A plataforma que conecta vendas, logística e marketing.</p></div>
-  <div><b>Soluções</b><a href="#solucoes">Vendas</a><a href="#fretes">Logística e fretes</a><a href="#marketplaces">Marketplaces</a></div>
-  <div><b>Empresa</b><a href="#demonstracao">Demonstração</a><a href="#perguntas">Perguntas</a><a data-link="login" href="https://crm.sgmulticonecta.com.br/login">Área do cliente</a></div>
-  <div><b>Contato</b><div class="rodape-links" id="rodape-contato"></div><a href="#demonstracao">Agendar demonstração</a><span>© <span id="ano">2026</span> SG Multiconecta</span></div>
+<footer class="rodape dark"><div class="in">
+  <div class="rd-marca"><img src="/img/sg-logo-negativo.svg" alt="SG Multiconecta" width="104" height="36" loading="lazy" decoding="async"><p>A plataforma que conecta vendas, logística e marketing.</p></div>
+  <div><b>Soluções</b><a href="#solucoes">Vendas</a><a href="#fretes">Logística e fretes</a><a href="#marketplaces">Marketplaces</a><a href="#novidades">Novidades</a></div>
+  <div><b>Empresa</b><a href="#demonstracao">Demonstração</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a><a data-link="login" href="https://crm.sgmulticonecta.com.br/login">Área do cliente</a><a data-link="privacidade" href="https://crm.sgmulticonecta.com.br/privacidade">Política de privacidade</a></div>
+  <div class="rd-contato"><b>Contato</b><div class="rodape-links" id="rodape-contato"></div><a href="#demonstracao">Agendar demonstração</a></div>
+  <p class="rd-copy">© <span id="ano">2026</span> SG Multiconecta</p>
 </div></footer>
 
-    <script src="/site.js?v=2.0.16" defer></script>
+    <script src="/site.js?v=2.0.67" defer></script>
   </body>
 </html>
