@@ -379,7 +379,11 @@ export class CertificadosController {
   }
 }
 
-/** Primeiros passos do cliente novo (checklist na tela inicial do administrador da empresa). */
+class RamoDto {
+  @IsString() @MaxLength(30) ramo!: string
+}
+
+/** Cadastro guiado do cliente novo (cartão na tela inicial do administrador) e os modelos por ramo. */
 @ApiTags('Plataforma')
 @Controller('primeiros-passos')
 export class PrimeirosPassosController {
@@ -394,6 +398,22 @@ export class PrimeirosPassosController {
   @HttpCode(200)
   dismiss(@CurrentUser() user: AuthUser) {
     return this.svc.dismiss(user)
+  }
+
+  @Get('ramo')
+  ramo(@CurrentUser() user: AuthUser) {
+    return this.svc.ramo(user)
+  }
+
+  @Get('ramo/previa')
+  preview(@CurrentUser() user: AuthUser, @Query('ramo') ramo: string) {
+    return this.svc.preview(user, String(ramo ?? ''))
+  }
+
+  @Post('ramo')
+  @HttpCode(200)
+  applyRamo(@CurrentUser() user: AuthUser, @Body() dto: RamoDto, @ReqContext() ctx: RequestCtx) {
+    return this.svc.applyRamo(user, dto.ramo, ctx)
   }
 }
 

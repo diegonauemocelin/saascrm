@@ -23,6 +23,8 @@ export interface EmailTemplate {
   /** Desenho resumido para a miniatura da galeria (de cima para baixo). */
   sketch: ('banner' | 'faixa' | 'titulo' | 'texto' | 'cards' | 'produtos' | 'botao' | 'whats' | 'imagem' | 'video' | 'carrinho')[]
   blocks: (phone: string) => Block[]
+  /** Modelo de um ramo (Primeiros passos › Escolher o ramo): aparece primeiro para as empresas desse ramo. */
+  ramos?: string[]
 }
 
 const titulo = (html: string, extra: Partial<Extract<Block, { type: 'titulo' }>> = {}): Block => ({ type: 'titulo', html, align: 'left', color: DK, ...extra })
@@ -221,3 +223,199 @@ export const EMAIL_TEMPLATES: EmailTemplate[] = [
     ],
   },
 ]
+
+/**
+ * Modelos por ramo (oficina, autopeças, varejo, serviços, distribuidor): mesmos blocos e cores dos modelos gerais, com
+ * os textos do segmento. Preço, prazo e condição ficam entre colchetes para a empresa preencher.
+ */
+export const RAMO_EMAIL_TEMPLATES: EmailTemplate[] = [
+  {
+    id: 'ramo-oficina-revisao',
+    name: 'Lembrete de revisão',
+    purpose: 'Oficina: chamar o cliente para a revisão do veículo',
+    subject: '{primeiro_nome}, está na hora da revisão do seu veículo',
+    preheader: 'Agende pelo WhatsApp e evite surpresas na estrada.',
+    sketch: ['faixa', 'titulo', 'texto', 'cards', 'whats'],
+    ramos: ['oficina'],
+    blocks: (phone) => [
+      faixa('REVISÃO EM DIA', Y, BK, 22),
+      titulo('{primeiro_nome}, que tal agendar a revisão?', { size: 24 }),
+      texto('A revisão periódica evita gastos maiores e deixa o veículo seguro. Confira o que verificamos:'),
+      cards([
+        ['🛢️ Óleo e filtros', '[Itens da troca]'],
+        ['🛞 Freios e suspensão', '[Itens verificados]'],
+        ['🔋 Parte elétrica', '[Itens verificados]'],
+      ]),
+      texto('Valores e horários: <strong>[condições da oficina]</strong>', { align: 'center' }),
+      whats(phone, 'Agendar pelo WhatsApp'),
+    ],
+  },
+  {
+    id: 'ramo-oficina-viagem',
+    name: 'Checklist de viagem',
+    purpose: 'Oficina: antes de feriados e férias',
+    subject: 'Vai viajar, {primeiro_nome}? Faça o checklist antes',
+    preheader: 'Pneus, freios, luzes e fluidos conferidos.',
+    sketch: ['banner', 'titulo', 'texto', 'cards', 'botao', 'whats'],
+    ramos: ['oficina'],
+    blocks: (phone) => [
+      banner('Foto de um veículo na estrada'),
+      titulo('Checklist de viagem', { size: 24 }),
+      texto('Antes de pegar a estrada, confira os itens de segurança com a nossa equipe.'),
+      cards([
+        ['✅ Pneus e estepe', 'Calibragem e desgaste.'],
+        ['✅ Freios e luzes', 'Pastilhas, fluido e lâmpadas.'],
+        ['✅ Fluidos', 'Óleo, arrefecimento e limpador.'],
+      ]),
+      botao('Ver horários'),
+      whats(phone, 'Agendar o checklist'),
+    ],
+  },
+  {
+    id: 'ramo-autopecas-destaque',
+    name: 'Peça em destaque',
+    purpose: 'Autopeças: peça ou linha em evidência',
+    subject: '{primeiro_nome}, [nome da peça] para o seu veículo',
+    preheader: 'Confira a aplicação e peça o orçamento pelo WhatsApp.',
+    sketch: ['banner', 'titulo', 'texto', 'cards', 'produtos', 'whats'],
+    ramos: ['autopecas'],
+    blocks: (phone) => [
+      banner('Foto da peça'),
+      titulo('[Nome da peça]', { size: 26 }),
+      texto('Para que serve, quando trocar e por que escolher esta marca. Até 3 linhas.'),
+      cards([
+        ['🚗 Aplicação', '[Veículos, anos e motores]'],
+        ['🏷️ Código', '[Código de referência]. Confira antes de comprar.'],
+      ]),
+      produtos(),
+      whats(phone, 'Confirmar a aplicação no WhatsApp'),
+    ],
+  },
+  {
+    id: 'ramo-autopecas-troca',
+    name: 'Lembrete de troca',
+    purpose: 'Autopeças: óleo, filtros e itens de desgaste',
+    subject: '{primeiro_nome}, lembrete de troca de [item]',
+    preheader: 'Manutenção em dia evita gastos maiores.',
+    sketch: ['titulo', 'texto', 'cards', 'botao', 'whats'],
+    ramos: ['autopecas'],
+    blocks: (phone) => [
+      titulo('Hora de trocar [item]?', { align: 'center', size: 24 }),
+      texto('Pela data da sua última compra, a troca pode estar próxima. Confira a recomendação do fabricante do seu veículo.', { align: 'center' }),
+      cards([
+        ['🛢️ [Item 1]', '[Quando trocar]'],
+        ['🧰 [Item 2]', '[Quando trocar]'],
+      ]),
+      botao('Ver na loja'),
+      whats(phone, 'Pedir orçamento'),
+    ],
+  },
+  {
+    id: 'ramo-varejo-novidades',
+    name: 'Novidades da loja',
+    purpose: 'Varejo: produtos novos ou coleção',
+    subject: 'Chegou novidade, {primeiro_nome}',
+    preheader: 'Veja o que acabou de chegar na loja.',
+    sketch: ['banner', 'titulo', 'texto', 'produtos', 'botao', 'whats'],
+    ramos: ['varejo'],
+    blocks: (phone) => [
+      banner('Foto dos produtos novos'),
+      titulo('Novidades na [nome da loja]', { align: 'center', size: 26 }),
+      texto('Texto curto sobre a coleção ou os produtos que chegaram.', { align: 'center' }),
+      produtos(),
+      botao('Ver todas as novidades', true),
+      whats(phone),
+    ],
+  },
+  {
+    id: 'ramo-varejo-aniversario',
+    name: 'Aniversário do cliente',
+    purpose: 'Varejo: mensagem no mês do aniversário',
+    subject: 'Feliz aniversário, {primeiro_nome}!',
+    preheader: 'Preparamos uma surpresa para você.',
+    sketch: ['faixa', 'titulo', 'texto', 'botao', 'whats'],
+    ramos: ['varejo'],
+    blocks: (phone) => [
+      faixa('FELIZ ANIVERSÁRIO!', Y, BK, 24),
+      titulo('{primeiro_nome}, este mês é seu', { align: 'center', size: 24 }),
+      texto('[Presente ou condição especial de aniversário, se a loja oferecer]. Válido até [data].', { align: 'center' }),
+      botao('Aproveitar'),
+      whats(phone),
+    ],
+  },
+  {
+    id: 'ramo-servicos-proposta',
+    name: 'Retorno da proposta',
+    purpose: 'Serviços: lembrar quem recebeu a proposta',
+    subject: '{primeiro_nome}, ficou alguma dúvida na proposta?',
+    preheader: 'Podemos ajustar o que for preciso.',
+    sketch: ['titulo', 'texto', 'cards', 'whats'],
+    ramos: ['servicos'],
+    blocks: (phone) => [
+      titulo('Ficou alguma dúvida?', { size: 24 }),
+      texto('{primeiro_nome}, enviamos a proposta de [serviço] em [data]. Se quiser ajustar o escopo ou o prazo, é só responder.'),
+      cards([
+        ['📋 Escopo', '[Resumo do que está incluído]'],
+        ['📅 Próximo passo', '[Visita, reunião ou início do serviço]'],
+      ]),
+      whats(phone, 'Conversar no WhatsApp'),
+    ],
+  },
+  {
+    id: 'ramo-servicos-satisfacao',
+    name: 'Pesquisa de satisfação',
+    purpose: 'Serviços: depois do atendimento concluído',
+    subject: 'Como foi o nosso atendimento, {primeiro_nome}?',
+    preheader: 'Sua opinião leva menos de 1 minuto.',
+    sketch: ['titulo', 'texto', 'botao', 'whats'],
+    ramos: ['servicos', 'oficina'],
+    blocks: (phone) => [
+      titulo('Como foi o nosso atendimento?', { align: 'center', size: 24 }),
+      texto('{primeiro_nome}, obrigado pela confiança. Conte para a gente como foi: sua opinião ajuda a melhorar.', { align: 'center' }),
+      botao('Responder a pesquisa'),
+      whats(phone, 'Falar com a gente'),
+    ],
+  },
+  {
+    id: 'ramo-distribuidor-lancamentos',
+    name: 'Lançamentos para revendas',
+    purpose: 'Distribuidor: novidades do catálogo',
+    subject: 'Lançamentos do mês para a sua loja',
+    preheader: 'Veja as novidades do catálogo e faça o pedido.',
+    sketch: ['banner', 'titulo', 'texto', 'produtos', 'cards', 'whats'],
+    ramos: ['distribuidor'],
+    blocks: (phone) => [
+      banner('Arte dos lançamentos'),
+      titulo('Lançamentos do mês', { size: 26 }),
+      texto('{primeiro_nome}, confira os produtos novos do catálogo para a [nome da loja do cliente].'),
+      produtos(),
+      cards([
+        ['📦 Pedido mínimo', '[Valor ou quantidade]'],
+        ['🚚 Entrega', '[Prazo por região]'],
+      ]),
+      whats(phone, 'Falar com o representante'),
+    ],
+  },
+  {
+    id: 'ramo-distribuidor-reposicao',
+    name: 'Reposição de estoque',
+    purpose: 'Distribuidor: lembrar a revenda de repor',
+    subject: '{primeiro_nome}, hora de repor o estoque?',
+    preheader: 'Os itens que a sua loja mais compra.',
+    sketch: ['titulo', 'texto', 'produtos', 'botao', 'whats'],
+    ramos: ['distribuidor'],
+    blocks: (phone) => [
+      titulo('Hora de repor o estoque?', { size: 24 }),
+      texto('Separamos os itens que a sua loja mais compra. Faça o pedido com antecedência para não ficar sem.'),
+      produtos(),
+      botao('Fazer o pedido'),
+      whats(phone, 'Pedir pelo WhatsApp'),
+    ],
+  },
+]
+
+/** Modelos da galeria: os do ramo da empresa primeiro (sem ramo escolhido, todos os do segmento vão ao fim). */
+export function templatesFor(ramo: string | null): EmailTemplate[] {
+  const own = ramo ? RAMO_EMAIL_TEMPLATES.filter((t) => t.ramos?.includes(ramo)) : []
+  return ramo ? [...own, ...EMAIL_TEMPLATES] : [...EMAIL_TEMPLATES, ...RAMO_EMAIL_TEMPLATES]
+}

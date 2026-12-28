@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger, NotFoundException, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common'
+import { BadRequestException, Injectable, Logger, type OnApplicationBootstrap, type OnModuleDestroy, NotFoundException, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common'
 import { timingSafeEqual } from 'node:crypto'
 import { AuditService } from '../audit/audit.service'
 import { passwordProblems } from '../auth/password'
@@ -11,7 +11,7 @@ import { MailService } from '../settings/mail.service'
 import { SettingsService } from '../settings/settings.service'
 import { AsaasClient, type AsaasPayment, brDate, isPaid, paidUntilAfter, paymentStatus } from './asaas'
 import { PlataformaService } from './plataforma.service'
-import { avulsoTotal, chosenSystems, cleanSlug, isComplete, STATUS_LABEL, SYSTEMS, type TenantStatus, validDocument } from './sistemas'
+import { avulsoTotal, chosenSystems, cleanSlug, isComplete, needsTrialSubscription, STATUS_LABEL, SYSTEMS, type TenantStatus, validDocument } from './sistemas'
 
 export interface SignupInput {
   company: string
@@ -31,8 +31,11 @@ export interface SignupInput {
  * de pagamento (webhook) que liberam o acesso, e a tela da assinatura para a empresa.
  */
 @Injectable()
-export class CobrancaService {
+export class CobrancaService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(CobrancaService.name)
+  private timer: NodeJS.Timeout | null = null
+  private firstRun: NodeJS.Timeout | null = null
+  private retrying = false
 
   constructor(
     private readonly prisma: PrismaService,
@@ -42,6 +45,58 @@ export class CobrancaService {
     private readonly mail: MailService,
     private readonly settings: SettingsService,
   ) {}
+
+  onApplicationBootstrap() {
+    this.timer = setInterval(() => void this.retryTrialSubscriptions(), 3_600_000)
+    this.timer.unref()
+    this.firstRun = setTimeout(() => void this.retryTrialSubscriptions(), 120_000)
+    this.firstRun.unref()
+  }
+
+  onModuleDestroy() {
+    if (this.timer) clearInterval(this.timer)
+    if (this.firstRun) clearTimeout(this.firstRun)
+  }
+
+  /**
+   * Venda sem atendimento: quem se cadastrou sozinho em teste grátis precisa da assinatura no Asaas para a cobrança sair
+   * sozinha no fim do teste. Se o Asaas falhou no cadastro, tenta de novo a cada hora, só para empresas do cadastro
+   * público (as criadas pela plataforma seguem com a cobrança combinada por ela), com mensalidade acima de zero e com o
+   * teste ainda correndo: teste já vencido e abandonado nunca ganha assinatura nem cobrança.
+   */
+  async retryTrialSubscriptions() {
+    if (!this.client() || this.retrying) return
+    this.retrying = true
+    try {
+      const signups = await this.prisma.auditLog.findMany({
+        where: { action: 'plataforma.cadastro', entity: 'tenant', entityId: { not: null } },
+        select: { entityId: true },
+        distinct: ['entityId'],
+      })
+      const ids = signups.map((a) => a.entityId).filter((id): id is string => !!id)
+      if (!ids.length) return
+      const rows = await this.prisma.tenant.findMany({
+        where: { id: { in: ids }, status: 'TESTE', isPlatform: false, isDemo: false, asaasSubscriptionId: null, document: { not: null }, trialEndsAt: { gt: new Date() } },
+        select: { id: true, name: true, status: true, isPlatform: true, isDemo: true, asaasSubscriptionId: true, document: true, trialEndsAt: true, extraSystems: true, plan: { select: { name: true, priceCents: true } } },
+        orderBy: { createdAt: 'desc' },
+        take: 50,
+      })
+      for (const t of rows) {
+        if (!needsTrialSubscription({ ...t, selfSignup: true })) continue
+        try {
+          if ((await this.monthly(t)).cents <= 0) continue
+          await this.ensureSubscription(t.id)
+          this.logger.log(`Assinatura no Asaas criada para ${t.name} (teste grátis do cadastro).`)
+        } catch (err) {
+          this.logger.warn(`Assinatura de ${t.name} ainda não criada no Asaas: ${(err as Error).message}`)
+        }
+      }
+    } catch (err) {
+      this.logger.warn(`Revisão das assinaturas em teste: ${(err as Error).message}`)
+    } finally {
+      this.retrying = false
+    }
+  }
 
   private client() {
     if (!env.asaasApiKey) return null
@@ -174,7 +229,7 @@ export class CobrancaService {
       trialDays,
       payUrl,
       message: trialDays
-        ? `Pronto! Seu teste grátis de ${trialDays} dias começou. Entre em ${r.url} com o seu e-mail e a senha que você criou.`
+        ? `Pronto! Seu teste grátis de ${trialDays} dias começou. Entre em ${r.url} com o seu e-mail e a senha que você criou.${cents > 0 && !billingError ? ' A primeira mensalidade vence no fim do teste; o link de pagamento fica em Assinatura, dentro do sistema.' : ''}`
         : billingError
           ? `Empresa cadastrada. A cobrança da primeira mensalidade não foi gerada agora (${billingError}); a SG Multiconecta vai entrar em contato.`
           : 'Empresa cadastrada. Pague a primeira mensalidade para liberar o acesso: assim que o pagamento for confirmado, você já pode entrar.',

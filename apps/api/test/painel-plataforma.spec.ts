@@ -41,10 +41,11 @@ describe('painel da plataforma', () => {
 
 describe('primeiros passos', () => {
   it('cada passo conferido pelos dados da empresa', () => {
-    const none = onboardingSteps({ whatsappConnected: 0, whatsappNumbers: 0, users: 1, contacts: 0 })
-    expect(none.map((s) => s.done)).toEqual([false, false, false])
-    const all = onboardingSteps({ whatsappConnected: 1, whatsappNumbers: 1, users: 3, contacts: 10 })
-    expect(all.map((s) => s.done)).toEqual([true, true, true])
-    expect(onboardingSteps({ whatsappConnected: 0, whatsappNumbers: 1, users: 1, contacts: 0 })[0]!.text).toContain('QR Code')
+    const base = { ramo: null, logo: false, users: 1, whatsappConnected: 0, whatsappNumbers: 0, contacts: 0, forms: 0, trackingEnabled: false, trackingVisits: 0 }
+    const none = onboardingSteps(base)
+    expect(none.every((s) => !s.done)).toBe(true)
+    const all = onboardingSteps({ ramo: 'varejo', logo: true, users: 3, whatsappConnected: 1, whatsappNumbers: 1, contacts: 10, forms: 1, trackingEnabled: true, trackingVisits: 5 })
+    expect(all.every((s) => s.done)).toBe(true)
+    expect(onboardingSteps({ ...base, whatsappNumbers: 1 }).find((s) => s.key === 'whatsapp')!.text).toContain('QR Code')
   })
 })

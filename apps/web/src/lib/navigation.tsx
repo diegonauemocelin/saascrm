@@ -74,7 +74,7 @@ import {
   RefreshCcwDotIcon,
   BellIcon,
   PieChartIcon,
-  TicketPercentIcon, SparklesIcon, PlugZapIcon, StethoscopeIcon, ScaleIcon } from 'lucide-react'
+  TicketPercentIcon, SparklesIcon, PlugZapIcon, StethoscopeIcon, ScaleIcon, TrendingDownIcon, RefreshCcwIcon } from 'lucide-react'
 import type { Action } from './types'
 
 export interface NavItem {
@@ -134,8 +134,10 @@ export const NAVIGATION: NavGroup[] = [
     title: 'Atendimento Comercial',
     items: [
       { title: 'Pré-Vendas', to: '/pre-vendas', icon: HeadsetIcon, module: 'pre_vendas' },
+      { title: 'Perdas do mês', to: '/pre-vendas/perdas', icon: TrendingDownIcon, module: 'pre_vendas' },
       { title: 'Pós-Vendas', to: '/pos-vendas', icon: ClipboardListIcon, module: 'pos_vendas' },
       { title: 'Recompra (frota)', to: '/pos-vendas/recompra', icon: TractorIcon, module: 'pos_vendas' },
+      { title: 'Recompra (loja)', to: '/pos-vendas/recompra-loja', icon: RefreshCcwIcon, module: 'pos_vendas' },
       { title: 'Garantia e devoluções', to: '/pos-vendas/garantia', icon: ShieldAlertIcon, module: 'garantia' },
       { title: 'Busca de leads', to: '/atendimento/busca-de-leads', icon: SearchCheckIcon, module: 'prospeccao' },
       { title: 'Análise das perdas (IA)', to: '/atendimento/perdas-ia', icon: SparklesIcon, anyOf: ['mi_relatorios', 'cadastros'] },

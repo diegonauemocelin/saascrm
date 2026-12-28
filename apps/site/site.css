@@ -265,3 +265,17 @@ details p{margin:10px 0 0;max-width:780px}
 .rodape .rodape-contato{display:inline-flex;align-items:center;gap:8px;margin:0;max-width:100%;overflow-wrap:anywhere}
 .rodape-contato svg{width:18px;height:18px;flex:none}
 .rodape-whatsapp svg{color:#25d366}.rodape-instagram svg{color:#e1306c}.rodape-email svg{color:var(--ambar)}
+/* novidades por sistema, funil e cartões em 2x2 */
+.novos-cab{margin-top:clamp(48px,6vw,88px)}
+.novos-cab+.novos{margin-top:0}
+.novo .sel{white-space:nowrap}
+.cards.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.cards.quatro{grid-template-columns:minmax(0,1fr)}}
+.funil{margin:0 0 24px}
+.funil div{border-top:4px solid var(--roxo)}
+.funil div:nth-child(2){border-top-color:var(--lilas)}
+.funil div:nth-child(3){border-top-color:var(--azul)}
+.funil div:nth-child(4){border-top-color:var(--ambar)}
+.funil div:nth-child(5){border-top-color:var(--verde)}
+@media(max-width:520px){.funil{grid-template-columns:minmax(0,1fr)}}
+.menu>a,.menu>div>button,.acoes .btn{white-space:nowrap}

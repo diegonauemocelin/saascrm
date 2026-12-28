@@ -56,6 +56,9 @@ interface AiSettings {
   frete_preferidas?: string[]
   posvenda_frete?: boolean
   posvenda_rastreio?: boolean
+  posvenda_nf?: boolean
+  posvenda_instalacao?: boolean
+  posvenda_garantia?: boolean
   frete_origem_cep?: string
 }
 interface KeyStatus {
@@ -148,8 +151,10 @@ const useConfig = () => useQuery({ queryKey: ['assist-config'], queryFn: () => a
 
 function SettingsForm({ part }: { part: 'respostas' | 'motor' }) {
   const qc = useQueryClient()
-  const { can } = useAuth()
+  const { can, me } = useAuth()
   const edit = can('assist_config', 'edit')
+  // Chamado de garantia só com o módulo Garantia no plano (sistema MultiVendas).
+  const hasWarranty = !!me?.modules.some((m) => m.key === 'garantia')
   const q = useConfig()
   const [s, setS] = useState<AiSettings | null>(null)
   const [saving, setSaving] = useState(false)
@@ -174,9 +179,9 @@ function SettingsForm({ part }: { part: 'respostas' | 'motor' }) {
       setSaving(false)
     }
   }
-  const toggle = (k: keyof AiSettings, label: string, hint?: string) => (
+  const toggle = (k: keyof AiSettings, label: string, hint?: string, off = false) => (
     <label className="flex items-start gap-3 text-sm">
-      <Switch checked={s[k] as boolean} onCheckedChange={(v) => set(k, v as never)} disabled={!edit} className="mt-0.5" />
+      <Switch checked={!off && (s[k] as boolean)} onCheckedChange={(v) => set(k, v as never)} disabled={!edit || off} className="mt-0.5" />
       <span>
         {label}
         {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
@@ -400,6 +405,9 @@ function SettingsForm({ part }: { part: 'respostas' | 'motor' }) {
         <CardContent className="space-y-3">
           {toggle('posvenda_frete', 'Frete a combinar: com o CEP na mensagem, mandar as 3 opções da cotação do CRM (saindo da matriz); sem CEP, pedir o CEP')}
           {toggle('posvenda_rastreio', 'Quando chega: achar o envio da venda nos fretes do CRM e mandar transportadora, código de rastreio e previsão')}
+          {toggle('posvenda_nf', 'Nota fiscal: explicar onde a nota fica no Mercado Livre (Minhas compras › detalhe do pedido)')}
+          {toggle('posvenda_instalacao', 'Como instalar: mandar o artigo de instalação da base de conhecimento do produto; sem artigo, pedir marca e modelo do produto')}
+          {toggle('posvenda_garantia', 'Defeito, produto errado, avaria ou troca: abrir chamado em Garantia e devoluções (um por pedido) e responder com o número do chamado', hasWarranty ? undefined : 'Requer o MultiVendas (módulo Garantia e devoluções).', !hasWarranty)}
         </CardContent>
       </Card>
       <Card>
