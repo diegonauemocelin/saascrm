@@ -63,6 +63,8 @@ img{display:block;max-width:100%;height:auto}
 .bt-menu[aria-expanded=true] .fe{display:block}
 .menu-cel{position:fixed;left:0;right:0;top:calc(var(--topo) + env(safe-area-inset-top,0px));bottom:0;background:var(--ink);overflow-y:auto;padding-block:8px 32px;border-top:1px solid rgba(255,255,255,.08)}
 .menu-cel[hidden]{display:none}
+/* backdrop-filter faz o menu fixo ficar preso dentro do topo: tira enquanto o menu está aberto */
+.topo.menu-aberto{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ink)}
 .menu-cel a:not(.btn){display:flex;align-items:center;gap:12px;padding:12px 0;color:#fff;text-decoration:none;font-weight:700;font-size:var(--t-lg);border-bottom:1px solid rgba(255,255,255,.08)}
 .menu-cel a .i{color:var(--lilas)}
 .mc-tit{margin:24px 0 4px;font-size:var(--t-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2)}

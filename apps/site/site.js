@@ -126,15 +126,15 @@ document.documentElement.classList.add('js')
   document.addEventListener('click', (e) => { if (!mega.contains(e.target) || e.target.closest('a')) fechaMega() })
 
   // Menu no celular (abaixo de 1020 px).
-  const btMenu = document.getElementById('bt-menu'), menuCel = document.getElementById('menu-cel')
+  const btMenu = document.getElementById('bt-menu'), menuCel = document.getElementById('menu-cel'), topoEl = document.querySelector('.topo')
   function fechaMenu() {
     if (menuCel.hidden) return
-    menuCel.hidden = true; btMenu.setAttribute('aria-expanded', 'false'); btMenu.setAttribute('aria-label', 'Abrir o menu'); document.body.style.overflow = ''
+    menuCel.hidden = true; topoEl.classList.remove('menu-aberto'); btMenu.setAttribute('aria-expanded', 'false'); btMenu.setAttribute('aria-label', 'Abrir o menu'); document.body.style.overflow = ''
   }
   btMenu.addEventListener('click', (e) => {
     e.stopPropagation()
     if (!menuCel.hidden) { fechaMenu(); return }
-    menuCel.hidden = false; btMenu.setAttribute('aria-expanded', 'true'); btMenu.setAttribute('aria-label', 'Fechar o menu'); document.body.style.overflow = 'hidden'
+    menuCel.hidden = false; topoEl.classList.add('menu-aberto'); btMenu.setAttribute('aria-expanded', 'true'); btMenu.setAttribute('aria-label', 'Fechar o menu'); document.body.style.overflow = 'hidden'
     const primeiro = menuCel.querySelector('a'); if (primeiro) primeiro.focus({ preventScroll: true })
   })
   document.addEventListener('keydown', (e) => {
