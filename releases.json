@@ -2,6 +2,69 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.66",
+      "date": "2026-12-28",
+      "title": "Primeiros passos e modelos por ramo, planejamento do ML Ads com IA, recompra, perdas e ruptura e painel do gestor",
+      "changes": [
+        {
+          "type": "novo",
+          "text": "Primeiros passos: a empresa nova é guiada em 7 passos (ramo, logo, equipe, WhatsApp, contatos, formulário e rastreamento do site), com a porcentagem feita."
+        },
+        {
+          "type": "novo",
+          "text": "Modelos por ramo (oficina, autopeças, varejo, serviços, distribuidor e outro): tipos de cliente, motivos de perda, respostas rápidas, formulário e automação de boas-vindas prontos, com prévia antes de aplicar."
+        },
+        {
+          "type": "novo",
+          "text": "Mercado Livre Ads › Planejamento com IA: o Gemini sugere como dividir o investimento diário em campanhas com produtos, orçamento, ROAS e ACOS alvo e receita estimada. O sistema não cria nem altera campanhas."
+        },
+        {
+          "type": "novo",
+          "text": "Pós-vendas › Recompra (loja): com a loja virtual integrada, o sistema aprende de quanto em quanto tempo cada cliente volta a comprar as linhas de reposição cadastradas e avisa pelo WhatsApp perto da data."
+        },
+        {
+          "type": "novo",
+          "text": "Pré-Vendas › Perdas do mês e Compras › Avisos: motivos de perda por categoria, ruptura com quantidade sugerida e perdas por estoque, preço e prazo."
+        },
+        {
+          "type": "novo",
+          "text": "Funil de ponta a ponta por canal, do investimento à venda e à recompra, com custo por venda e retorno."
+        },
+        {
+          "type": "novo",
+          "text": "Chat: resumo da conversa pela IA no painel do cliente e como nota no repasse; a sugestão de resposta mostra os produtos do catálogo que combinam."
+        },
+        {
+          "type": "novo",
+          "text": "Captura: formulário para clientes de outros países, com campo País, telefone com o código do país e textos em português, espanhol ou inglês."
+        },
+        {
+          "type": "novo",
+          "text": "App no celular › Painel do gestor: vendas de hoje, fila parada e vendedores sem retorno, com aviso no celular opcional."
+        },
+        {
+          "type": "melhoria",
+          "text": "Assistente ML: pós-venda também responde nota fiscal, instalação e defeito/troca (abre chamado em Garantia quando o plano tem o módulo)."
+        },
+        {
+          "type": "melhoria",
+          "text": "Avisos de pré-venda e de cliente a chamar: cada usuário escolhe aviso na tela ou só a marca no sino."
+        },
+        {
+          "type": "melhoria",
+          "text": "Teste grátis: se a criação da assinatura falhar no cadastro, o sistema tenta de novo sozinho enquanto o teste estiver em andamento."
+        },
+        {
+          "type": "correcao",
+          "text": "Chat: a edição de mensagem criptografada do WhatsApp abre também quando chega antes da original ou pelo endereço oculto do contato."
+        },
+        {
+          "type": "infra",
+          "text": "Testes automáticos das telas principais (npm run testes:tela) e site atualizado com as novidades."
+        }
+      ]
+    },
+    {
       "version": "2.0.65",
       "date": "2026-12-23",
       "title": "Selo do WhatsApp nas postagens e postagem só para o WhatsApp sem legenda",
