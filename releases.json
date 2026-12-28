@@ -2,6 +2,29 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.67",
+      "date": "2026-12-28",
+      "title": "Site com visual novo",
+      "changes": [
+        {
+          "type": "melhoria",
+          "text": "Site: visual novo, com uma cor de ação só (violeta), menos tamanhos de letra, botões e cartões padronizados e ícones nas seções."
+        },
+        {
+          "type": "melhoria",
+          "text": "Site: logos das integrações nítidos e com o nome legível; menu completo no celular; topo numa linha só no computador."
+        },
+        {
+          "type": "melhoria",
+          "text": "Site: planos em cartões curtos com tabela de comparação, página mais curta (seções agrupadas em abas) e imagens carregando aos poucos."
+        },
+        {
+          "type": "correcao",
+          "text": "Site: e-mail do rodapé não quebra mais no meio e há link para a política de privacidade."
+        }
+      ]
+    },
+    {
       "version": "2.0.66",
       "date": "2026-12-28",
       "title": "Primeiros passos e modelos por ramo, planejamento do ML Ads com IA, recompra, perdas e ruptura e painel do gestor",
