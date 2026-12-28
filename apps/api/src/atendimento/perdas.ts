@@ -81,7 +81,7 @@ export function lossReport(rows: LossRow[], prev: LossRow[], totalRecords: numbe
     const category = lossCategory(r.reason)
     if (!PURCHASE_CATEGORIES.includes(category)) continue
     const brand = r.brands[0] ?? 'Sem marca'
-    const part = r.parts[0] ?? 'Sem tipo de peça'
+    const part = r.parts[0] ?? 'Sem tipo de produto'
     const key = `${category}|${brand}|${part}`
     const g = groups.get(key) ?? { key, category, brand, part, count: 0, records: [] }
     g.count++
@@ -96,7 +96,7 @@ export function lossReport(rows: LossRow[], prev: LossRow[], totalRecords: numbe
     byReason: tally(rows, prev, (r) => [r.reason ?? 'Sem motivo']),
     byCategory,
     byBrand: tally(rows, prev, (r) => (r.brands.length ? r.brands : ['Sem marca'])).slice(0, 15),
-    byPart: tally(rows, prev, (r) => (r.parts.length ? r.parts : ['Sem tipo de peça'])).slice(0, 15),
+    byPart: tally(rows, prev, (r) => (r.parts.length ? r.parts : ['Sem tipo de produto'])).slice(0, 15),
     bySeller: tally(rows, prev, (r) => [r.seller ?? 'Sem vendedor']),
     purchase: [...groups.values()].sort((a, b) => b.count - a.count),
   }

@@ -6,7 +6,8 @@
  * que a tela precisa terminar (ex.: telas antigas que viraram seção de Configurações); `aba` é uma aba a abrir depois.
  */
 export const TELAS = [
-  { nome: 'Início (Minha fila)', caminho: '/', titulo: 'Minha fila' },
+  // No SaaS a home depende das telas da empresa: Minha fila (NOVO) ou a saudação (ATUAL, "Boa tarde, Ana!").
+  { nome: 'Início', caminho: '/', titulo: /^(Minha fila|(Bom dia|Boa tarde|Boa noite), .+!)$/ },
   { nome: 'Pré-Vendas', caminho: '/pre-vendas', titulo: 'Pré-Vendas' },
   { nome: 'Perdas do mês', caminho: '/pre-vendas/perdas', titulo: 'Perdas do mês' },
   { nome: 'Recompra (loja)', caminho: '/pos-vendas/recompra-loja', titulo: 'Recompra (loja)' },

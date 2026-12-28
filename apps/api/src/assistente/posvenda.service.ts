@@ -5,6 +5,8 @@ import { AssistService } from './assist.service'
 import { AssistMlService } from './assist-ml.service'
 import { crmFreightOptions, DEFAULT_PREFERRED, extractCep } from './frete'
 import { claimCode } from '../garantia/garantia'
+import { moduleActive } from '../plataforma/sistemas'
+import { TenantService } from '../prisma/prisma.module'
 import { askCepMessage, classifyPostSale, freightMessage, installMessage, ML_AGENT_MLB, POSVENDA_TEXTS, postSaleText, type PostSaleKind, type TrackingInfo, trackingMessage, warrantyReason } from './posvenda'
 
 const STATE_KEY = 'assist_posvenda'
@@ -46,6 +48,7 @@ export class AssistPostSaleService {
     private readonly ml: AssistMlService,
     private readonly mlConn: MercadoLivreService,
     private readonly cotacao: CotacaoService,
+    private readonly tenants: TenantService,
   ) {}
 
   private get prisma() {
@@ -55,6 +58,11 @@ export class AssistPostSaleService {
   async handle(tenantId: string, messageId: string) {
     const ai = await this.assist.ai(tenantId)
     const on: Record<Exclude<PostSaleKind, null>, boolean> = { frete: !!ai.posvenda_frete, rastreio: !!ai.posvenda_rastreio, nf: !!ai.posvenda_nf, instalacao: !!ai.posvenda_instalacao, garantia: !!ai.posvenda_garantia }
+    // Chamado de garantia só com o módulo Garantia no plano (MultiVendas); sem ele, a mensagem fica para uma pessoa.
+    if (on.garantia) {
+      const t = await this.tenants.info(tenantId).catch(() => null)
+      if (!t || !moduleActive(t, 'garantia')) on.garantia = false
+    }
     if (!Object.values(on).some(Boolean)) return
     const st = await this.assist.prisma.tenantSetting.findUnique({ where: { tenantId_key: { tenantId, key: STATE_KEY } } })
     const state = (st?.value as PostSaleState | null) ?? {}

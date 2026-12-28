@@ -26,7 +26,7 @@ A lista fica em `scripts/testes-de-tela-regras.mjs` (`TELAS`), com os endereços
 
 | Tela | Endereço |
 | --- | --- |
-| Início (Minha fila) | `/` |
+| Início | `/` (título "Minha fila" nas telas novas ou a saudação "Boa tarde, Nome!" nas telas de sempre) |
 | Pré-Vendas | `/pre-vendas` |
 | Perdas do mês | `/pre-vendas/perdas` |
 | Recompra (loja) | `/pos-vendas/recompra-loja` |

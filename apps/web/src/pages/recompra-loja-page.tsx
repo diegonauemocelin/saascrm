@@ -104,7 +104,7 @@ function Content() {
           <section className="space-y-2">
             <h2 className="font-semibold">Avisos</h2>
             {!d.notices.length ? (
-              <EmptyState icon={RefreshCcwIcon} title="Nenhum cliente na época da troca" description="Quando a última compra de uma linha chegar perto do ciclo, o cliente aparece aqui." />
+              <EmptyState icon={RefreshCcwIcon} title="Nenhum cliente na época da troca" description="Quando a última compra de uma linha chegar perto do ciclo, o cliente aparece aqui. Requer a integração com a loja virtual (MultiLoja): sem pedidos da loja, esta lista fica vazia." />
             ) : (
               <Card className="p-0">
                 <Table>

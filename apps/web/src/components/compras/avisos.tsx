@@ -86,7 +86,7 @@ export function AvisosTab() {
           Vendeu {d.config.minSold} ou mais nos últimos {d.config.windowDays} dias (pedidos pagos da loja virtual: site, Mercado Livre e outros canais) e o estoque cobre menos de {d.config.alertDays} dias. Quantidade sugerida = o que cobre {d.config.targetDays} dias de venda, menos o estoque.
         </p>
         {!d.ruptures.length ? (
-          <EmptyState icon={PackageXIcon} title="Nenhum produto em ruptura" description="Os produtos que vendem bem têm estoque para os próximos dias." />
+          <EmptyState icon={PackageXIcon} title="Nenhum produto em ruptura" description="Os produtos que vendem bem têm estoque para os próximos dias. Requer a integração com a loja virtual (MultiLoja): sem pedidos e estoque da loja, não há aviso." />
         ) : (
           <Card className="p-0">
             <Table>
