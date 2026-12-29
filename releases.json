@@ -2,6 +2,33 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.68",
+      "date": "2026-12-29",
+      "title": "Automações da loja, situação do pedido na Magazord pelo rastreio e resumo da IA com imagens e áudios",
+      "changes": [
+        {
+          "type": "novo",
+          "text": "Marketing › Automações › Modelos da loja: quatro fluxos prontos por WhatsApp e e-mail (pós-compra, pedido entregue com cupom, carrinho abandonado e sem compra há 30 dias com cupom), criados desligados. Gatilhos novos \"Pedido entregue\" e \"Ficou X dias sem comprar\"; Cupom e Desconto (%) em cada fluxo, usados no texto com {cupom} e {desconto}."
+        },
+        {
+          "type": "melhoria",
+          "text": "Automações: o WhatsApp só sai para telefone válido e o e-mail só para e-mail válido (sem os e-mails mascarados dos marketplaces); com os dois, vai pelos dois. Quem fica sem contato aparece no relatório."
+        },
+        {
+          "type": "novo",
+          "text": "Configurações › Loja virtual: situação do pedido na Magazord pelo rastreio dos Fretes (Transporte e Entregue), com transportadoras excluídas editáveis, \"Testar em 1 pedido\" e lista das últimas atualizações. Vem desligado."
+        },
+        {
+          "type": "melhoria",
+          "text": "Chat: o resumo da IA lê também imagens, prints e PDFs da conversa e transcreve os áudios; mostra o que já foi feito."
+        },
+        {
+          "type": "seguranca",
+          "text": "Atualização da biblioteca do certificado digital (node-forge 1.6.0)."
+        }
+      ]
+    },
+    {
       "version": "2.0.67",
       "date": "2026-12-28",
       "title": "Site com visual novo",
