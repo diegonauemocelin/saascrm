@@ -2,6 +2,25 @@
   "$comment": "Fonte única de versão do sistema. A entrada de maior versão é a versão instalada. Toda entrega adiciona uma nova entrada no topo (ver docs/RELEASES.md).",
   "releases": [
     {
+      "version": "2.0.69",
+      "date": "2026-12-30",
+      "title": "Mercado Livre marcado como enviado e entregue pelo rastreio, descrição em blocos dos produtos da loja e ajustes na situação da Magazord",
+      "changes": [
+        {
+          "type": "novo",
+          "text": "Configurações › Marketplaces › Conexões: situação no Mercado Livre pelo rastreio dos Fretes nos pedidos Mercado Envios 1 (frete a combinar): quando a transportadora mostra saída ou entrega, o pedido muda no Mercado Livre para enviado ou entregue. Vem desligado, com teste em 1 pedido e a lista das últimas atualizações. Precisa de Marketplaces e dos pedidos de frete no plano."
+        },
+        {
+          "type": "novo",
+          "text": "SEO do e-commerce › Descrição em blocos: o CRM monta a descrição dos produtos da loja (Magazord) num modelo visual (foto, código, Part Number quando houver, marca, detalhes do cadastro, três cartões e uma pergunta com textos da empresa) e grava na loja em lote, só depois da prévia e da aprovação. Guarda a descrição original e tem Desfazer; produtos novos só ganham prévia, nunca gravação automática."
+        },
+        {
+          "type": "correcao",
+          "text": "Situação do pedido na Magazord: pedidos de marketplace (vendidos pelo Mercado Livre e outros) e entregas da transportadora Mercado Livre ficam de fora, porque a Magazord não aceita a mudança neles."
+        }
+      ]
+    },
+    {
       "version": "2.0.68",
       "date": "2026-12-29",
       "title": "Automações da loja, situação do pedido na Magazord pelo rastreio e resumo da IA com imagens e áudios",
