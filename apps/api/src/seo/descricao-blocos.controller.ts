@@ -7,7 +7,7 @@ import type { AuthUser } from '../common/types'
 import { DescricaoBlocosService } from './descricao-blocos.service'
 
 class BlocosListQuery {
-  @ApiPropertyOptional() @IsOptional() @IsIn(['PREVIA', 'GRAVADA', 'DESFEITA', 'ERRO']) status?: string
+  @ApiPropertyOptional() @IsOptional() @IsIn(['PREVIA', 'GRAVADA', 'FORA_DO_PADRAO', 'DESFEITA', 'ERRO']) status?: string
   @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(120) busca?: string
   @ApiPropertyOptional() @IsOptional() @Type(() => Number) @IsInt() @Min(1) pagina?: number
 }
@@ -38,11 +38,12 @@ class BlocosTextosDto {
 }
 
 class BlocosConfigDto {
-  @ApiProperty() @IsBoolean() aplicarEmNovos!: boolean
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() aplicarEmNovos?: boolean
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() regravarForaDoPadrao?: boolean
   @ApiPropertyOptional({ type: BlocosTextosDto, description: 'Cartões e pergunta de "Antes de comprar" (título vazio = texto padrão)' }) @IsOptional() @ValidateNested() @Type(() => BlocosTextosDto) textos?: BlocosTextosDto
 }
 
-/** SEO do e-commerce › Descrição em blocos: prévia, aprovação, gravação na Magazord e desfazer. */
+/** SEO do e-commerce › Descrição em blocos: prévia, aprovação, gravação na Magazord, desfazer e conferência diária. */
 @ApiTags('SEO do e-commerce')
 @Controller('seo-ecommerce/descricao-blocos')
 export class DescricaoBlocosController {
@@ -71,6 +72,12 @@ export class DescricaoBlocosController {
     return this.blocos.undo(user, { ids: dto.ids, all: dto.todos }, ctx)
   }
 
+  @Post('conferir')
+  @HttpCode(200)
+  check(@CurrentUser() user: AuthUser) {
+    return this.blocos.checkNow(user)
+  }
+
   @Post('parar')
   @HttpCode(200)
   stop(@CurrentUser() user: AuthUser) {
@@ -79,7 +86,7 @@ export class DescricaoBlocosController {
 
   @Put('config')
   config(@CurrentUser() user: AuthUser, @Body() dto: BlocosConfigDto, @ReqContext() ctx: RequestCtx) {
-    return this.blocos.saveConfig(user, dto.aplicarEmNovos, ctx, dto.textos)
+    return this.blocos.saveConfig(user, { autoNew: dto.aplicarEmNovos, regravarForaDoPadrao: dto.regravarForaDoPadrao, textos: dto.textos }, ctx)
   }
 
   @Get(':id')
